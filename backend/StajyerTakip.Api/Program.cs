@@ -1,4 +1,6 @@
+using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using StajyerTakip.Api.Ayarlar;
@@ -18,12 +20,14 @@ builder.Services.AddDbContext<AppDbContext>(options => options.UseNpgsql(baglant
 
 builder.Services.Configure<UygulamaAyarlari>(builder.Configuration.GetSection("Uygulama"));
 builder.Services.Configure<EpostaAyarlari>(builder.Configuration.GetSection("Eposta"));
+builder.Services.Configure<IlkYoneticiAyarlari>(builder.Configuration.GetSection("IlkYonetici"));
 
 builder.Services.AddScoped<IKullaniciRepository, KullaniciRepository>();
 builder.Services.AddScoped<IEpostaGonderici, SmtpEpostaGonderici>();
 builder.Services.AddScoped<JetonServisi>();
 builder.Services.AddScoped<HesapServisi>();
 builder.Services.AddScoped<GirisServisi>();
+builder.Services.AddScoped<KullaniciServisi>();
 builder.Services.AddScoped<OturumOlaylari>();
 builder.Services.AddSingleton<IPasswordHasher<Kullanici>, PasswordHasher<Kullanici>>();
 
@@ -38,13 +42,23 @@ builder.Services
         options.SlidingExpiration = true;
         options.EventsType = typeof(OturumOlaylari);
     });
-builder.Services.AddAuthorization();
+builder.Services
+    .AddAuthorizationBuilder()
+    .SetFallbackPolicy(new AuthorizationPolicyBuilder().RequireAuthenticatedUser().Build());
 
-builder.Services.AddControllers();
+builder.Services
+    .AddControllers()
+    .AddJsonOptions(options => options.JsonSerializerOptions.Converters.Add(
+        new JsonStringEnumConverter(namingPolicy: null, allowIntegerValues: false)));
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<HataYakalayici>();
 
 var app = builder.Build();
+
+using (var kapsam = app.Services.CreateScope())
+{
+    await kapsam.ServiceProvider.GetRequiredService<KullaniciServisi>().IlkYoneticiyiOlusturAsync();
+}
 
 app.UseExceptionHandler();
 app.UseStatusCodePages();

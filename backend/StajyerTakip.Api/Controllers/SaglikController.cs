@@ -1,7 +1,9 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace StajyerTakip.Api.Controllers;
 
+[AllowAnonymous]
 [ApiController]
 [Route("api/saglik")]
 public class SaglikController : ControllerBase

@@ -110,6 +110,7 @@ public class HesapServisi(
 
         var kullanici = jeton.Kullanici;
         kullanici.SifreKarmasi = sifreleyici.HashPassword(kullanici, istek.YeniSifre);
+        kullanici.EpostaDogrulandi = true;
         kullanici.GuvenlikDamgasi = Guid.NewGuid().ToString("N");
         kullanici.HataliGirisSayisi = 0;
         kullanici.KilitBitisi = null;

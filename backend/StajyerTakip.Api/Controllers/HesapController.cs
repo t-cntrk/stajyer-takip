@@ -12,6 +12,7 @@ namespace StajyerTakip.Api.Controllers;
 [Route("api/hesap")]
 public class HesapController(HesapServisi hesapServisi, GirisServisi girisServisi) : ControllerBase
 {
+    [AllowAnonymous]
     [HttpPost("kayit")]
     public async Task<IActionResult> KayitOl(KayitIstegi istek)
     {
@@ -22,6 +23,7 @@ public class HesapController(HesapServisi hesapServisi, GirisServisi girisServis
             new MesajYaniti("Hesabınız oluşturuldu. E-postanıza gelen bağlantıyla adresinizi doğrulayın."));
     }
 
+    [AllowAnonymous]
     [HttpGet("eposta-dogrula")]
     public async Task<IActionResult> EpostaDogrula([FromQuery] string jeton)
     {
@@ -30,6 +32,7 @@ public class HesapController(HesapServisi hesapServisi, GirisServisi girisServis
         return Ok(new MesajYaniti("E-posta adresiniz doğrulandı."));
     }
 
+    [AllowAnonymous]
     [HttpPost("dogrulama-yenile")]
     public async Task<IActionResult> DogrulamaYenile(EpostaIstegi istek)
     {
@@ -38,6 +41,7 @@ public class HesapController(HesapServisi hesapServisi, GirisServisi girisServis
         return Ok(new MesajYaniti("Doğrulanmamış bir hesabınız varsa yeni bağlantı e-postanıza gönderildi."));
     }
 
+    [AllowAnonymous]
     [HttpPost("giris")]
     public async Task<IActionResult> GirisYap(GirisIstegi istek)
     {
@@ -51,6 +55,7 @@ public class HesapController(HesapServisi hesapServisi, GirisServisi girisServis
         return await OturumAcAsync(kullanici);
     }
 
+    [AllowAnonymous]
     [HttpPost("giris/kod")]
     public async Task<IActionResult> KodDogrula(GirisKoduIstegi istek)
     {
@@ -59,6 +64,7 @@ public class HesapController(HesapServisi hesapServisi, GirisServisi girisServis
         return await OturumAcAsync(kullanici);
     }
 
+    [AllowAnonymous]
     [HttpPost("cikis")]
     public async Task<IActionResult> CikisYap()
     {
@@ -67,6 +73,7 @@ public class HesapController(HesapServisi hesapServisi, GirisServisi girisServis
         return Ok(new MesajYaniti("Çıkış yapıldı."));
     }
 
+    [AllowAnonymous]
     [HttpPost("sifre-sifirlama-iste")]
     public async Task<IActionResult> SifreSifirlamaIste(EpostaIstegi istek)
     {
@@ -75,6 +82,7 @@ public class HesapController(HesapServisi hesapServisi, GirisServisi girisServis
         return Ok(new MesajYaniti("Bu adresle bir hesabınız varsa sıfırlama bağlantısı e-postanıza gönderildi."));
     }
 
+    [AllowAnonymous]
     [HttpPost("sifre-sifirla")]
     public async Task<IActionResult> SifreSifirla(SifreSifirlamaIstegi istek)
     {

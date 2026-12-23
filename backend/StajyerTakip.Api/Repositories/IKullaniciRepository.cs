@@ -8,6 +8,10 @@ public interface IKullaniciRepository
 
     Task<Kullanici?> IdIleBulAsync(int id);
 
+    Task<(List<Kullanici> Kayitlar, int Toplam)> ListeleAsync(Rol? rol, int sayfa, int sayfaBoyutu);
+
+    Task<bool> YoneticiVarMiAsync();
+
     Task<KullaniciJetonu?> JetonBulAsync(string jetonKarmasi, JetonTuru tur);
 
     Task KullanilmamisJetonlariSilAsync(int kullaniciId, JetonTuru tur);

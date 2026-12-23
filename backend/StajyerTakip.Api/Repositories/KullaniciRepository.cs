@@ -18,6 +18,30 @@ public class KullaniciRepository(AppDbContext db) : IKullaniciRepository
         return db.Kullanicilar.FirstOrDefaultAsync(k => k.Id == id);
     }
 
+    public async Task<(List<Kullanici> Kayitlar, int Toplam)> ListeleAsync(Rol? rol, int sayfa, int sayfaBoyutu)
+    {
+        var sorgu = db.Kullanicilar.AsNoTracking();
+
+        if (rol is not null)
+        {
+            sorgu = sorgu.Where(k => k.Rol == rol);
+        }
+
+        var toplam = await sorgu.CountAsync();
+        var kayitlar = await sorgu
+            .OrderBy(k => k.Eposta)
+            .Skip((sayfa - 1) * sayfaBoyutu)
+            .Take(sayfaBoyutu)
+            .ToListAsync();
+
+        return (kayitlar, toplam);
+    }
+
+    public Task<bool> YoneticiVarMiAsync()
+    {
+        return db.Kullanicilar.AnyAsync(k => k.Rol == Rol.Yonetici);
+    }
+
     public Task<KullaniciJetonu?> JetonBulAsync(string jetonKarmasi, JetonTuru tur)
     {
         return db.KullaniciJetonlari
