@@ -57,6 +57,54 @@ namespace StajyerTakip.Api.Migrations
 
                     b.ToTable("Kullanicilar");
                 });
+
+            modelBuilder.Entity("StajyerTakip.Api.Entities.KullaniciJetonu", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("JetonKarmasi")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)");
+
+                    b.Property<int>("KullaniciId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime?>("KullanilmaZamani")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("SonKullanma")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Tur")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("JetonKarmasi")
+                        .IsUnique();
+
+                    b.HasIndex("KullaniciId");
+
+                    b.ToTable("KullaniciJetonlari");
+                });
+
+            modelBuilder.Entity("StajyerTakip.Api.Entities.KullaniciJetonu", b =>
+                {
+                    b.HasOne("StajyerTakip.Api.Entities.Kullanici", "Kullanici")
+                        .WithMany()
+                        .HasForeignKey("KullaniciId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Kullanici");
+                });
 #pragma warning restore 612, 618
         }
     }

@@ -7,6 +7,8 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
 {
     public DbSet<Kullanici> Kullanicilar => Set<Kullanici>();
 
+    public DbSet<KullaniciJetonu> KullaniciJetonlari => Set<KullaniciJetonu>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Kullanici>(kullanici =>
@@ -15,6 +17,14 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             kullanici.HasIndex(k => k.Eposta).IsUnique();
 
             kullanici.Property(k => k.Rol).HasConversion<string>().HasMaxLength(30);
+        });
+
+        modelBuilder.Entity<KullaniciJetonu>(jeton =>
+        {
+            jeton.Property(j => j.JetonKarmasi).HasMaxLength(64);
+            jeton.HasIndex(j => j.JetonKarmasi).IsUnique();
+
+            jeton.Property(j => j.Tur).HasConversion<string>().HasMaxLength(30);
         });
     }
 }
