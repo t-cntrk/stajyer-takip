@@ -1,21 +1,16 @@
-# .NET
 bin/
 obj/
 *.user
 
-# IDE
 .idea/
 .vs/
 .vscode/
 
-# Node
 node_modules/
 dist/
 
-# Gizli ayarlar ve yüklenen dosyalar: repoya asla girmez
 .env
 uploads/
 
-# İşletim sistemi
 .DS_Store
 Thumbs.db

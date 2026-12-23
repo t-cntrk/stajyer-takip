@@ -1,11 +1,18 @@
+using Microsoft.EntityFrameworkCore;
+using StajyerTakip.Api.Data;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Controller sınıflarını sisteme tanıtır.
+var baglanti = builder.Configuration.GetConnectionString("Varsayilan")
+    ?? throw new InvalidOperationException(
+        "Veritabanı bağlantısı tanımlı değil. README'deki user-secrets adımını uygulayın.");
+
+builder.Services.AddDbContext<AppDbContext>(options => options.UseNpgsql(baglanti));
+
 builder.Services.AddControllers();
 
 var app = builder.Build();
 
-// Gelen istekleri, adresine göre ilgili controller metoduna yönlendirir.
 app.MapControllers();
 
 app.Run();

@@ -14,5 +14,19 @@ Gerekenler: .NET 9 SDK ve Docker Desktop.
 
 1. `.env.example` dosyasını `.env` adıyla kopyalayın ve şifreyi değiştirin.
 2. Veritabanını başlatın: `docker compose up -d`
-3. API'yi başlatın: `dotnet run --project backend/StajyerTakip.Api`
-4. Kontrol edin: <http://localhost:5080/api/saglik>
+3. Bağlantı bilgisini user-secrets'a kaydedin (PowerShell, şifreyi `.env` dosyasından okur):
+
+   ```powershell
+   $sifre = (Get-Content .env) -match '^POSTGRES_PASSWORD=' -replace '^POSTGRES_PASSWORD=', ''
+   dotnet user-secrets set "ConnectionStrings:Varsayilan" "Host=localhost;Port=5433;Database=stajyer_takip;Username=stajyer;Password=$sifre" --project backend/StajyerTakip.Api | Out-Null
+   ```
+
+4. Tabloları oluşturun:
+
+   ```powershell
+   dotnet tool restore
+   dotnet ef database update --project backend/StajyerTakip.Api
+   ```
+
+5. API'yi başlatın: `dotnet run --project backend/StajyerTakip.Api`
+6. Kontrol edin: <http://localhost:5080/api/saglik>
