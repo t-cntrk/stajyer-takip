@@ -17,12 +17,16 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             kullanici.HasIndex(k => k.Eposta).IsUnique();
 
             kullanici.Property(k => k.Rol).HasConversion<string>().HasMaxLength(30);
+
+            kullanici.Property(k => k.GuvenlikDamgasi).HasMaxLength(32);
         });
 
         modelBuilder.Entity<KullaniciJetonu>(jeton =>
         {
             jeton.Property(j => j.JetonKarmasi).HasMaxLength(64);
             jeton.HasIndex(j => j.JetonKarmasi).IsUnique();
+
+            jeton.Property(j => j.KodKarmasi).HasMaxLength(64);
 
             jeton.Property(j => j.Tur).HasConversion<string>().HasMaxLength(30);
         });

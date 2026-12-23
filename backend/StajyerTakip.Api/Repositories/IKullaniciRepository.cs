@@ -6,6 +6,8 @@ public interface IKullaniciRepository
 {
     Task<Kullanici?> EpostaIleBulAsync(string eposta);
 
+    Task<Kullanici?> IdIleBulAsync(int id);
+
     Task<KullaniciJetonu?> JetonBulAsync(string jetonKarmasi, JetonTuru tur);
 
     Task KullanilmamisJetonlariSilAsync(int kullaniciId, JetonTuru tur);

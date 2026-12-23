@@ -13,6 +13,11 @@ public class KullaniciRepository(AppDbContext db) : IKullaniciRepository
         return db.Kullanicilar.FirstOrDefaultAsync(k => k.Eposta == eposta);
     }
 
+    public Task<Kullanici?> IdIleBulAsync(int id)
+    {
+        return db.Kullanicilar.FirstOrDefaultAsync(k => k.Id == id);
+    }
+
     public Task<KullaniciJetonu?> JetonBulAsync(string jetonKarmasi, JetonTuru tur)
     {
         return db.KullaniciJetonlari

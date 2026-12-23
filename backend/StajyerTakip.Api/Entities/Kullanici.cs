@@ -12,5 +12,13 @@ public class Kullanici
 
     public bool EpostaDogrulandi { get; set; }
 
+    public bool IkiAdimliDogrulama { get; set; }
+
+    public int HataliGirisSayisi { get; set; }
+
+    public DateTime? KilitBitisi { get; set; }
+
+    public string GuvenlikDamgasi { get; set; } = Guid.NewGuid().ToString("N");
+
     public DateTime OlusturulmaZamani { get; set; } = DateTime.UtcNow;
 }

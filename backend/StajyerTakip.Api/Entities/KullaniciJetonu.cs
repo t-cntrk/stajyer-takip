@@ -12,6 +12,8 @@ public class KullaniciJetonu
 
     public required string JetonKarmasi { get; set; }
 
+    public string? KodKarmasi { get; set; }
+
     public DateTime SonKullanma { get; set; }
 
     public DateTime? KullanilmaZamani { get; set; }

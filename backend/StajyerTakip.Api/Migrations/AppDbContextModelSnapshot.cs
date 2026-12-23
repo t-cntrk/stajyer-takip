@@ -38,6 +38,20 @@ namespace StajyerTakip.Api.Migrations
                     b.Property<bool>("EpostaDogrulandi")
                         .HasColumnType("boolean");
 
+                    b.Property<string>("GuvenlikDamgasi")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)");
+
+                    b.Property<int>("HataliGirisSayisi")
+                        .HasColumnType("integer");
+
+                    b.Property<bool>("IkiAdimliDogrulama")
+                        .HasColumnType("boolean");
+
+                    b.Property<DateTime?>("KilitBitisi")
+                        .HasColumnType("timestamp with time zone");
+
                     b.Property<DateTime>("OlusturulmaZamani")
                         .HasColumnType("timestamp with time zone");
 
@@ -68,6 +82,10 @@ namespace StajyerTakip.Api.Migrations
 
                     b.Property<string>("JetonKarmasi")
                         .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)");
+
+                    b.Property<string>("KodKarmasi")
                         .HasMaxLength(64)
                         .HasColumnType("character varying(64)");
 

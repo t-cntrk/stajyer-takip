@@ -1,7 +1,4 @@
-using System.Security.Cryptography;
-using System.Text;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.Extensions.Options;
 using StajyerTakip.Api.Ayarlar;
 using StajyerTakip.Api.Dtos;
@@ -13,12 +10,14 @@ namespace StajyerTakip.Api.Services;
 
 public class HesapServisi(
     IKullaniciRepository repository,
+    JetonServisi jetonServisi,
     IPasswordHasher<Kullanici> sifreleyici,
     IEpostaGonderici epostaGonderici,
     IOptions<UygulamaAyarlari> ayarlar,
     ILogger<HesapServisi> logger)
 {
     private static readonly TimeSpan DogrulamaSuresi = TimeSpan.FromHours(24);
+    private static readonly TimeSpan SifirlamaSuresi = TimeSpan.FromHours(1);
 
     public async Task KayitOlAsync(KayitIstegi istek)
     {
@@ -33,7 +32,7 @@ public class HesapServisi(
         kullanici.SifreKarmasi = sifreleyici.HashPassword(kullanici, istek.Sifre);
         repository.Ekle(kullanici);
 
-        var jeton = JetonOlustur(kullanici);
+        var jeton = jetonServisi.Olustur(kullanici, JetonTuru.EpostaDogrulama, DogrulamaSuresi);
         await repository.KaydetAsync();
 
         try
@@ -51,12 +50,8 @@ public class HesapServisi(
 
     public async Task EpostaDogrulaAsync(string hamJeton)
     {
-        var jeton = await repository.JetonBulAsync(KarmaHesapla(hamJeton), JetonTuru.EpostaDogrulama);
-
-        if (jeton is null || jeton.KullanilmaZamani is not null || jeton.SonKullanma < DateTime.UtcNow)
-        {
-            throw new IsKuraliException("Doğrulama bağlantısı geçersiz veya süresi dolmuş.");
-        }
+        var jeton = await jetonServisi.GecerliJetonBulAsync(hamJeton, JetonTuru.EpostaDogrulama)
+            ?? throw new IsKuraliException("Doğrulama bağlantısı geçersiz veya süresi dolmuş.");
 
         jeton.KullanilmaZamani = DateTime.UtcNow;
         jeton.Kullanici.EpostaDogrulandi = true;
@@ -74,30 +69,63 @@ public class HesapServisi(
 
         await repository.KullanilmamisJetonlariSilAsync(kullanici.Id, JetonTuru.EpostaDogrulama);
 
-        var jeton = JetonOlustur(kullanici);
+        var jeton = jetonServisi.Olustur(kullanici, JetonTuru.EpostaDogrulama, DogrulamaSuresi);
         await repository.KaydetAsync();
         await DogrulamaEpostasiGonderAsync(kullanici.Eposta, jeton);
     }
 
-    private string JetonOlustur(Kullanici kullanici)
+    public async Task SifreSifirlamaIsteAsync(string eposta)
     {
-        var hamJeton = WebEncoders.Base64UrlEncode(RandomNumberGenerator.GetBytes(32));
+        var kullanici = await repository.EpostaIleBulAsync(EpostaDuzenle(eposta));
 
-        repository.JetonEkle(new KullaniciJetonu
+        if (kullanici is null)
         {
-            Kullanici = kullanici,
-            Tur = JetonTuru.EpostaDogrulama,
-            JetonKarmasi = KarmaHesapla(hamJeton),
-            SonKullanma = DateTime.UtcNow.Add(DogrulamaSuresi)
-        });
+            return;
+        }
 
-        return hamJeton;
+        await repository.KullanilmamisJetonlariSilAsync(kullanici.Id, JetonTuru.SifreSifirlama);
+
+        var jeton = jetonServisi.Olustur(kullanici, JetonTuru.SifreSifirlama, SifirlamaSuresi);
+        await repository.KaydetAsync();
+
+        await epostaGonderici.GonderAsync(
+            kullanici.Eposta,
+            "Şifrenizi sıfırlayın",
+            $"""
+             Merhaba,
+
+             Yeni şifre belirlemek için aşağıdaki bağlantıya tıklayın:
+
+             {ayarlar.Value.WebAdres}/sifre-sifirla?jeton={jeton}
+
+             Bağlantı 1 saat geçerlidir ve yalnızca bir kez kullanılabilir.
+             Bu isteği siz yapmadıysanız bu e-postayı dikkate almayın, şifreniz değişmez.
+             """);
+    }
+
+    public async Task SifreSifirlaAsync(SifreSifirlamaIstegi istek)
+    {
+        var jeton = await jetonServisi.GecerliJetonBulAsync(istek.Jeton, JetonTuru.SifreSifirlama)
+            ?? throw new IsKuraliException("Şifre sıfırlama bağlantısı geçersiz veya süresi dolmuş.");
+
+        var kullanici = jeton.Kullanici;
+        kullanici.SifreKarmasi = sifreleyici.HashPassword(kullanici, istek.YeniSifre);
+        kullanici.GuvenlikDamgasi = Guid.NewGuid().ToString("N");
+        kullanici.HataliGirisSayisi = 0;
+        kullanici.KilitBitisi = null;
+        jeton.KullanilmaZamani = DateTime.UtcNow;
+
+        await repository.KullanilmamisJetonlariSilAsync(kullanici.Id, JetonTuru.IkiAdimliGiris);
+        await repository.KaydetAsync();
+    }
+
+    public static string EpostaDuzenle(string eposta)
+    {
+        return eposta.Trim().ToLowerInvariant();
     }
 
     private Task DogrulamaEpostasiGonderAsync(string eposta, string jeton)
     {
-        var baglanti = $"{ayarlar.Value.Adres}/api/hesap/eposta-dogrula?jeton={jeton}";
-
         return epostaGonderici.GonderAsync(
             eposta,
             "E-posta adresinizi doğrulayın",
@@ -106,20 +134,10 @@ public class HesapServisi(
 
              Stajyer Takip Sistemi hesabınızı doğrulamak için aşağıdaki bağlantıya tıklayın:
 
-             {baglanti}
+             {ayarlar.Value.Adres}/api/hesap/eposta-dogrula?jeton={jeton}
 
              Bağlantı 24 saat geçerlidir ve yalnızca bir kez kullanılabilir.
              Bu hesabı siz açmadıysanız bu e-postayı dikkate almayın.
              """);
-    }
-
-    private static string EpostaDuzenle(string eposta)
-    {
-        return eposta.Trim().ToLowerInvariant();
-    }
-
-    private static string KarmaHesapla(string hamJeton)
-    {
-        return Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(hamJeton)));
     }
 }
