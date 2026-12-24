@@ -135,7 +135,7 @@ public class HesapServisi(
 
              Stajyer Takip Sistemi hesabınızı doğrulamak için aşağıdaki bağlantıya tıklayın:
 
-             {ayarlar.Value.Adres}/api/hesap/eposta-dogrula?jeton={jeton}
+             {ayarlar.Value.WebAdres}/eposta-dogrula?jeton={jeton}
 
              Bağlantı 24 saat geçerlidir ve yalnızca bir kez kullanılabilir.
              Bu hesabı siz açmadıysanız bu e-postayı dikkate almayın.

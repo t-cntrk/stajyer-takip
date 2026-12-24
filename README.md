@@ -7,11 +7,11 @@ Stajyer başvurusundan staj sonu evrak kapanışına kadar tüm süreci yürüte
 - .NET 9 Web API
 - PostgreSQL 17 (Docker)
 - Mailpit (geliştirme ortamında e-postaları yakalar)
-- React
+- React ve TypeScript (Vite)
 
 ## Çalıştırma
 
-Gerekenler: .NET 9 SDK ve Docker Desktop.
+Gerekenler: .NET 9 SDK, Node.js ve Docker Desktop.
 
 1. `.env.example` dosyasını `.env` adıyla kopyalayın ve şifreyi değiştirin.
 2. Veritabanını ve Mailpit'i başlatın: `docker compose up -d`
@@ -47,6 +47,14 @@ Gerekenler: .NET 9 SDK ve Docker Desktop.
    Bu adımı yalnızca bir kez uygulayın. Anahtar değişirse önceki kayıtlar okunamaz.
 
 7. API'yi başlatın: `dotnet run --project backend/StajyerTakip.Api`
-8. Kontrol edin: <http://localhost:5080/api/saglik>
+8. İkinci bir terminalde ön yüzü başlatın:
+
+   ```powershell
+   cd frontend
+   npm install
+   npm run dev
+   ```
+
+9. Tarayıcıda <http://localhost:5173> adresini açın.
 
 Gönderilen e-postalar gerçek adreslere gitmez, <http://localhost:8026> adresinde görünür.

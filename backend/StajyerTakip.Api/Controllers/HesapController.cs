@@ -23,10 +23,10 @@ public class HesapController(HesapServisi hesapServisi, GirisServisi girisServis
     }
 
     [AllowAnonymous]
-    [HttpGet("eposta-dogrula")]
-    public async Task<IActionResult> EpostaDogrula([FromQuery] string jeton)
+    [HttpPost("eposta-dogrula")]
+    public async Task<IActionResult> EpostaDogrula(JetonIstegi istek)
     {
-        await hesapServisi.EpostaDogrulaAsync(jeton);
+        await hesapServisi.EpostaDogrulaAsync(istek.Jeton);
 
         return Ok(new MesajYaniti("E-posta adresiniz doğrulandı."));
     }
