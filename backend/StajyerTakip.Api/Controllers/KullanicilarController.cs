@@ -1,4 +1,3 @@
-using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using StajyerTakip.Api.Dtos;
@@ -29,8 +28,6 @@ public class KullanicilarController(KullaniciServisi kullaniciServisi) : Control
     [HttpPut("{id:int}/rol")]
     public async Task<IActionResult> RolDegistir(int id, RolIstegi istek)
     {
-        var islemiYapanId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
-
-        return Ok(await kullaniciServisi.RolDegistirAsync(id, istek.Rol, islemiYapanId));
+        return Ok(await kullaniciServisi.RolDegistirAsync(id, istek.Rol, User.KullaniciId()));
     }
 }

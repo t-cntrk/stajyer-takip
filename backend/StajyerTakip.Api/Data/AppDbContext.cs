@@ -5,9 +5,13 @@ namespace StajyerTakip.Api.Data;
 
 public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
 {
+    public const string AktifBasvuruIndeksi = "IX_Basvurular_AktifBasvuru";
+
     public DbSet<Kullanici> Kullanicilar => Set<Kullanici>();
 
     public DbSet<KullaniciJetonu> KullaniciJetonlari => Set<KullaniciJetonu>();
+
+    public DbSet<Basvuru> Basvurular => Set<Basvuru>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -29,6 +33,55 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             jeton.Property(j => j.KodKarmasi).HasMaxLength(64);
 
             jeton.Property(j => j.Tur).HasConversion<string>().HasMaxLength(30);
+        });
+
+        modelBuilder.Entity<OgrenciProfili>(profil =>
+        {
+            profil.ToTable("OgrenciProfilleri");
+            profil.HasKey(p => p.KullaniciId);
+            profil.HasOne<Kullanici>().WithOne(k => k.Profil).HasForeignKey<OgrenciProfili>(p => p.KullaniciId);
+
+            profil.Property(p => p.AdSoyad).HasMaxLength(100);
+            profil.Property(p => p.SifreliTcKimlikNo).HasMaxLength(100);
+            profil.Property(p => p.Telefon).HasMaxLength(20);
+            profil.Property(p => p.Adres).HasMaxLength(500);
+            profil.Property(p => p.Universite).HasMaxLength(150);
+            profil.Property(p => p.Fakulte).HasMaxLength(150);
+            profil.Property(p => p.Bolum).HasMaxLength(150);
+            profil.Property(p => p.OgrenciNo).HasMaxLength(30);
+            profil.Property(p => p.GenelNotOrtalamasi).HasPrecision(3, 2);
+        });
+
+        modelBuilder.HasSequence<int>("BasvuruNoSirasi");
+
+        modelBuilder.Entity<Basvuru>(basvuru =>
+        {
+            basvuru.Property(b => b.BasvuruNo)
+                .HasMaxLength(20)
+                .HasDefaultValueSql(
+                    """'STJ-' || to_char(now(), 'YYYY') || '-' || lpad(nextval('"BasvuruNoSirasi"')::text, 5, '0')""");
+            basvuru.HasIndex(b => b.BasvuruNo).IsUnique();
+
+            basvuru.HasIndex(b => b.KullaniciId)
+                .IsUnique()
+                .HasFilter("""
+                           "Durum" NOT IN ('Reddedildi', 'OgrenciVazgecti', 'Kapandi')
+                           """)
+                .HasDatabaseName(AktifBasvuruIndeksi);
+
+            basvuru.Property(b => b.StajTuru).HasConversion<string>().HasMaxLength(20);
+            basvuru.Property(b => b.Durum).HasConversion<string>().HasMaxLength(30);
+            basvuru.Property(b => b.TercihEdilenBirim).HasMaxLength(150);
+            basvuru.Property(b => b.OgrenciNotu).HasMaxLength(1000);
+            basvuru.Property(b => b.KvkkMetinSurumu).HasMaxLength(20);
+        });
+
+        modelBuilder.Entity<BasvuruDosyasi>(dosya =>
+        {
+            dosya.ToTable("BasvuruDosyalari");
+            dosya.Property(d => d.Ad).HasMaxLength(200);
+            dosya.Property(d => d.DepoAdi).HasMaxLength(32);
+            dosya.Property(d => d.IcerikTuru).HasMaxLength(50);
         });
     }
 }

@@ -22,6 +22,117 @@ namespace StajyerTakip.Api.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.HasSequence<int>("BasvuruNoSirasi");
+
+            modelBuilder.Entity("StajyerTakip.Api.Entities.Basvuru", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("BasvuruNo")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasDefaultValueSql("'STJ-' || to_char(now(), 'YYYY') || '-' || lpad(nextval('\"BasvuruNoSirasi\"')::text, 5, '0')");
+
+                    b.Property<string>("Durum")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)");
+
+                    b.Property<DateOnly>("EnErkenBaslangic")
+                        .HasColumnType("date");
+
+                    b.Property<DateOnly>("EnGecBitis")
+                        .HasColumnType("date");
+
+                    b.Property<int>("IstenenIsGunu")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("KullaniciId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("KvkkMetinSurumu")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<DateTime>("KvkkOnayZamani")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("OgrenciNotu")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)");
+
+                    b.Property<DateTime>("OlusturulmaZamani")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("StajTuru")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<string>("TercihEdilenBirim")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BasvuruNo")
+                        .IsUnique();
+
+                    b.HasIndex("KullaniciId")
+                        .IsUnique()
+                        .HasDatabaseName("IX_Basvurular_AktifBasvuru")
+                        .HasFilter("\"Durum\" NOT IN ('Reddedildi', 'OgrenciVazgecti', 'Kapandi')");
+
+                    b.ToTable("Basvurular");
+                });
+
+            modelBuilder.Entity("StajyerTakip.Api.Entities.BasvuruDosyasi", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Ad")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<int>("BasvuruId")
+                        .HasColumnType("integer");
+
+                    b.Property<long>("Boyut")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("DepoAdi")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)");
+
+                    b.Property<string>("IcerikTuru")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<DateTime>("YuklenmeZamani")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BasvuruId");
+
+                    b.ToTable("BasvuruDosyalari", (string)null);
+                });
+
             modelBuilder.Entity("StajyerTakip.Api.Entities.Kullanici", b =>
                 {
                     b.Property<int>("Id")
@@ -113,6 +224,86 @@ namespace StajyerTakip.Api.Migrations
                     b.ToTable("KullaniciJetonlari");
                 });
 
+            modelBuilder.Entity("StajyerTakip.Api.Entities.OgrenciProfili", b =>
+                {
+                    b.Property<int>("KullaniciId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("AdSoyad")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("Adres")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<string>("Bolum")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)");
+
+                    b.Property<DateOnly>("DogumTarihi")
+                        .HasColumnType("date");
+
+                    b.Property<string>("Fakulte")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)");
+
+                    b.Property<decimal>("GenelNotOrtalamasi")
+                        .HasPrecision(3, 2)
+                        .HasColumnType("numeric(3,2)");
+
+                    b.Property<string>("OgrenciNo")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)");
+
+                    b.Property<string>("SifreliTcKimlikNo")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<int>("Sinif")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Telefon")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<string>("Universite")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)");
+
+                    b.HasKey("KullaniciId");
+
+                    b.ToTable("OgrenciProfilleri", (string)null);
+                });
+
+            modelBuilder.Entity("StajyerTakip.Api.Entities.Basvuru", b =>
+                {
+                    b.HasOne("StajyerTakip.Api.Entities.Kullanici", "Kullanici")
+                        .WithMany()
+                        .HasForeignKey("KullaniciId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Kullanici");
+                });
+
+            modelBuilder.Entity("StajyerTakip.Api.Entities.BasvuruDosyasi", b =>
+                {
+                    b.HasOne("StajyerTakip.Api.Entities.Basvuru", null)
+                        .WithMany("Dosyalar")
+                        .HasForeignKey("BasvuruId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("StajyerTakip.Api.Entities.KullaniciJetonu", b =>
                 {
                     b.HasOne("StajyerTakip.Api.Entities.Kullanici", "Kullanici")
@@ -122,6 +313,25 @@ namespace StajyerTakip.Api.Migrations
                         .IsRequired();
 
                     b.Navigation("Kullanici");
+                });
+
+            modelBuilder.Entity("StajyerTakip.Api.Entities.OgrenciProfili", b =>
+                {
+                    b.HasOne("StajyerTakip.Api.Entities.Kullanici", null)
+                        .WithOne("Profil")
+                        .HasForeignKey("StajyerTakip.Api.Entities.OgrenciProfili", "KullaniciId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("StajyerTakip.Api.Entities.Basvuru", b =>
+                {
+                    b.Navigation("Dosyalar");
+                });
+
+            modelBuilder.Entity("StajyerTakip.Api.Entities.Kullanici", b =>
+                {
+                    b.Navigation("Profil");
                 });
 #pragma warning restore 612, 618
         }

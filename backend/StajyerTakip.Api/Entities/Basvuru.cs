@@ -1,0 +1,34 @@
+namespace StajyerTakip.Api.Entities;
+
+public class Basvuru
+{
+    public int Id { get; set; }
+
+    public string BasvuruNo { get; set; } = null!;
+
+    public int KullaniciId { get; set; }
+
+    public Kullanici Kullanici { get; set; } = null!;
+
+    public StajTuru StajTuru { get; set; }
+
+    public int IstenenIsGunu { get; set; }
+
+    public DateOnly EnErkenBaslangic { get; set; }
+
+    public DateOnly EnGecBitis { get; set; }
+
+    public string TercihEdilenBirim { get; set; } = "";
+
+    public string? OgrenciNotu { get; set; }
+
+    public BasvuruDurumu Durum { get; set; }
+
+    public DateTime KvkkOnayZamani { get; set; }
+
+    public string KvkkMetinSurumu { get; set; } = "";
+
+    public DateTime OlusturulmaZamani { get; set; } = DateTime.UtcNow;
+
+    public List<BasvuruDosyasi> Dosyalar { get; set; } = [];
+}

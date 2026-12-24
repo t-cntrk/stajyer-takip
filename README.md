@@ -29,7 +29,24 @@ Gerekenler: .NET 9 SDK ve Docker Desktop.
    dotnet ef database update --project backend/StajyerTakip.Api
    ```
 
-5. API'yi başlatın: `dotnet run --project backend/StajyerTakip.Api`
-6. Kontrol edin: <http://localhost:5080/api/saglik>
+5. İlk yönetici hesabının bilgilerini belirleyin. Hesap, API ilk açıldığında oluşturulur:
+
+   ```powershell
+   dotnet user-secrets set "IlkYonetici:Eposta" "yonetici@ornek.com" --project backend/StajyerTakip.Api
+   dotnet user-secrets set "IlkYonetici:Sifre" "SIFRENIZ" --project backend/StajyerTakip.Api
+   ```
+
+6. T.C. kimlik no ve yüklenen dosyaların şifrelenmesi için rastgele bir anahtar oluşturun:
+
+   ```powershell
+   $b = New-Object byte[] 32
+   [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($b)
+   dotnet user-secrets set "Sifreleme:Anahtar" ([Convert]::ToBase64String($b)) --project backend/StajyerTakip.Api | Out-Null
+   ```
+
+   Bu adımı yalnızca bir kez uygulayın. Anahtar değişirse önceki kayıtlar okunamaz.
+
+7. API'yi başlatın: `dotnet run --project backend/StajyerTakip.Api`
+8. Kontrol edin: <http://localhost:5080/api/saglik>
 
 Gönderilen e-postalar gerçek adreslere gitmez, <http://localhost:8026> adresinde görünür.

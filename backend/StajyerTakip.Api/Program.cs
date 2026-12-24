@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
@@ -10,6 +11,8 @@ using StajyerTakip.Api.Hatalar;
 using StajyerTakip.Api.Repositories;
 using StajyerTakip.Api.Services;
 
+CultureInfo.DefaultThreadCurrentCulture = CultureInfo.InvariantCulture;
+
 var builder = WebApplication.CreateBuilder(args);
 
 var baglanti = builder.Configuration.GetConnectionString("Varsayilan")
@@ -21,13 +24,19 @@ builder.Services.AddDbContext<AppDbContext>(options => options.UseNpgsql(baglant
 builder.Services.Configure<UygulamaAyarlari>(builder.Configuration.GetSection("Uygulama"));
 builder.Services.Configure<EpostaAyarlari>(builder.Configuration.GetSection("Eposta"));
 builder.Services.Configure<IlkYoneticiAyarlari>(builder.Configuration.GetSection("IlkYonetici"));
+builder.Services.Configure<SifrelemeAyarlari>(builder.Configuration.GetSection("Sifreleme"));
+builder.Services.Configure<DepolamaAyarlari>(builder.Configuration.GetSection("Depolama"));
 
 builder.Services.AddScoped<IKullaniciRepository, KullaniciRepository>();
+builder.Services.AddScoped<IBasvuruRepository, BasvuruRepository>();
 builder.Services.AddScoped<IEpostaGonderici, SmtpEpostaGonderici>();
 builder.Services.AddScoped<JetonServisi>();
 builder.Services.AddScoped<HesapServisi>();
 builder.Services.AddScoped<GirisServisi>();
 builder.Services.AddScoped<KullaniciServisi>();
+builder.Services.AddScoped<BasvuruServisi>();
+builder.Services.AddSingleton<SifrelemeServisi>();
+builder.Services.AddSingleton<DosyaDeposu>();
 builder.Services.AddScoped<OturumOlaylari>();
 builder.Services.AddSingleton<IPasswordHasher<Kullanici>, PasswordHasher<Kullanici>>();
 
@@ -54,6 +63,8 @@ builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<HataYakalayici>();
 
 var app = builder.Build();
+
+app.Services.GetRequiredService<SifrelemeServisi>();
 
 using (var kapsam = app.Services.CreateScope())
 {

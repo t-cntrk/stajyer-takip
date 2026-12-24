@@ -1,4 +1,3 @@
-using System.Security.Claims;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -95,7 +94,7 @@ public class HesapController(HesapServisi hesapServisi, GirisServisi girisServis
     [HttpGet("ben")]
     public async Task<IActionResult> Ben()
     {
-        var kullanici = await girisServisi.KullaniciGetirAsync(KullaniciId);
+        var kullanici = await girisServisi.KullaniciGetirAsync(User.KullaniciId());
 
         return Ok(KullaniciYaniti.Olustur(kullanici));
     }
@@ -104,12 +103,10 @@ public class HesapController(HesapServisi hesapServisi, GirisServisi girisServis
     [HttpPut("iki-adimli-dogrulama")]
     public async Task<IActionResult> IkiAdimliAyarla(IkiAdimliIstegi istek)
     {
-        await girisServisi.IkiAdimliAyarlaAsync(KullaniciId, istek.Acik);
+        await girisServisi.IkiAdimliAyarlaAsync(User.KullaniciId(), istek.Acik);
 
         return Ok(new MesajYaniti(istek.Acik ? "İki adımlı doğrulama açıldı." : "İki adımlı doğrulama kapatıldı."));
     }
-
-    private int KullaniciId => int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
 
     private async Task<IActionResult> OturumAcAsync(Kullanici kullanici)
     {

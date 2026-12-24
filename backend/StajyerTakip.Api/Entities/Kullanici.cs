@@ -21,4 +21,6 @@ public class Kullanici
     public string GuvenlikDamgasi { get; set; } = Guid.NewGuid().ToString("N");
 
     public DateTime OlusturulmaZamani { get; set; } = DateTime.UtcNow;
+
+    public OgrenciProfili? Profil { get; set; }
 }

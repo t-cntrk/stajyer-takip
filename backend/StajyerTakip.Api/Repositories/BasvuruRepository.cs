@@ -1,0 +1,65 @@
+using Microsoft.EntityFrameworkCore;
+using Npgsql;
+using StajyerTakip.Api.Data;
+using StajyerTakip.Api.Entities;
+using StajyerTakip.Api.Hatalar;
+
+namespace StajyerTakip.Api.Repositories;
+
+public class BasvuruRepository(AppDbContext db) : IBasvuruRepository
+{
+    public Task<Kullanici?> OgrenciBulAsync(int kullaniciId)
+    {
+        return db.Kullanicilar
+            .Include(k => k.Profil)
+            .FirstOrDefaultAsync(k => k.Id == kullaniciId);
+    }
+
+    public Task<bool> AktifBasvuruVarMiAsync(int kullaniciId)
+    {
+        return db.Basvurular.AnyAsync(b =>
+            b.KullaniciId == kullaniciId
+            && b.Durum != BasvuruDurumu.Reddedildi
+            && b.Durum != BasvuruDurumu.OgrenciVazgecti
+            && b.Durum != BasvuruDurumu.Kapandi);
+    }
+
+    public Task<List<Basvuru>> OgrencininBasvurulariAsync(int kullaniciId)
+    {
+        return db.Basvurular
+            .AsNoTracking()
+            .Where(b => b.KullaniciId == kullaniciId)
+            .OrderByDescending(b => b.Id)
+            .ToListAsync();
+    }
+
+    public Task<Basvuru?> BulAsync(int id)
+    {
+        return db.Basvurular
+            .Include(b => b.Dosyalar)
+            .Include(b => b.Kullanici)
+            .ThenInclude(k => k.Profil)
+            .FirstOrDefaultAsync(b => b.Id == id);
+    }
+
+    public void Ekle(Basvuru basvuru)
+    {
+        db.Basvurular.Add(basvuru);
+    }
+
+    public async Task KaydetAsync()
+    {
+        try
+        {
+            await db.SaveChangesAsync();
+        }
+        catch (DbUpdateException hata) when (hata.InnerException is PostgresException
+        {
+            SqlState: PostgresErrorCodes.UniqueViolation,
+            ConstraintName: AppDbContext.AktifBasvuruIndeksi
+        })
+        {
+            throw new IsKuraliException("Devam eden bir başvurunuz var.", StatusCodes.Status409Conflict);
+        }
+    }
+}
