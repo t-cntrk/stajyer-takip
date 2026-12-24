@@ -38,14 +38,19 @@ function hataOlustur(durum: number, govde: HataGovdesi | null) {
 }
 
 async function istek<T>(metot: string, yol: string, govde?: unknown): Promise<T> {
+  const secenekler: RequestInit = { method: metot }
+
+  if (govde instanceof FormData) {
+    secenekler.body = govde
+  } else if (govde !== undefined) {
+    secenekler.headers = { 'Content-Type': 'application/json' }
+    secenekler.body = JSON.stringify(govde)
+  }
+
   let yanit: Response
 
   try {
-    yanit = await fetch(`/api${yol}`, {
-      method: metot,
-      headers: govde === undefined ? undefined : { 'Content-Type': 'application/json' },
-      body: govde === undefined ? undefined : JSON.stringify(govde),
-    })
+    yanit = await fetch(`/api${yol}`, secenekler)
   } catch {
     throw hataOlustur(0, null)
   }

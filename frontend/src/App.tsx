@@ -1,5 +1,6 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { KorumaliSayfa } from './bilesenler/KorumaliSayfa'
+import { BasvuruFormu } from './basvuru/BasvuruFormu'
 import { AnaSayfa } from './sayfalar/AnaSayfa'
 import { EpostaDogrula } from './sayfalar/EpostaDogrula'
 import { Giris } from './sayfalar/Giris'
@@ -17,6 +18,7 @@ export function App() {
       <Route path="/sifre-sifirla" element={<SifreSifirla />} />
       <Route element={<KorumaliSayfa />}>
         <Route path="/" element={<AnaSayfa />} />
+        <Route path="/basvuru" element={<BasvuruFormu />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

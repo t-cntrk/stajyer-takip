@@ -41,3 +41,12 @@ export type BasvuruOzeti = {
   enGecBitis: string
   olusturulmaZamani: string
 }
+
+export type BasvuruYaniti = {
+  ozet: BasvuruOzeti
+}
+
+export type KvkkYaniti = {
+  surum: string
+  metin: string
+}

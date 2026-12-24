@@ -124,7 +124,9 @@ dd {
   font-weight: 600;
 }
 
-.alan input {
+.alan input,
+.alan select,
+.alan textarea {
   width: 100%;
   min-height: 2.75rem;
   padding: 0.5rem 0.75rem;
@@ -135,7 +137,7 @@ dd {
   font: inherit;
 }
 
-.alan input[aria-invalid] {
+.alan [aria-invalid] {
   border-color: var(--hata);
 }
 
@@ -153,7 +155,9 @@ dd {
   color: var(--soluk);
 }
 
-button {
+button,
+.dugme {
+  display: inline-block;
   min-height: 2.75rem;
   padding: 0.5rem 1.25rem;
   color: #ffffff;
@@ -166,7 +170,12 @@ button {
   cursor: pointer;
 }
 
-button:hover {
+.dugme {
+  text-decoration: none;
+}
+
+button:hover,
+.dugme:hover {
   background: var(--ana-koyu);
 }
 
@@ -272,4 +281,53 @@ dt {
 
 dd {
   margin: 0;
+}
+
+.form-sayfasi {
+  max-width: 36rem;
+}
+
+.form-sayfasi h2 {
+  margin-bottom: 1rem;
+  font-size: 1.25rem;
+}
+
+.form-sayfasi h2:focus {
+  outline: none;
+}
+
+.form-sayfasi dl {
+  margin-bottom: 1.5rem;
+}
+
+.adim-bilgisi {
+  margin-bottom: 0.25rem;
+  color: var(--soluk);
+}
+
+.form-dugmeleri {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.dosya {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.onay {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.onay input {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0.125rem 0 0;
 }

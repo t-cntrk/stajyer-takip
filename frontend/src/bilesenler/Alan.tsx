@@ -1,4 +1,5 @@
 import { useId, type InputHTMLAttributes } from 'react'
+import { AlanCercevesi } from './AlanCercevesi'
 
 type AlanProps = InputHTMLAttributes<HTMLInputElement> & {
   etiket: string
@@ -8,22 +9,15 @@ type AlanProps = InputHTMLAttributes<HTMLInputElement> & {
 
 export function Alan({ etiket, hata, ipucu, ...ozellikler }: AlanProps) {
   const id = useId()
-  const aciklama = hata ?? ipucu
 
   return (
-    <div className="alan">
-      <label htmlFor={id}>{etiket}</label>
+    <AlanCercevesi id={id} etiket={etiket} hata={hata} ipucu={ipucu}>
       <input
         id={id}
         aria-invalid={hata ? true : undefined}
-        aria-describedby={aciklama ? `${id}-aciklama` : undefined}
+        aria-describedby={hata || ipucu ? `${id}-aciklama` : undefined}
         {...ozellikler}
       />
-      {aciklama && (
-        <p id={`${id}-aciklama`} className={hata ? 'alan-hatasi' : 'alan-ipucu'}>
-          {aciklama}
-        </p>
-      )}
-    </div>
+    </AlanCercevesi>
   )
 }
