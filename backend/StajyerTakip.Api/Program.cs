@@ -35,6 +35,7 @@ builder.Services.AddScoped<HesapServisi>();
 builder.Services.AddScoped<GirisServisi>();
 builder.Services.AddScoped<KullaniciServisi>();
 builder.Services.AddScoped<BasvuruServisi>();
+builder.Services.AddScoped<DurumServisi>();
 builder.Services.AddSingleton<SifrelemeServisi>();
 builder.Services.AddSingleton<DosyaDeposu>();
 builder.Services.AddScoped<OturumOlaylari>();

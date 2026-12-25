@@ -133,6 +133,141 @@ namespace StajyerTakip.Api.Migrations
                     b.ToTable("BasvuruDosyalari", (string)null);
                 });
 
+            modelBuilder.Entity("StajyerTakip.Api.Entities.DurumGecmisi", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Aciklama")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)");
+
+                    b.Property<int>("BasvuruId")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("NedenId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("OncekiDurum")
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)");
+
+                    b.Property<int>("YapanId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("YeniDurum")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)");
+
+                    b.Property<DateTime>("Zaman")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BasvuruId");
+
+                    b.HasIndex("NedenId");
+
+                    b.HasIndex("YapanId");
+
+                    b.ToTable("DurumGecmisi", (string)null);
+                });
+
+            modelBuilder.Entity("StajyerTakip.Api.Entities.DurumNedeni", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Ad")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<bool>("Aktif")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Durum")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("DurumNedenleri");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Ad = "Kontenjan dolu",
+                            Aktif = true,
+                            Durum = "Reddedildi"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Ad = "Tarihler uygun değil",
+                            Aktif = true,
+                            Durum = "Reddedildi"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Ad = "Bölüm uygun değil",
+                            Aktif = true,
+                            Durum = "Reddedildi"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Ad = "Mülakat olumsuz",
+                            Aktif = true,
+                            Durum = "Reddedildi"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Ad = "Diğer",
+                            Aktif = true,
+                            Durum = "Reddedildi"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Ad = "Başka yerde staj buldu",
+                            Aktif = true,
+                            Durum = "OgrenciVazgecti"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Ad = "Kişisel nedenler",
+                            Aktif = true,
+                            Durum = "OgrenciVazgecti"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Ad = "Tarihler uymadı",
+                            Aktif = true,
+                            Durum = "OgrenciVazgecti"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Ad = "Diğer",
+                            Aktif = true,
+                            Durum = "OgrenciVazgecti"
+                        });
+                });
+
             modelBuilder.Entity("StajyerTakip.Api.Entities.Kullanici", b =>
                 {
                     b.Property<int>("Id")
@@ -304,6 +439,30 @@ namespace StajyerTakip.Api.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("StajyerTakip.Api.Entities.DurumGecmisi", b =>
+                {
+                    b.HasOne("StajyerTakip.Api.Entities.Basvuru", null)
+                        .WithMany("Gecmis")
+                        .HasForeignKey("BasvuruId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("StajyerTakip.Api.Entities.DurumNedeni", "Neden")
+                        .WithMany()
+                        .HasForeignKey("NedenId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("StajyerTakip.Api.Entities.Kullanici", "Yapan")
+                        .WithMany()
+                        .HasForeignKey("YapanId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.Navigation("Neden");
+
+                    b.Navigation("Yapan");
+                });
+
             modelBuilder.Entity("StajyerTakip.Api.Entities.KullaniciJetonu", b =>
                 {
                     b.HasOne("StajyerTakip.Api.Entities.Kullanici", "Kullanici")
@@ -327,6 +486,8 @@ namespace StajyerTakip.Api.Migrations
             modelBuilder.Entity("StajyerTakip.Api.Entities.Basvuru", b =>
                 {
                     b.Navigation("Dosyalar");
+
+                    b.Navigation("Gecmis");
                 });
 
             modelBuilder.Entity("StajyerTakip.Api.Entities.Kullanici", b =>

@@ -12,6 +12,10 @@ public interface IBasvuruRepository
 
     Task<Basvuru?> BulAsync(int id);
 
+    Task<List<DurumNedeni>> NedenleriListeleAsync();
+
+    Task<DurumNedeni?> NedenBulAsync(int id);
+
     void Ekle(Basvuru basvuru);
 
     Task KaydetAsync();

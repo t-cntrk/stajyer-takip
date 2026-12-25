@@ -9,7 +9,7 @@ namespace StajyerTakip.Api.Controllers;
 
 [ApiController]
 [Route("api/basvurular")]
-public class BasvurularController(BasvuruServisi basvuruServisi) : ControllerBase
+public class BasvurularController(BasvuruServisi basvuruServisi, DurumServisi durumServisi) : ControllerBase
 {
     private const int EnFazlaIstekBoyutu = 32 * 1024 * 1024;
 
@@ -40,6 +40,22 @@ public class BasvurularController(BasvuruServisi basvuruServisi) : ControllerBas
     [HttpGet("{id:int}")]
     public async Task<IActionResult> Getir(int id)
     {
+        return Ok(await basvuruServisi.GetirAsync(id, User.KullaniciId(), KullaniciRolu));
+    }
+
+    [Authorize(Roles = nameof(Rol.IkYetkilisi))]
+    [HttpGet("durum-nedenleri")]
+    public async Task<IActionResult> DurumNedenleri()
+    {
+        return Ok(await durumServisi.NedenleriListeleAsync());
+    }
+
+    [Authorize(Roles = nameof(Rol.IkYetkilisi))]
+    [HttpPost("{id:int}/durum")]
+    public async Task<IActionResult> DurumDegistir(int id, DurumIstegi istek)
+    {
+        await durumServisi.DurumDegistirAsync(id, istek, User.KullaniciId());
+
         return Ok(await basvuruServisi.GetirAsync(id, User.KullaniciId(), KullaniciRolu));
     }
 

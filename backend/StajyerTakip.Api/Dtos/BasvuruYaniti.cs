@@ -44,4 +44,6 @@ public record BasvuruYaniti(
     decimal GenelNotOrtalamasi,
     string TercihEdilenBirim,
     string? OgrenciNotu,
-    List<BasvuruDosyasiYaniti> Dosyalar);
+    List<BasvuruDosyasiYaniti> Dosyalar,
+    List<DurumGecmisiYaniti> Gecmis,
+    List<BasvuruDurumu> SonrakiDurumlar);

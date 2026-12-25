@@ -13,6 +13,8 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
 
     public DbSet<Basvuru> Basvurular => Set<Basvuru>();
 
+    public DbSet<DurumNedeni> DurumNedenleri => Set<DurumNedeni>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Kullanici>(kullanici =>
@@ -82,6 +84,32 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             dosya.Property(d => d.Ad).HasMaxLength(200);
             dosya.Property(d => d.DepoAdi).HasMaxLength(32);
             dosya.Property(d => d.IcerikTuru).HasMaxLength(50);
+        });
+
+        modelBuilder.Entity<DurumGecmisi>(gecmis =>
+        {
+            gecmis.ToTable("DurumGecmisi");
+            gecmis.Property(g => g.OncekiDurum).HasConversion<string>().HasMaxLength(30);
+            gecmis.Property(g => g.YeniDurum).HasConversion<string>().HasMaxLength(30);
+            gecmis.Property(g => g.Aciklama).HasMaxLength(1000);
+            gecmis.HasOne(g => g.Yapan).WithMany().HasForeignKey(g => g.YapanId).OnDelete(DeleteBehavior.NoAction);
+            gecmis.HasOne(g => g.Neden).WithMany().HasForeignKey(g => g.NedenId).OnDelete(DeleteBehavior.Restrict);
+        });
+
+        modelBuilder.Entity<DurumNedeni>(neden =>
+        {
+            neden.Property(n => n.Durum).HasConversion<string>().HasMaxLength(30);
+            neden.Property(n => n.Ad).HasMaxLength(100);
+            neden.HasData(
+                new DurumNedeni { Id = 1, Durum = BasvuruDurumu.Reddedildi, Ad = "Kontenjan dolu" },
+                new DurumNedeni { Id = 2, Durum = BasvuruDurumu.Reddedildi, Ad = "Tarihler uygun değil" },
+                new DurumNedeni { Id = 3, Durum = BasvuruDurumu.Reddedildi, Ad = "Bölüm uygun değil" },
+                new DurumNedeni { Id = 4, Durum = BasvuruDurumu.Reddedildi, Ad = "Mülakat olumsuz" },
+                new DurumNedeni { Id = 5, Durum = BasvuruDurumu.Reddedildi, Ad = "Diğer" },
+                new DurumNedeni { Id = 6, Durum = BasvuruDurumu.OgrenciVazgecti, Ad = "Başka yerde staj buldu" },
+                new DurumNedeni { Id = 7, Durum = BasvuruDurumu.OgrenciVazgecti, Ad = "Kişisel nedenler" },
+                new DurumNedeni { Id = 8, Durum = BasvuruDurumu.OgrenciVazgecti, Ad = "Tarihler uymadı" },
+                new DurumNedeni { Id = 9, Durum = BasvuruDurumu.OgrenciVazgecti, Ad = "Diğer" });
         });
     }
 }

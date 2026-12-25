@@ -39,7 +39,26 @@ public class BasvuruRepository(AppDbContext db) : IBasvuruRepository
             .Include(b => b.Dosyalar)
             .Include(b => b.Kullanici)
             .ThenInclude(k => k.Profil)
+            .Include(b => b.Gecmis)
+            .ThenInclude(g => g.Neden)
+            .Include(b => b.Gecmis)
+            .ThenInclude(g => g.Yapan)
+            .AsSplitQuery()
             .FirstOrDefaultAsync(b => b.Id == id);
+    }
+
+    public Task<List<DurumNedeni>> NedenleriListeleAsync()
+    {
+        return db.DurumNedenleri
+            .AsNoTracking()
+            .Where(n => n.Aktif)
+            .OrderBy(n => n.Id)
+            .ToListAsync();
+    }
+
+    public Task<DurumNedeni?> NedenBulAsync(int id)
+    {
+        return db.DurumNedenleri.FirstOrDefaultAsync(n => n.Id == id);
     }
 
     public void Ekle(Basvuru basvuru)

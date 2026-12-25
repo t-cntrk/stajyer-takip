@@ -31,4 +31,6 @@ public class Basvuru
     public DateTime OlusturulmaZamani { get; set; } = DateTime.UtcNow;
 
     public List<BasvuruDosyasi> Dosyalar { get; set; } = [];
+
+    public List<DurumGecmisi> Gecmis { get; set; } = [];
 }

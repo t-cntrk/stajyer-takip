@@ -46,7 +46,8 @@ public class BasvuruServisi(
             OgrenciNotu = istek.OgrenciNotu?.Trim(),
             Durum = BasvuruDurumu.BasvuruAlindi,
             KvkkOnayZamani = DateTime.UtcNow,
-            KvkkMetinSurumu = KvkkMetni.Surum
+            KvkkMetinSurumu = KvkkMetni.Surum,
+            Gecmis = [new DurumGecmisi { YeniDurum = BasvuruDurumu.BasvuruAlindi, Yapan = ogrenci }]
         };
 
         try
@@ -75,7 +76,7 @@ public class BasvuruServisi(
 
         await OnayEpostasiGonderAsync(basvuru);
 
-        return YanitOlustur(basvuru);
+        return YanitOlustur(basvuru, ogrenci.Rol);
     }
 
     public async Task<List<BasvuruOzeti>> BenimBasvurularimAsync(int kullaniciId)
@@ -87,7 +88,7 @@ public class BasvuruServisi(
 
     public async Task<BasvuruYaniti> GetirAsync(int basvuruId, int kullaniciId, Rol rol)
     {
-        return YanitOlustur(await ErisilebilirBasvuruBulAsync(basvuruId, kullaniciId, rol));
+        return YanitOlustur(await ErisilebilirBasvuruBulAsync(basvuruId, kullaniciId, rol), rol);
     }
 
     public async Task<(BasvuruDosyasi Dosya, byte[] Icerik)> DosyaGetirAsync(
@@ -170,9 +171,10 @@ public class BasvuruServisi(
         profil.GenelNotOrtalamasi = istek.GenelNotOrtalamasi!.Value;
     }
 
-    private BasvuruYaniti YanitOlustur(Basvuru basvuru)
+    private BasvuruYaniti YanitOlustur(Basvuru basvuru, Rol rol)
     {
         var profil = basvuru.Kullanici.Profil!;
+        var ikMi = rol == Rol.IkYetkilisi;
 
         return new BasvuruYaniti(
             BasvuruOzeti.Olustur(basvuru),
@@ -190,7 +192,18 @@ public class BasvuruServisi(
             profil.GenelNotOrtalamasi,
             basvuru.TercihEdilenBirim,
             basvuru.OgrenciNotu,
-            basvuru.Dosyalar.Select(d => new BasvuruDosyasiYaniti(d.Id, d.Ad, d.Boyut)).ToList());
+            basvuru.Dosyalar.Select(d => new BasvuruDosyasiYaniti(d.Id, d.Ad, d.Boyut)).ToList(),
+            basvuru.Gecmis
+                .OrderBy(g => g.Zaman)
+                .Select(g => new DurumGecmisiYaniti(
+                    g.OncekiDurum,
+                    g.YeniDurum,
+                    g.Neden?.Ad,
+                    ikMi ? g.Aciklama : null,
+                    ikMi ? g.Yapan.Eposta : null,
+                    g.Zaman))
+                .ToList(),
+            ikMi ? DurumKurallari.SonrakiDurumlar(basvuru.Durum) : []);
     }
 
     private async Task OnayEpostasiGonderAsync(Basvuru basvuru)
