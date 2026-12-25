@@ -1,3 +1,4 @@
+using StajyerTakip.Api.Dtos;
 using StajyerTakip.Api.Entities;
 
 namespace StajyerTakip.Api.Repositories;
@@ -9,6 +10,12 @@ public interface IBasvuruRepository
     Task<bool> AktifBasvuruVarMiAsync(int kullaniciId);
 
     Task<List<Basvuru>> OgrencininBasvurulariAsync(int kullaniciId);
+
+    Task<(List<Basvuru> Kayitlar, int Toplam)> ListeleAsync(BasvuruFiltresi filtre);
+
+    Task<List<Kullanici>> PersonelListeleAsync();
+
+    Task<bool> PersonelVarMiAsync(int kullaniciId, Rol rol);
 
     Task<Basvuru?> BulAsync(int id);
 

@@ -24,6 +24,22 @@ public class Basvuru
 
     public BasvuruDurumu Durum { get; set; }
 
+    public DateOnly? KesinBaslangic { get; set; }
+
+    public DateOnly? KesinBitis { get; set; }
+
+    public int? KesinIsGunu { get; set; }
+
+    public string? TarihSapmaNedeni { get; set; }
+
+    public int? EgiticiId { get; set; }
+
+    public Kullanici? Egitici { get; set; }
+
+    public int? SorumluId { get; set; }
+
+    public Kullanici? Sorumlu { get; set; }
+
     public DateTime KvkkOnayZamani { get; set; }
 
     public string KvkkMetinSurumu { get; set; } = "";
@@ -33,4 +49,6 @@ public class Basvuru
     public List<BasvuruDosyasi> Dosyalar { get; set; } = [];
 
     public List<DurumGecmisi> Gecmis { get; set; } = [];
+
+    public List<Mulakat> Mulakatlar { get; set; } = [];
 }

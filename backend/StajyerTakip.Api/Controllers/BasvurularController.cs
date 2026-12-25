@@ -44,6 +44,20 @@ public class BasvurularController(BasvuruServisi basvuruServisi, DurumServisi du
     }
 
     [Authorize(Roles = nameof(Rol.IkYetkilisi))]
+    [HttpGet]
+    public async Task<IActionResult> Listele([FromQuery] BasvuruFiltresi filtre)
+    {
+        return Ok(await basvuruServisi.ListeleAsync(filtre));
+    }
+
+    [Authorize(Roles = nameof(Rol.IkYetkilisi))]
+    [HttpGet("personel")]
+    public async Task<IActionResult> Personel()
+    {
+        return Ok(await basvuruServisi.PersonelListeleAsync());
+    }
+
+    [Authorize(Roles = nameof(Rol.IkYetkilisi))]
     [HttpGet("durum-nedenleri")]
     public async Task<IActionResult> DurumNedenleri()
     {
@@ -56,7 +70,34 @@ public class BasvurularController(BasvuruServisi basvuruServisi, DurumServisi du
     {
         await durumServisi.DurumDegistirAsync(id, istek, User.KullaniciId());
 
-        return Ok(await basvuruServisi.GetirAsync(id, User.KullaniciId(), KullaniciRolu));
+        return await Getir(id);
+    }
+
+    [Authorize(Roles = nameof(Rol.IkYetkilisi))]
+    [HttpPost("{id:int}/kabul")]
+    public async Task<IActionResult> KabulEt(int id, KabulIstegi istek)
+    {
+        await durumServisi.KabulEtAsync(id, istek, User.KullaniciId());
+
+        return await Getir(id);
+    }
+
+    [Authorize(Roles = nameof(Rol.IkYetkilisi))]
+    [HttpPost("{id:int}/mulakat")]
+    public async Task<IActionResult> MulakataDavetEt(int id, MulakatIstegi istek)
+    {
+        await durumServisi.MulakataDavetEtAsync(id, istek);
+
+        return await Getir(id);
+    }
+
+    [Authorize(Roles = nameof(Rol.IkYetkilisi))]
+    [HttpPut("{id:int}/sorumlu")]
+    public async Task<IActionResult> SorumluAta(int id, SorumluIstegi istek)
+    {
+        await durumServisi.SorumluAtaAsync(id, istek.SorumluId);
+
+        return await Getir(id);
     }
 
     [HttpGet("{id:int}/dosyalar/{dosyaId:int}")]

@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
 using StajyerTakip.Api.Data;
+using StajyerTakip.Api.Dtos;
 using StajyerTakip.Api.Entities;
 using StajyerTakip.Api.Hatalar;
 
@@ -33,10 +34,87 @@ public class BasvuruRepository(AppDbContext db) : IBasvuruRepository
             .ToListAsync();
     }
 
+    public async Task<(List<Basvuru> Kayitlar, int Toplam)> ListeleAsync(BasvuruFiltresi filtre)
+    {
+        var sorgu = db.Basvurular
+            .AsNoTracking()
+            .Include(b => b.Kullanici)
+            .ThenInclude(k => k.Profil)
+            .Include(b => b.Sorumlu)
+            .AsQueryable();
+
+        if (filtre.Durum is { } durum)
+        {
+            sorgu = sorgu.Where(b => b.Durum == durum);
+        }
+
+        if (filtre.StajTuru is { } stajTuru)
+        {
+            sorgu = sorgu.Where(b => b.StajTuru == stajTuru);
+        }
+
+        if (filtre.SorumluId is { } sorumluId)
+        {
+            sorgu = sorgu.Where(b => b.SorumluId == sorumluId);
+        }
+
+        if (filtre.Baslangic is { } baslangic)
+        {
+            sorgu = sorgu.Where(b => (b.KesinBitis ?? b.EnGecBitis) >= baslangic);
+        }
+
+        if (filtre.Bitis is { } bitis)
+        {
+            sorgu = sorgu.Where(b => (b.KesinBaslangic ?? b.EnErkenBaslangic) <= bitis);
+        }
+
+        if (!string.IsNullOrWhiteSpace(filtre.Bolum))
+        {
+            var bolum = $"%{filtre.Bolum.Trim()}%";
+            sorgu = sorgu.Where(b => EF.Functions.ILike(b.Kullanici.Profil!.Bolum, bolum));
+        }
+
+        if (!string.IsNullOrWhiteSpace(filtre.Arama))
+        {
+            var arama = $"%{filtre.Arama.Trim()}%";
+            sorgu = sorgu.Where(b =>
+                EF.Functions.ILike(b.BasvuruNo, arama)
+                || EF.Functions.ILike(b.Kullanici.Eposta, arama)
+                || EF.Functions.ILike(b.Kullanici.Profil!.AdSoyad, arama)
+                || EF.Functions.ILike(b.Kullanici.Profil!.Universite, arama));
+        }
+
+        var toplam = await sorgu.CountAsync();
+        var kayitlar = await sorgu
+            .OrderByDescending(b => b.Id)
+            .Skip((filtre.Sayfa - 1) * filtre.SayfaBoyutu)
+            .Take(filtre.SayfaBoyutu)
+            .ToListAsync();
+
+        return (kayitlar, toplam);
+    }
+
+    public Task<List<Kullanici>> PersonelListeleAsync()
+    {
+        return db.Kullanicilar
+            .AsNoTracking()
+            .Where(k => k.Rol == Rol.IkYetkilisi || k.Rol == Rol.EgiticiPersonel)
+            .OrderBy(k => k.Eposta)
+            .ToListAsync();
+    }
+
+    public Task<bool> PersonelVarMiAsync(int kullaniciId, Rol rol)
+    {
+        return db.Kullanicilar.AnyAsync(k => k.Id == kullaniciId && k.Rol == rol);
+    }
+
     public Task<Basvuru?> BulAsync(int id)
     {
         return db.Basvurular
             .Include(b => b.Dosyalar)
+            .Include(b => b.Mulakatlar)
+            .Include(b => b.Egitici)
+            .Include(b => b.Sorumlu)
             .Include(b => b.Kullanici)
             .ThenInclude(k => k.Profil)
             .Include(b => b.Gecmis)

@@ -4,6 +4,15 @@ namespace StajyerTakip.Api.Dtos;
 
 public record BasvuruDosyasiYaniti(int Id, string Ad, long Boyut);
 
+public record MulakatYaniti(DateTime Zaman, string Yer);
+
+public record KabulYaniti(
+    DateOnly KesinBaslangic,
+    DateOnly KesinBitis,
+    int KesinIsGunu,
+    string? Egitici,
+    string? TarihSapmaNedeni);
+
 public record BasvuruOzeti(
     int Id,
     string BasvuruNo,
@@ -31,7 +40,7 @@ public record BasvuruOzeti(
 public record BasvuruYaniti(
     BasvuruOzeti Ozet,
     string AdSoyad,
-    string TcKimlikNo,
+    string? TcKimlikNo,
     DateOnly DogumTarihi,
     string Telefon,
     string Eposta,
@@ -45,5 +54,8 @@ public record BasvuruYaniti(
     string TercihEdilenBirim,
     string? OgrenciNotu,
     List<BasvuruDosyasiYaniti> Dosyalar,
+    KabulYaniti? Kabul,
+    MulakatYaniti? Mulakat,
+    int? SorumluId,
     List<DurumGecmisiYaniti> Gecmis,
     List<BasvuruDurumu> SonrakiDurumlar);

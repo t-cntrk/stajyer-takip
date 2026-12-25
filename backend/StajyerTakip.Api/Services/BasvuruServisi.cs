@@ -1,4 +1,3 @@
-using System.Globalization;
 using StajyerTakip.Api.Dtos;
 using StajyerTakip.Api.Entities;
 using StajyerTakip.Api.Hatalar;
@@ -10,10 +9,9 @@ public class BasvuruServisi(
     IBasvuruRepository repository,
     DosyaDeposu dosyaDeposu,
     SifrelemeServisi sifreleme,
-    IEpostaGonderici epostaGonderici,
-    ILogger<BasvuruServisi> logger)
+    BildirimServisi bildirimServisi)
 {
-    private static readonly CultureInfo Turkce = CultureInfo.GetCultureInfo("tr-TR");
+    private const int EnFazlaSayfaBoyutu = 200;
 
     public async Task<BasvuruYaniti> BasvurAsync(int kullaniciId, BasvuruIstegi istek)
     {
@@ -74,7 +72,7 @@ public class BasvuruServisi(
             throw;
         }
 
-        await OnayEpostasiGonderAsync(basvuru);
+        await bildirimServisi.BasvuruAlindiAsync(basvuru);
 
         return YanitOlustur(basvuru, ogrenci.Rol);
     }
@@ -86,6 +84,24 @@ public class BasvuruServisi(
         return basvurular.Select(BasvuruOzeti.Olustur).ToList();
     }
 
+    public async Task<SayfaYaniti<BasvuruKarti>> ListeleAsync(BasvuruFiltresi filtre)
+    {
+        filtre.Sayfa = Math.Clamp(filtre.Sayfa, 1, 100_000);
+        filtre.SayfaBoyutu = Math.Clamp(filtre.SayfaBoyutu, 1, EnFazlaSayfaBoyutu);
+
+        var (basvurular, toplam) = await repository.ListeleAsync(filtre);
+
+        return new SayfaYaniti<BasvuruKarti>(
+            toplam, filtre.Sayfa, filtre.SayfaBoyutu, basvurular.Select(BasvuruKarti.Olustur).ToList());
+    }
+
+    public async Task<List<PersonelYaniti>> PersonelListeleAsync()
+    {
+        var personel = await repository.PersonelListeleAsync();
+
+        return personel.Select(k => new PersonelYaniti(k.Id, k.Eposta, k.Rol)).ToList();
+    }
+
     public async Task<BasvuruYaniti> GetirAsync(int basvuruId, int kullaniciId, Rol rol)
     {
         return YanitOlustur(await ErisilebilirBasvuruBulAsync(basvuruId, kullaniciId, rol), rol);
@@ -95,8 +111,12 @@ public class BasvuruServisi(
         int basvuruId, int dosyaId, int kullaniciId, Rol rol)
     {
         var basvuru = await ErisilebilirBasvuruBulAsync(basvuruId, kullaniciId, rol);
-        var dosya = basvuru.Dosyalar.FirstOrDefault(d => d.Id == dosyaId)
-            ?? throw new IsKuraliException("Dosya bulunamadı.", StatusCodes.Status404NotFound);
+        var dosya = rol == Rol.EgiticiPersonel ? null : basvuru.Dosyalar.FirstOrDefault(d => d.Id == dosyaId);
+
+        if (dosya is null)
+        {
+            throw new IsKuraliException("Dosya bulunamadı.", StatusCodes.Status404NotFound);
+        }
 
         return (dosya, await dosyaDeposu.OkuAsync(dosya.DepoAdi));
     }
@@ -105,12 +125,17 @@ public class BasvuruServisi(
     {
         var basvuru = await repository.BulAsync(basvuruId);
 
-        if (basvuru is null || (rol != Rol.IkYetkilisi && basvuru.KullaniciId != kullaniciId))
+        var erisebilir = basvuru is not null && rol switch
         {
-            throw new IsKuraliException("Başvuru bulunamadı.", StatusCodes.Status404NotFound);
-        }
+            Rol.IkYetkilisi => true,
+            Rol.Ogrenci => basvuru.KullaniciId == kullaniciId,
+            Rol.EgiticiPersonel => basvuru.EgiticiId == kullaniciId,
+            _ => false
+        };
 
-        return basvuru;
+        return erisebilir
+            ? basvuru!
+            : throw new IsKuraliException("Başvuru bulunamadı.", StatusCodes.Status404NotFound);
     }
 
     private static void KurallariKontrolEt(BasvuruIstegi istek)
@@ -175,11 +200,13 @@ public class BasvuruServisi(
     {
         var profil = basvuru.Kullanici.Profil!;
         var ikMi = rol == Rol.IkYetkilisi;
+        var egiticiMi = rol == Rol.EgiticiPersonel;
+        var mulakat = basvuru.Mulakatlar.OrderBy(m => m.OlusturulmaZamani).LastOrDefault();
 
         return new BasvuruYaniti(
             BasvuruOzeti.Olustur(basvuru),
             profil.AdSoyad,
-            sifreleme.MetinCoz(profil.SifreliTcKimlikNo),
+            egiticiMi ? null : sifreleme.MetinCoz(profil.SifreliTcKimlikNo),
             profil.DogumTarihi,
             profil.Telefon,
             basvuru.Kullanici.Eposta,
@@ -192,7 +219,17 @@ public class BasvuruServisi(
             profil.GenelNotOrtalamasi,
             basvuru.TercihEdilenBirim,
             basvuru.OgrenciNotu,
-            basvuru.Dosyalar.Select(d => new BasvuruDosyasiYaniti(d.Id, d.Ad, d.Boyut)).ToList(),
+            egiticiMi ? [] : basvuru.Dosyalar.Select(d => new BasvuruDosyasiYaniti(d.Id, d.Ad, d.Boyut)).ToList(),
+            basvuru.KesinBaslangic is null
+                ? null
+                : new KabulYaniti(
+                    basvuru.KesinBaslangic.Value,
+                    basvuru.KesinBitis!.Value,
+                    basvuru.KesinIsGunu!.Value,
+                    basvuru.Egitici?.Eposta,
+                    ikMi ? basvuru.TarihSapmaNedeni : null),
+            mulakat is null ? null : new MulakatYaniti(mulakat.Zaman, mulakat.Yer),
+            ikMi ? basvuru.SorumluId : null,
             basvuru.Gecmis
                 .OrderBy(g => g.Zaman)
                 .Select(g => new DurumGecmisiYaniti(
@@ -204,30 +241,5 @@ public class BasvuruServisi(
                     g.Zaman))
                 .ToList(),
             ikMi ? DurumKurallari.SonrakiDurumlar(basvuru.Durum) : []);
-    }
-
-    private async Task OnayEpostasiGonderAsync(Basvuru basvuru)
-    {
-        try
-        {
-            await epostaGonderici.GonderAsync(
-                basvuru.Kullanici.Eposta,
-                $"Başvurunuz alındı: {basvuru.BasvuruNo}",
-                $"""
-                 Merhaba {basvuru.Kullanici.Profil!.AdSoyad},
-
-                 Staj başvurunuz alındı.
-
-                 Başvuru numaranız: {basvuru.BasvuruNo}
-                 Tarih aralığı: {basvuru.EnErkenBaslangic.ToString("d MMMM yyyy", Turkce)} - {basvuru.EnGecBitis.ToString("d MMMM yyyy", Turkce)}
-                 Staj süresi: {basvuru.IstenenIsGunu} iş günü
-
-                 Başvurunuzun durumu değiştiğinde size e-posta göndereceğiz.
-                 """);
-        }
-        catch (Exception hata)
-        {
-            logger.LogError(hata, "Başvuru onay e-postası gönderilemedi. Başvuru: {BasvuruNo}", basvuru.BasvuruNo);
-        }
     }
 }

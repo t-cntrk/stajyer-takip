@@ -76,6 +76,11 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             basvuru.Property(b => b.TercihEdilenBirim).HasMaxLength(150);
             basvuru.Property(b => b.OgrenciNotu).HasMaxLength(1000);
             basvuru.Property(b => b.KvkkMetinSurumu).HasMaxLength(20);
+            basvuru.Property(b => b.TarihSapmaNedeni).HasMaxLength(500);
+
+            basvuru.HasOne(b => b.Kullanici).WithMany().HasForeignKey(b => b.KullaniciId);
+            basvuru.HasOne(b => b.Egitici).WithMany().HasForeignKey(b => b.EgiticiId).OnDelete(DeleteBehavior.NoAction);
+            basvuru.HasOne(b => b.Sorumlu).WithMany().HasForeignKey(b => b.SorumluId).OnDelete(DeleteBehavior.NoAction);
         });
 
         modelBuilder.Entity<BasvuruDosyasi>(dosya =>
@@ -84,6 +89,12 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             dosya.Property(d => d.Ad).HasMaxLength(200);
             dosya.Property(d => d.DepoAdi).HasMaxLength(32);
             dosya.Property(d => d.IcerikTuru).HasMaxLength(50);
+        });
+
+        modelBuilder.Entity<Mulakat>(mulakat =>
+        {
+            mulakat.ToTable("Mulakatlar");
+            mulakat.Property(m => m.Yer).HasMaxLength(300);
         });
 
         modelBuilder.Entity<DurumGecmisi>(gecmis =>
