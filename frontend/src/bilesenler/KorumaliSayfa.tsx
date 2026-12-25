@@ -1,4 +1,4 @@
-import { Navigate, Outlet } from 'react-router-dom'
+import { Link, Navigate, Outlet } from 'react-router-dom'
 import { api } from '../api'
 import { rolAdlari } from '../etiketler'
 import { useOturum } from '../oturum'
@@ -27,10 +27,12 @@ export function KorumaliSayfa() {
   return (
     <>
       <header className="ust-cubuk">
-        <p className="marka">Stajyer Takip</p>
+        <Link to="/" className="marka">
+          Stajyer Takip
+        </Link>
         <div className="ust-cubuk-kullanici">
           <p>
-            {kullanici.eposta}
+            {kullanici.rol === 'Ogrenci' ? kullanici.eposta : <Link to="/hesabim">{kullanici.eposta}</Link>}
             <span>{rolAdlari[kullanici.rol]}</span>
           </p>
           <button type="button" className="ikincil" onClick={cikisYap} disabled={bekliyor}>

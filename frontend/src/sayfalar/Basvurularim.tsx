@@ -39,7 +39,9 @@ export function Basvurularim({ kullanici }: { kullanici: Kullanici }) {
       {basvurular?.map((basvuru) => (
         <article key={basvuru.id} className="panel basvuru">
           <div className="basvuru-baslik">
-            <h2>{basvuru.basvuruNo}</h2>
+            <h2>
+              <Link to={`/basvurular/${basvuru.id}`}>{basvuru.basvuruNo}</Link>
+            </h2>
             <span className={`durum durum-${basvuru.durum}`}>{durumAdlari[basvuru.durum]}</span>
           </div>
           <dl>

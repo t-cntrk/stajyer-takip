@@ -52,6 +52,7 @@ dd {
 }
 
 .marka {
+  text-decoration: none;
   margin: 0;
   color: var(--ana);
   font-weight: 700;
@@ -72,7 +73,7 @@ dd {
 }
 
 .genis-sayfa {
-  max-width: 60rem;
+  max-width: 80rem;
   margin: 0 auto;
   padding: 2rem 1.25rem;
 }
@@ -330,4 +331,122 @@ dd {
   width: 1.25rem;
   height: 1.25rem;
   margin: 0.125rem 0 0;
+}
+
+.sayfa-basligi {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.sayfa-basligi h1 {
+  margin: 0;
+}
+
+.filtreler {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.pano {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  overflow-x: auto;
+}
+
+.sutun {
+  flex: 0 0 15rem;
+  padding: 0.75rem;
+  background: #dfe7e9;
+  border-radius: 8px;
+}
+
+.sutun h2 {
+  font-size: 1rem;
+}
+
+.kart {
+  margin-top: 0.75rem;
+  padding: 0.75rem;
+  background: var(--yuzey);
+  border: 1px solid var(--cizgi);
+  border-radius: 6px;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.kart h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+}
+
+.kart p {
+  margin: 0;
+}
+
+.tablo-kutusu {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  background: var(--yuzey);
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--cizgi);
+  text-align: left;
+}
+
+.sayfalama {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.sayfalama p {
+  margin: 0;
+}
+
+.panel form,
+.panel > .alan {
+  max-width: 28rem;
+}
+
+.islem-dugmeleri {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.cizelge {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.cizelge p {
+  margin: 0;
+}
+
+.cizelge li + li {
+  margin-top: 0.75rem;
+}
+
+.kart button,
+.kart .dugme {
+  min-height: 2.25rem;
+  margin-top: 0.75rem;
+  padding: 0.25rem 0.75rem;
 }

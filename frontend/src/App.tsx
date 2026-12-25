@@ -1,9 +1,11 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { KorumaliSayfa } from './bilesenler/KorumaliSayfa'
 import { BasvuruFormu } from './basvuru/BasvuruFormu'
+import { BasvuruDetayi } from './detay/BasvuruDetayi'
 import { AnaSayfa } from './sayfalar/AnaSayfa'
 import { EpostaDogrula } from './sayfalar/EpostaDogrula'
 import { Giris } from './sayfalar/Giris'
+import { Hesabim } from './sayfalar/Hesabim'
 import { Kayit } from './sayfalar/Kayit'
 import { SifremiUnuttum } from './sayfalar/SifremiUnuttum'
 import { SifreSifirla } from './sayfalar/SifreSifirla'
@@ -19,6 +21,8 @@ export function App() {
       <Route element={<KorumaliSayfa />}>
         <Route path="/" element={<AnaSayfa />} />
         <Route path="/basvuru" element={<BasvuruFormu />} />
+        <Route path="/basvurular/:id" element={<BasvuruDetayi />} />
+        <Route path="/hesabim" element={<Hesabim />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

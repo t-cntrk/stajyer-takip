@@ -4,10 +4,11 @@ import { AlanCercevesi } from './AlanCercevesi'
 type SecimAlaniProps = SelectHTMLAttributes<HTMLSelectElement> & {
   etiket: string
   hata?: string
+  bosSecenek?: string
   secenekler: Record<string, string>
 }
 
-export function SecimAlani({ etiket, hata, secenekler, ...ozellikler }: SecimAlaniProps) {
+export function SecimAlani({ etiket, hata, bosSecenek = 'Seçin', secenekler, ...ozellikler }: SecimAlaniProps) {
   const id = useId()
 
   return (
@@ -18,7 +19,7 @@ export function SecimAlani({ etiket, hata, secenekler, ...ozellikler }: SecimAla
         aria-describedby={hata ? `${id}-aciklama` : undefined}
         {...ozellikler}
       >
-        <option value="">Seçin</option>
+        <option value="">{bosSecenek}</option>
         {Object.entries(secenekler).map(([deger, ad]) => (
           <option key={deger} value={deger}>
             {ad}

@@ -19,6 +19,15 @@ export const durumAdlari: Record<BasvuruDurumu, string> = {
   OgrenciVazgecti: 'Öğrenci Vazgeçti',
 }
 
+export const sonrakiAsamalar: Partial<Record<BasvuruDurumu, BasvuruDurumu>> = {
+  BasvuruAlindi: 'IncelemeyeAlindi',
+  IncelemeyeAlindi: 'MulakatYapildi',
+  MulakatYapildi: 'KabulEdildi',
+  KabulEdildi: 'StajDevamEdiyor',
+  StajDevamEdiyor: 'StajTamamlandi',
+  StajTamamlandi: 'Kapandi',
+}
+
 export const stajTuruAdlari: Record<StajTuru, string> = {
   Zorunlu: 'Zorunlu staj',
   Gonullu: 'Gönüllü staj',
@@ -26,4 +35,14 @@ export const stajTuruAdlari: Record<StajTuru, string> = {
 
 export function tarihYaz(tarih: string) {
   return new Date(tarih).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' })
+}
+
+export function zamanYaz(zaman: string) {
+  return new Date(zaman).toLocaleString('tr-TR', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  })
 }

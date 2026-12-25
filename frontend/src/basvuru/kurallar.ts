@@ -13,16 +13,17 @@ export function bugun() {
 }
 
 export function isGunuHesapla(baslangic: string, bitis: string) {
-  const gun = new Date(baslangic)
-  const son = new Date(bitis)
-  let isGunu = 0
+  const ilkGun = new Date(baslangic)
+  const gunSayisi = Math.max((new Date(bitis).getTime() - ilkGun.getTime()) / birGun + 1, 0)
+  const tamHafta = Math.floor(gunSayisi / 7)
+  let isGunu = tamHafta * 5
 
-  while (gun <= son) {
-    if (gun.getUTCDay() !== 0 && gun.getUTCDay() !== 6) {
+  for (let i = 0; i < gunSayisi % 7; i++) {
+    const haftaninGunu = (ilkGun.getUTCDay() + i) % 7
+
+    if (haftaninGunu !== 0 && haftaninGunu !== 6) {
       isGunu++
     }
-
-    gun.setUTCDate(gun.getUTCDate() + 1)
   }
 
   return isGunu
