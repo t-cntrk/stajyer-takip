@@ -8,7 +8,8 @@ namespace StajyerTakip.Api.Services;
 public class DurumServisi(
     IBasvuruRepository repository,
     IBelgeRepository belgeRepository,
-    BildirimServisi bildirimServisi)
+    BildirimServisi bildirimServisi,
+    DenetimServisi denetimServisi)
 {
     public async Task DurumDegistirAsync(int basvuruId, DurumIstegi istek, int yapanId)
     {
@@ -62,6 +63,11 @@ public class DurumServisi(
         basvuru.TarihSapmaNedeni = aralikDisinda ? sapmaNedeni : null;
         basvuru.Belgeler.AddRange(
             BelgeListesi.Olustur(await belgeRepository.TurleriListeleAsync(), basvuru.StajTuru, baslangic));
+
+        denetimServisi.Ekle(
+            DenetimIslemi.KesinTarih,
+            basvuru.BasvuruNo,
+            $"{baslangic:dd.MM.yyyy} - {bitis:dd.MM.yyyy}, {istek.KesinIsGunu} iş günü");
 
         GecisYap(basvuru, BasvuruDurumu.KabulEdildi, yapanId, neden: null, basvuru.TarihSapmaNedeni);
         await repository.KaydetAsync();
@@ -146,7 +152,7 @@ public class DurumServisi(
         }
     }
 
-    private static void GecisYap(
+    private void GecisYap(
         Basvuru basvuru, BasvuruDurumu yeniDurum, int yapanId, DurumNedeni? neden, string? aciklama)
     {
         basvuru.Gecmis.Add(new DurumGecmisi
@@ -157,6 +163,8 @@ public class DurumServisi(
             Aciklama = string.IsNullOrWhiteSpace(aciklama) ? null : aciklama.Trim(),
             YapanId = yapanId
         });
+        denetimServisi.Ekle(
+            DenetimIslemi.DurumGecisi, basvuru.BasvuruNo, $"{basvuru.Durum.Ad()} → {yeniDurum.Ad()}");
         basvuru.Durum = yeniDurum;
     }
 

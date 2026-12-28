@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { api } from '../api'
 import { Alan } from '../bilesenler/Alan'
 import { Bildirim } from '../bilesenler/Bildirim'
+import { MetinAlani } from '../bilesenler/MetinAlani'
 import { OnayKutusu } from '../bilesenler/OnayKutusu'
 import { SecimAlani } from '../bilesenler/SecimAlani'
 import { belgeYonuAdlari, stajTuruAdlari } from '../etiketler'
@@ -16,6 +17,24 @@ type BelgeTuruFormuProps = {
 
 const dosyaTurleri = ['pdf', 'jpg', 'png']
 
+const sablonAlanlari = [
+  'FirmaAdi',
+  'BasvuruNo',
+  'AdSoyad',
+  'TcKimlikNo',
+  'DogumTarihi',
+  'Universite',
+  'Fakulte',
+  'Bolum',
+  'Sinif',
+  'OgrenciNo',
+  'StajTuru',
+  'BaslangicTarihi',
+  'BitisTarihi',
+  'IsGunu',
+  'Tarih',
+]
+
 export function BelgeTuruFormu({ tur, tamamla, vazgec }: BelgeTuruFormuProps) {
   const [ad, setAd] = useState(tur?.ad ?? '')
   const [aciklama, setAciklama] = useState(tur?.aciklama ?? '')
@@ -23,6 +42,7 @@ export function BelgeTuruFormu({ tur, tamamla, vazgec }: BelgeTuruFormuProps) {
   const [zorunlu, setZorunlu] = useState(tur?.zorunlu ?? true)
   const [stajTuru, setStajTuru] = useState<string>(tur?.gecerliStajTuru ?? '')
   const [turler, setTurler] = useState(tur?.kabulEdilenTurler.split(',') ?? dosyaTurleri)
+  const [sablon, setSablon] = useState(tur?.sablon ?? '')
   const [sonTarihGunu, setSonTarihGunu] = useState(tur?.sonTarihGunu?.toString() ?? '')
   const [aktif, setAktif] = useState(tur?.aktif ?? true)
   const { bekliyor, hata, calistir } = useIslem()
@@ -37,6 +57,7 @@ export function BelgeTuruFormu({ tur, tamamla, vazgec }: BelgeTuruFormuProps) {
       zorunlu,
       gecerliStajTuru: stajTuru || null,
       kabulEdilenTurler: dosyaTurleri.filter((dosyaTuru) => turler.includes(dosyaTuru)).join(','),
+      sablon: yon === 'FirmadanOgrenciye' ? sablon : null,
       sonTarihGunu: sonTarihGunu === '' ? null : Number(sonTarihGunu),
       aktif,
     }
@@ -93,6 +114,19 @@ export function BelgeTuruFormu({ tur, tamamla, vazgec }: BelgeTuruFormuProps) {
         onChange={(olay) => setSonTarihGunu(olay.target.value)}
         hata={hata?.alanlar.sonTarihGunu}
       />
+      {yon === 'FirmadanOgrenciye' && (
+        <>
+          <MetinAlani
+            etiket="PDF şablonu (isteğe bağlı)"
+            rows={12}
+            maxLength={10000}
+            value={sablon}
+            onChange={(olay) => setSablon(olay.target.value)}
+            hata={hata?.alanlar.sablon}
+          />
+          <p>Kullanabileceğiniz alanlar: {sablonAlanlari.map((alan) => `{${alan}}`).join(' ')}</p>
+        </>
+      )}
       <fieldset>
         <legend>Kabul edilen dosya türleri</legend>
         {dosyaTurleri.map((dosyaTuru) => (

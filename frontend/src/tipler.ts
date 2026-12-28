@@ -62,6 +62,7 @@ export type Belge = {
   yon: BelgeYonu
   zorunlu: boolean
   kabulEdilenTurler: string
+  sablonVar: boolean
   durum: BelgeDurumu
   sonTarih: string | null
   aciklama: string | null
@@ -77,6 +78,7 @@ export type BelgeTuru = {
   zorunlu: boolean
   gecerliStajTuru: StajTuru | null
   kabulEdilenTurler: string
+  sablon: string | null
   sonTarihGunu: number | null
   aktif: boolean
 }
@@ -151,4 +153,22 @@ export type DurumNedeni = {
 export type KvkkYaniti = {
   surum: string
   metin: string
+}
+
+export type DenetimIslemi =
+  | 'DurumGecisi'
+  | 'KesinTarih'
+  | 'BelgeOnayi'
+  | 'BelgeDuzeltme'
+  | 'BelgeMuafiyeti'
+  | 'BelgeIndirme'
+  | 'YetkiDegisikligi'
+
+export type DenetimKaydi = {
+  id: number
+  islem: DenetimIslemi
+  nesne: string
+  ayrinti: string | null
+  yapanEposta: string
+  zaman: string
 }

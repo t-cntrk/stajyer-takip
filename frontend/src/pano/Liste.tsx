@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { Sayfalama } from '../bilesenler/Sayfalama'
 import { durumAdlari, stajTuruAdlari, tarihYaz } from '../etiketler'
 import type { BasvuruKarti, Sayfa } from '../tipler'
 
@@ -8,8 +9,6 @@ type ListeProps = {
 }
 
 export function Liste({ sonuc, sayfaDegistir }: ListeProps) {
-  const sayfaSayisi = Math.max(Math.ceil(sonuc.toplam / sonuc.sayfaBoyutu), 1)
-
   if (sonuc.toplam === 0) {
     return <p>Bu filtrelere uyan başvuru yok.</p>
   }
@@ -50,27 +49,7 @@ export function Liste({ sonuc, sayfaDegistir }: ListeProps) {
           </tbody>
         </table>
       </div>
-      <div className="sayfalama">
-        <button
-          type="button"
-          className="ikincil"
-          disabled={sonuc.sayfa <= 1}
-          onClick={() => sayfaDegistir(sonuc.sayfa - 1)}
-        >
-          Önceki
-        </button>
-        <p>
-          Sayfa {sonuc.sayfa} / {sayfaSayisi}, toplam {sonuc.toplam} başvuru
-        </p>
-        <button
-          type="button"
-          className="ikincil"
-          disabled={sonuc.sayfa >= sayfaSayisi}
-          onClick={() => sayfaDegistir(sonuc.sayfa + 1)}
-        >
-          Sonraki
-        </button>
-      </div>
+      <Sayfalama sonuc={sonuc} birim="başvuru" sayfaDegistir={sayfaDegistir} />
     </>
   )
 }

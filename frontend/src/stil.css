@@ -519,3 +519,9 @@ legend {
 .form-sayfasi .onay {
   margin-bottom: 0.5rem;
 }
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}

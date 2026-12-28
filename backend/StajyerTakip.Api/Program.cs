@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using QuestPDF.Infrastructure;
 using StajyerTakip.Api.Ayarlar;
 using StajyerTakip.Api.Data;
 using StajyerTakip.Api.Entities;
@@ -12,6 +13,7 @@ using StajyerTakip.Api.Repositories;
 using StajyerTakip.Api.Services;
 
 CultureInfo.DefaultThreadCurrentCulture = CultureInfo.InvariantCulture;
+QuestPDF.Settings.License = LicenseType.Community;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -30,6 +32,7 @@ builder.Services.Configure<DepolamaAyarlari>(builder.Configuration.GetSection("D
 builder.Services.AddScoped<IKullaniciRepository, KullaniciRepository>();
 builder.Services.AddScoped<IBasvuruRepository, BasvuruRepository>();
 builder.Services.AddScoped<IBelgeRepository, BelgeRepository>();
+builder.Services.AddScoped<IDenetimRepository, DenetimRepository>();
 builder.Services.AddScoped<IEpostaGonderici, SmtpEpostaGonderici>();
 builder.Services.AddScoped<JetonServisi>();
 builder.Services.AddScoped<HesapServisi>();
@@ -40,6 +43,9 @@ builder.Services.AddScoped<DurumServisi>();
 builder.Services.AddScoped<BildirimServisi>();
 builder.Services.AddScoped<BelgeTuruServisi>();
 builder.Services.AddScoped<BelgeServisi>();
+builder.Services.AddScoped<DenetimServisi>();
+builder.Services.AddSingleton<IPdfUretici, PdfUretici>();
+builder.Services.AddHttpContextAccessor();
 builder.Services.AddSingleton<SifrelemeServisi>();
 builder.Services.AddSingleton<DosyaDeposu>();
 builder.Services.AddScoped<OturumOlaylari>();

@@ -16,6 +16,7 @@ public class KullaniciServisi(
     IEpostaGonderici epostaGonderici,
     IOptions<UygulamaAyarlari> uygulamaAyarlari,
     IOptions<IlkYoneticiAyarlari> ilkYonetici,
+    DenetimServisi denetimServisi,
     ILogger<KullaniciServisi> logger)
 {
     private const int SayfaBoyutu = 20;
@@ -49,6 +50,8 @@ public class KullaniciServisi(
         var kullanici = KullaniciOlustur(eposta, geciciSifre, istek.Rol);
         repository.Ekle(kullanici);
 
+        denetimServisi.Ekle(DenetimIslemi.YetkiDegisikligi, eposta, $"Hesap açıldı: {istek.Rol}");
+
         var jeton = jetonServisi.Olustur(kullanici, JetonTuru.SifreSifirlama, DavetSuresi);
         await repository.KaydetAsync();
 
@@ -79,6 +82,7 @@ public class KullaniciServisi(
 
         if (kullanici.Rol != yeniRol)
         {
+            denetimServisi.Ekle(DenetimIslemi.YetkiDegisikligi, kullanici.Eposta, $"{kullanici.Rol} → {yeniRol}");
             kullanici.Rol = yeniRol;
             kullanici.IkiAdimliDogrulama &= yeniRol is Rol.IkYetkilisi or Rol.Yonetici;
             kullanici.GuvenlikDamgasi = Guid.NewGuid().ToString("N");

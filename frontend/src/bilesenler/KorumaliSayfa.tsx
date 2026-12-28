@@ -33,6 +33,7 @@ export function KorumaliSayfa() {
         {kullanici.rol === 'Yonetici' && (
           <nav>
             <Link to="/belge-turleri">Belge türleri</Link>
+            <Link to="/denetim">Denetim kaydı</Link>
           </nav>
         )}
         <div className="ust-cubuk-kullanici">

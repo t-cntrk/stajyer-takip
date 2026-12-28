@@ -267,6 +267,9 @@ namespace StajyerTakip.Api.Migrations
                         .HasMaxLength(20)
                         .HasColumnType("character varying(20)");
 
+                    b.Property<string>("Sablon")
+                        .HasColumnType("text");
+
                     b.Property<int?>("SonTarihGunu")
                         .HasColumnType("integer");
 
@@ -289,6 +292,7 @@ namespace StajyerTakip.Api.Migrations
                             Ad = "Staj sözleşmesi",
                             Aktif = true,
                             KabulEdilenTurler = "pdf",
+                            Sablon = "Başvuru no: {BasvuruNo}\n\nBu sözleşme, {FirmaAdi} (Firma) ile {Universite}, {Fakulte}, {Bolum} bölümü {Sinif}. sınıf öğrencisi {AdSoyad} (Öğrenci) arasında yapılmıştır.\n\nÖğrencinin T.C. kimlik numarası: {TcKimlikNo}\nÖğrenci numarası: {OgrenciNo}\n\n1. Öğrenci, {StajTuru} stajını {BaslangicTarihi} ile {BitisTarihi} tarihleri arasında, {IsGunu} iş günü olarak yapacaktır.\n\n2. Öğrenci, staj süresince Firma'nın çalışma düzenine, iş sağlığı ve güvenliği kurallarına uyar.\n\n3. Öğrenci, staj sırasında öğrendiği Firma bilgilerini üçüncü kişilerle paylaşmaz.\n\n4. Firma, Öğrenci'ye staj konusuna uygun çalışma ortamı sağlar ve bir eğitici personel görevlendirir.\n\nDüzenlenme tarihi: {Tarih}",
                             SonTarihGunu = 7,
                             Yon = "FirmadanOgrenciye",
                             Zorunlu = true
@@ -299,6 +303,7 @@ namespace StajyerTakip.Api.Migrations
                             Ad = "Staj kabul formu",
                             Aktif = true,
                             KabulEdilenTurler = "pdf",
+                            Sablon = "Başvuru no: {BasvuruNo}\n\n{Universite} {Fakulte} {Bolum} bölümü öğrencisi {AdSoyad} (öğrenci no: {OgrenciNo}), {StajTuru} stajını yapmak üzere firmamıza kabul edilmiştir.\n\nStaj başlangıç tarihi: {BaslangicTarihi}\nStaj bitiş tarihi: {BitisTarihi}\nStaj süresi: {IsGunu} iş günü\n\n{FirmaAdi}\n\nDüzenlenme tarihi: {Tarih}",
                             SonTarihGunu = 7,
                             Yon = "FirmadanOgrenciye",
                             Zorunlu = true
@@ -345,6 +350,44 @@ namespace StajyerTakip.Api.Migrations
                             Yon = "OgrencidenFirmaya",
                             Zorunlu = true
                         });
+                });
+
+            modelBuilder.Entity("StajyerTakip.Api.Entities.DenetimKaydi", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("Ayrinti")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)");
+
+                    b.Property<string>("Islem")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)");
+
+                    b.Property<string>("Nesne")
+                        .IsRequired()
+                        .HasMaxLength(300)
+                        .HasColumnType("character varying(300)");
+
+                    b.Property<string>("YapanEposta")
+                        .IsRequired()
+                        .HasMaxLength(254)
+                        .HasColumnType("character varying(254)");
+
+                    b.Property<int>("YapanId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("Zaman")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("DenetimKayitlari");
                 });
 
             modelBuilder.Entity("StajyerTakip.Api.Entities.DurumGecmisi", b =>

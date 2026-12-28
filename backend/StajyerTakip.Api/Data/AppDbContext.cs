@@ -19,6 +19,18 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
 
     public DbSet<Belge> Belgeler => Set<Belge>();
 
+    public DbSet<DenetimKaydi> DenetimKayitlari => Set<DenetimKaydi>();
+
+    public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
+    {
+        if (ChangeTracker.Entries<DenetimKaydi>().Any(k => k.State is EntityState.Modified or EntityState.Deleted))
+        {
+            throw new InvalidOperationException("Denetim kayıtları değiştirilemez.");
+        }
+
+        return base.SaveChangesAsync(cancellationToken);
+    }
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Kullanici>(kullanici =>
@@ -122,12 +134,12 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
                 new BelgeTuru
                 {
                     Id = 1, Ad = "Staj sözleşmesi", Yon = BelgeYonu.FirmadanOgrenciye, Zorunlu = true,
-                    KabulEdilenTurler = "pdf", SonTarihGunu = 7
+                    KabulEdilenTurler = "pdf", SonTarihGunu = 7, Sablon = OrnekSablonlar.StajSozlesmesi
                 },
                 new BelgeTuru
                 {
                     Id = 2, Ad = "Staj kabul formu", Yon = BelgeYonu.FirmadanOgrenciye, Zorunlu = true,
-                    KabulEdilenTurler = "pdf", SonTarihGunu = 7
+                    KabulEdilenTurler = "pdf", SonTarihGunu = 7, Sablon = OrnekSablonlar.StajKabulFormu
                 },
                 new BelgeTuru
                 {
@@ -166,6 +178,14 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             surum.Property(s => s.DepoAdi).HasMaxLength(32);
             surum.Property(s => s.IcerikTuru).HasMaxLength(50);
             surum.HasOne(s => s.Yukleyen).WithMany().HasForeignKey(s => s.YukleyenId).OnDelete(DeleteBehavior.NoAction);
+        });
+
+        modelBuilder.Entity<DenetimKaydi>(kayit =>
+        {
+            kayit.Property(k => k.Islem).HasConversion<string>().HasMaxLength(30);
+            kayit.Property(k => k.Nesne).HasMaxLength(300);
+            kayit.Property(k => k.Ayrinti).HasMaxLength(1000);
+            kayit.Property(k => k.YapanEposta).HasMaxLength(254);
         });
 
         modelBuilder.Entity<DurumNedeni>(neden =>

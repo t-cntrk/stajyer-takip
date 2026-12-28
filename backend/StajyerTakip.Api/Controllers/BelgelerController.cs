@@ -21,6 +21,13 @@ public class BelgelerController(BelgeServisi belgeServisi) : ControllerBase
     }
 
     [Authorize(Roles = nameof(Rol.IkYetkilisi))]
+    [HttpPost("{id:int}/pdf")]
+    public async Task<IActionResult> PdfOlustur(int id)
+    {
+        return Ok(await belgeServisi.PdfOlusturAsync(id, User.KullaniciId(), User.KullaniciRolu()));
+    }
+
+    [Authorize(Roles = nameof(Rol.IkYetkilisi))]
     [HttpPost("{id:int}/gonder")]
     public async Task<IActionResult> OgrenciyeGonder(int id)
     {

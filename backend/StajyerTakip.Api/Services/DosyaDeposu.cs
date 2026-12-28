@@ -55,12 +55,17 @@ public class DosyaDeposu(
             throw new IsKuraliException($"\"{ad}\" dosyasının içeriği uzantısıyla uyuşmuyor veya dosya bozuk.");
         }
 
+        return await IcerikKaydetAsync(ad, icerik, tur.IcerikTuru);
+    }
+
+    public async Task<DepolananDosya> IcerikKaydetAsync(string ad, byte[] icerik, string icerikTuru)
+    {
         var depoAdi = Guid.NewGuid().ToString("N");
 
         Directory.CreateDirectory(klasor);
         await File.WriteAllBytesAsync(Path.Combine(klasor, depoAdi), sifreleme.Sifrele(icerik));
 
-        return new DepolananDosya(ad, depoAdi, tur.IcerikTuru, icerik.Length);
+        return new DepolananDosya(ad, depoAdi, icerikTuru, icerik.Length);
     }
 
     public async Task<byte[]> OkuAsync(string depoAdi)

@@ -9,7 +9,8 @@ public class BasvuruServisi(
     IBasvuruRepository repository,
     DosyaDeposu dosyaDeposu,
     SifrelemeServisi sifreleme,
-    BildirimServisi bildirimServisi)
+    BildirimServisi bildirimServisi,
+    DenetimServisi denetimServisi)
 {
     private const int EnFazlaSayfaBoyutu = 200;
 
@@ -117,6 +118,9 @@ public class BasvuruServisi(
         {
             throw new IsKuraliException("Dosya bulunamadı.", StatusCodes.Status404NotFound);
         }
+
+        denetimServisi.Ekle(DenetimIslemi.BelgeIndirme, basvuru.BasvuruNo, dosya.Ad);
+        await denetimServisi.KaydetAsync();
 
         return (dosya, await dosyaDeposu.OkuAsync(dosya.DepoAdi));
     }

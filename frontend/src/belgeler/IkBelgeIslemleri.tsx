@@ -66,6 +66,11 @@ export function IkBelgeIslemleri({ belge, yenile }: IkBelgeIslemleriProps) {
       {firmaBelgesi && <DosyaYukle belge={belge} yenile={yenile} />}
       {hata && <Bildirim tur="hata">{hata.message}</Bildirim>}
       <div className="islem-dugmeleri">
+        {belge.sablonVar && belge.durum !== 'Yuklendi' && (
+          <button type="button" className="ikincil" onClick={() => gonder('pdf')} disabled={bekliyor}>
+            PDF oluştur
+          </button>
+        )}
         {firmaBelgesi && belge.surumler.length > 0 && belge.durum !== 'Yuklendi' && (
           <button type="button" onClick={() => gonder('gonder')} disabled={bekliyor}>
             {belge.gonderimZamani ? 'Öğrenciye yeniden gönder' : 'Öğrenciye gönder'}

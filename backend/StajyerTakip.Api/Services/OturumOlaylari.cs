@@ -15,6 +15,7 @@ public class OturumOlaylari(IKullaniciRepository repository) : CookieAuthenticat
         var bilgiler = new[]
         {
             new Claim(ClaimTypes.NameIdentifier, kullanici.Id.ToString()),
+            new Claim(ClaimTypes.Email, kullanici.Eposta),
             new Claim(ClaimTypes.Role, kullanici.Rol.ToString()),
             new Claim(DamgaBilgisi, kullanici.GuvenlikDamgasi)
         };

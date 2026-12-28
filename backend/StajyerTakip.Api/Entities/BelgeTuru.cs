@@ -16,6 +16,8 @@ public class BelgeTuru
 
     public string KabulEdilenTurler { get; set; } = "pdf,jpg,png";
 
+    public string? Sablon { get; set; }
+
     public int? SonTarihGunu { get; set; }
 
     public bool Aktif { get; set; } = true;

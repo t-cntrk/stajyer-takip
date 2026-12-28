@@ -22,6 +22,9 @@ public class BelgeTuruIstegi
     [RegularExpression("^(pdf|jpg|png)(,(pdf|jpg|png))*$", ErrorMessage = "Dosya türleri pdf, jpg ve png olabilir.")]
     public string KabulEdilenTurler { get; set; } = "";
 
+    [StringLength(10000, ErrorMessage = "Şablon en fazla 10000 karakter olabilir.")]
+    public string? Sablon { get; set; }
+
     [Range(0, 365, ErrorMessage = "Son tarih kuralı 0 ile 365 gün arasında olmalıdır.")]
     public int? SonTarihGunu { get; set; }
 

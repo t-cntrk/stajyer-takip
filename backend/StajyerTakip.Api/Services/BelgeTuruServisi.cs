@@ -42,6 +42,7 @@ public class BelgeTuruServisi(IBelgeRepository repository)
         tur.Zorunlu = istek.Zorunlu;
         tur.GecerliStajTuru = istek.GecerliStajTuru;
         tur.KabulEdilenTurler = istek.KabulEdilenTurler;
+        tur.Sablon = string.IsNullOrWhiteSpace(istek.Sablon) ? null : istek.Sablon.Trim();
         tur.SonTarihGunu = istek.SonTarihGunu;
         tur.Aktif = istek.Aktif;
     }
