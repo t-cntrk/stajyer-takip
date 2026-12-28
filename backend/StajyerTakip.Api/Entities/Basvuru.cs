@@ -51,4 +51,6 @@ public class Basvuru
     public List<DurumGecmisi> Gecmis { get; set; } = [];
 
     public List<Mulakat> Mulakatlar { get; set; } = [];
+
+    public List<Belge> Belgeler { get; set; } = [];
 }

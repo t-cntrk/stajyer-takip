@@ -1,4 +1,3 @@
-using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using StajyerTakip.Api.Dtos;
@@ -40,7 +39,7 @@ public class BasvurularController(BasvuruServisi basvuruServisi, DurumServisi du
     [HttpGet("{id:int}")]
     public async Task<IActionResult> Getir(int id)
     {
-        return Ok(await basvuruServisi.GetirAsync(id, User.KullaniciId(), KullaniciRolu));
+        return Ok(await basvuruServisi.GetirAsync(id, User.KullaniciId(), User.KullaniciRolu()));
     }
 
     [Authorize(Roles = nameof(Rol.IkYetkilisi))]
@@ -103,10 +102,8 @@ public class BasvurularController(BasvuruServisi basvuruServisi, DurumServisi du
     [HttpGet("{id:int}/dosyalar/{dosyaId:int}")]
     public async Task<IActionResult> DosyaIndir(int id, int dosyaId)
     {
-        var (dosya, icerik) = await basvuruServisi.DosyaGetirAsync(id, dosyaId, User.KullaniciId(), KullaniciRolu);
+        var (dosya, icerik) = await basvuruServisi.DosyaGetirAsync(id, dosyaId, User.KullaniciId(), User.KullaniciRolu());
 
         return File(icerik, dosya.IcerikTuru, dosya.Ad);
     }
-
-    private Rol KullaniciRolu => Enum.Parse<Rol>(User.FindFirstValue(ClaimTypes.Role)!);
 }

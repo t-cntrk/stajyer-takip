@@ -41,6 +41,7 @@ public class BasvuruRepository(AppDbContext db) : IBasvuruRepository
             .Include(b => b.Kullanici)
             .ThenInclude(k => k.Profil)
             .Include(b => b.Sorumlu)
+            .Include(b => b.Belgeler)
             .AsQueryable();
 
         if (filtre.Durum is { } durum)
@@ -51,6 +52,14 @@ public class BasvuruRepository(AppDbContext db) : IBasvuruRepository
         if (filtre.StajTuru is { } stajTuru)
         {
             sorgu = sorgu.Where(b => b.StajTuru == stajTuru);
+        }
+
+        if (filtre.EksikBelge)
+        {
+            sorgu = sorgu.Where(b => b.Belgeler.Any(belge =>
+                belge.BelgeTuru.Zorunlu
+                && belge.Durum != BelgeDurumu.Onaylandi
+                && belge.Durum != BelgeDurumu.Muaf));
         }
 
         if (filtre.SorumluId is { } sorumluId)
@@ -113,6 +122,11 @@ public class BasvuruRepository(AppDbContext db) : IBasvuruRepository
         return db.Basvurular
             .Include(b => b.Dosyalar)
             .Include(b => b.Mulakatlar)
+            .Include(b => b.Belgeler)
+            .ThenInclude(b => b.BelgeTuru)
+            .Include(b => b.Belgeler)
+            .ThenInclude(b => b.Surumler)
+            .ThenInclude(s => s.Yukleyen)
             .Include(b => b.Egitici)
             .Include(b => b.Sorumlu)
             .Include(b => b.Kullanici)

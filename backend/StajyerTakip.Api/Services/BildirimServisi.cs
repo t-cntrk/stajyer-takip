@@ -45,6 +45,10 @@ public class BildirimServisi(
 
     public Task KabulEdildiAsync(Basvuru basvuru)
     {
+        var istenenBelgeler = basvuru.Belgeler
+            .Where(b => b.BelgeTuru.Yon == BelgeYonu.OgrencidenFirmaya)
+            .Select(b => $"- {b.BelgeTuru.Ad}");
+
         return GonderAsync(
             basvuru,
             "Staj başvurunuz kabul edildi",
@@ -54,6 +58,11 @@ public class BildirimServisi(
              Başlangıç: {TarihYaz(basvuru.KesinBaslangic!.Value)}
              Bitiş: {TarihYaz(basvuru.KesinBitis!.Value)}
              Staj süresi: {basvuru.KesinIsGunu} iş günü
+
+             Sizden istenen belgeler:
+             {string.Join('\n', istenenBelgeler)}
+
+             Belgelerinizi başvuru sayfanızdan yükleyebilirsiniz.
              """);
     }
 
@@ -75,6 +84,28 @@ public class BildirimServisi(
             basvuru,
             $"Başvurunuzun durumu: {basvuru.Durum.Ad()}",
             $"""Başvurunuzun yeni durumu: {basvuru.Durum.Ad()}""");
+    }
+
+    public Task BelgeGonderildiAsync(Belge belge)
+    {
+        return GonderAsync(
+            belge.Basvuru,
+            $"{belge.BelgeTuru.Ad} imzanızı bekliyor",
+            $"""
+             "{belge.BelgeTuru.Ad}" belgesi hazır. Başvuru sayfanızdan indirip imzalayın ve imzalı halini yükleyin.
+             """);
+    }
+
+    public Task BelgeDegerlendirildiAsync(Belge belge)
+    {
+        var (konu, metin) = belge.Durum switch
+        {
+            BelgeDurumu.Onaylandi => ("Belgeniz onaylandı", $"\"{belge.BelgeTuru.Ad}\" belgeniz onaylandı."),
+            BelgeDurumu.Muaf => ("Belge muafiyeti", $"\"{belge.BelgeTuru.Ad}\" belgesinden muaf tutuldunuz.\n\nNeden: {belge.Aciklama}"),
+            _ => ("Belgeniz için düzeltme istendi", $"\"{belge.BelgeTuru.Ad}\" belgenizi düzeltip yeniden yükleyin.\n\nNeden: {belge.Aciklama}")
+        };
+
+        return GonderAsync(belge.Basvuru, konu, metin);
     }
 
     private async Task GonderAsync(Basvuru basvuru, string konu, string metin)

@@ -156,6 +156,197 @@ namespace StajyerTakip.Api.Migrations
                     b.ToTable("BasvuruDosyalari", (string)null);
                 });
 
+            modelBuilder.Entity("StajyerTakip.Api.Entities.Belge", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Aciklama")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<int>("BasvuruId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("BelgeTuruId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Durum")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<DateTime?>("GonderimZamani")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateOnly?>("SonTarih")
+                        .HasColumnType("date");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BasvuruId");
+
+                    b.HasIndex("BelgeTuruId");
+
+                    b.ToTable("Belgeler");
+                });
+
+            modelBuilder.Entity("StajyerTakip.Api.Entities.BelgeSurumu", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Ad")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<int>("BelgeId")
+                        .HasColumnType("integer");
+
+                    b.Property<long>("Boyut")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("DepoAdi")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)");
+
+                    b.Property<string>("IcerikTuru")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<DateTime>("YuklenmeZamani")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("YukleyenId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BelgeId");
+
+                    b.HasIndex("YukleyenId");
+
+                    b.ToTable("BelgeSurumleri", (string)null);
+                });
+
+            modelBuilder.Entity("StajyerTakip.Api.Entities.BelgeTuru", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Aciklama")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<string>("Ad")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)");
+
+                    b.Property<bool>("Aktif")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("GecerliStajTuru")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<string>("KabulEdilenTurler")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<int?>("SonTarihGunu")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Yon")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)");
+
+                    b.Property<bool>("Zorunlu")
+                        .HasColumnType("boolean");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("BelgeTurleri");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Ad = "Staj sözleşmesi",
+                            Aktif = true,
+                            KabulEdilenTurler = "pdf",
+                            SonTarihGunu = 7,
+                            Yon = "FirmadanOgrenciye",
+                            Zorunlu = true
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Ad = "Staj kabul formu",
+                            Aktif = true,
+                            KabulEdilenTurler = "pdf",
+                            SonTarihGunu = 7,
+                            Yon = "FirmadanOgrenciye",
+                            Zorunlu = true
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Ad = "Kimlik fotokopisi",
+                            Aktif = true,
+                            KabulEdilenTurler = "pdf,jpg,png",
+                            SonTarihGunu = 7,
+                            Yon = "OgrencidenFirmaya",
+                            Zorunlu = true
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Ad = "İkametgâh belgesi",
+                            Aktif = true,
+                            KabulEdilenTurler = "pdf,jpg,png",
+                            SonTarihGunu = 7,
+                            Yon = "OgrencidenFirmaya",
+                            Zorunlu = true
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Ad = "Sağlık raporu",
+                            Aktif = true,
+                            KabulEdilenTurler = "pdf,jpg,png",
+                            SonTarihGunu = 7,
+                            Yon = "OgrencidenFirmaya",
+                            Zorunlu = true
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Aciklama = "Okuldan alınan, stajın zorunlu olduğunu gösteren belge",
+                            Ad = "Zorunlu staj belgesi",
+                            Aktif = true,
+                            GecerliStajTuru = "Zorunlu",
+                            KabulEdilenTurler = "pdf,jpg,png",
+                            SonTarihGunu = 7,
+                            Yon = "OgrencidenFirmaya",
+                            Zorunlu = true
+                        });
+                });
+
             modelBuilder.Entity("StajyerTakip.Api.Entities.DurumGecmisi", b =>
                 {
                     b.Property<int>("Id")
@@ -505,6 +696,42 @@ namespace StajyerTakip.Api.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("StajyerTakip.Api.Entities.Belge", b =>
+                {
+                    b.HasOne("StajyerTakip.Api.Entities.Basvuru", "Basvuru")
+                        .WithMany("Belgeler")
+                        .HasForeignKey("BasvuruId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("StajyerTakip.Api.Entities.BelgeTuru", "BelgeTuru")
+                        .WithMany()
+                        .HasForeignKey("BelgeTuruId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Basvuru");
+
+                    b.Navigation("BelgeTuru");
+                });
+
+            modelBuilder.Entity("StajyerTakip.Api.Entities.BelgeSurumu", b =>
+                {
+                    b.HasOne("StajyerTakip.Api.Entities.Belge", null)
+                        .WithMany("Surumler")
+                        .HasForeignKey("BelgeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("StajyerTakip.Api.Entities.Kullanici", "Yukleyen")
+                        .WithMany()
+                        .HasForeignKey("YukleyenId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.Navigation("Yukleyen");
+                });
+
             modelBuilder.Entity("StajyerTakip.Api.Entities.DurumGecmisi", b =>
                 {
                     b.HasOne("StajyerTakip.Api.Entities.Basvuru", null)
@@ -560,11 +787,18 @@ namespace StajyerTakip.Api.Migrations
 
             modelBuilder.Entity("StajyerTakip.Api.Entities.Basvuru", b =>
                 {
+                    b.Navigation("Belgeler");
+
                     b.Navigation("Dosyalar");
 
                     b.Navigation("Gecmis");
 
                     b.Navigation("Mulakatlar");
+                });
+
+            modelBuilder.Entity("StajyerTakip.Api.Entities.Belge", b =>
+                {
+                    b.Navigation("Surumler");
                 });
 
             modelBuilder.Entity("StajyerTakip.Api.Entities.Kullanici", b =>

@@ -230,6 +230,10 @@ public class BasvuruServisi(
                     ikMi ? basvuru.TarihSapmaNedeni : null),
             mulakat is null ? null : new MulakatYaniti(mulakat.Zaman, mulakat.Yer),
             ikMi ? basvuru.SorumluId : null,
+            egiticiMi ? [] : basvuru.Belgeler
+                .OrderBy(b => b.BelgeTuruId)
+                .Select(b => BelgeYaniti.Olustur(b, ikMi))
+                .ToList(),
             basvuru.Gecmis
                 .OrderBy(g => g.Zaman)
                 .Select(g => new DurumGecmisiYaniti(

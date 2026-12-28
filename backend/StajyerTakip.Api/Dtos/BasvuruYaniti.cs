@@ -57,5 +57,6 @@ public record BasvuruYaniti(
     KabulYaniti? Kabul,
     MulakatYaniti? Mulakat,
     int? SorumluId,
+    List<BelgeYaniti> Belgeler,
     List<DurumGecmisiYaniti> Gecmis,
     List<BasvuruDurumu> SonrakiDurumlar);

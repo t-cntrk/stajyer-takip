@@ -13,17 +13,18 @@ public class DosyaDeposu(
 {
     private const long EnFazlaBoyut = 10 * 1024 * 1024;
 
+    private const string ButunTurler = "pdf,jpg,png";
+
     private static readonly Dictionary<string, (string IcerikTuru, byte[] Imza)> Turler = new()
     {
-        [".pdf"] = ("application/pdf", "%PDF-"u8.ToArray()),
-        [".jpg"] = ("image/jpeg", [0xFF, 0xD8, 0xFF]),
-        [".jpeg"] = ("image/jpeg", [0xFF, 0xD8, 0xFF]),
-        [".png"] = ("image/png", [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A])
+        ["pdf"] = ("application/pdf", "%PDF-"u8.ToArray()),
+        ["jpg"] = ("image/jpeg", [0xFF, 0xD8, 0xFF]),
+        ["png"] = ("image/png", [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A])
     };
 
     private readonly string klasor = Path.Combine(ortam.ContentRootPath, ayarlar.Value.Klasor);
 
-    public async Task<DepolananDosya> KaydetAsync(IFormFile dosya)
+    public async Task<DepolananDosya> KaydetAsync(IFormFile dosya, string kabulEdilenTurler = ButunTurler)
     {
         var ad = Path.GetFileName(dosya.FileName);
 
@@ -32,9 +33,17 @@ public class DosyaDeposu(
             throw new IsKuraliException($"\"{ad}\" çok büyük. Dosyalar en fazla 10 MB olabilir.");
         }
 
-        if (ad.Length > 200 || !Turler.TryGetValue(Path.GetExtension(ad).ToLowerInvariant(), out var tur))
+        var uzanti = Path.GetExtension(ad).TrimStart('.').ToLowerInvariant().Replace("jpeg", "jpg");
+
+        if (!kabulEdilenTurler.Split(',').Contains(uzanti) || !Turler.TryGetValue(uzanti, out var tur))
         {
-            throw new IsKuraliException($"\"{ad}\" yüklenemedi. Yalnızca PDF, JPG ve PNG dosyaları kabul edilir.");
+            throw new IsKuraliException(
+                $"\"{ad}\" yüklenemedi. Kabul edilen dosya türleri: {kabulEdilenTurler.ToUpperInvariant().Replace(",", ", ")}.");
+        }
+
+        if (ad.Length > 200)
+        {
+            throw new IsKuraliException("Dosya adı en fazla 200 karakter olabilir.");
         }
 
         using var bellek = new MemoryStream();

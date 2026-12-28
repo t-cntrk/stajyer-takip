@@ -16,6 +16,8 @@ public class BasvuruFiltresi
 
     public int? SorumluId { get; set; }
 
+    public bool EksikBelge { get; set; }
+
     public string? Arama { get; set; }
 
     public int Sayfa { get; set; } = 1;

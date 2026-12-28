@@ -15,6 +15,10 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
 
     public DbSet<DurumNedeni> DurumNedenleri => Set<DurumNedeni>();
 
+    public DbSet<BelgeTuru> BelgeTurleri => Set<BelgeTuru>();
+
+    public DbSet<Belge> Belgeler => Set<Belge>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Kullanici>(kullanici =>
@@ -105,6 +109,63 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             gecmis.Property(g => g.Aciklama).HasMaxLength(1000);
             gecmis.HasOne(g => g.Yapan).WithMany().HasForeignKey(g => g.YapanId).OnDelete(DeleteBehavior.NoAction);
             gecmis.HasOne(g => g.Neden).WithMany().HasForeignKey(g => g.NedenId).OnDelete(DeleteBehavior.Restrict);
+        });
+
+        modelBuilder.Entity<BelgeTuru>(tur =>
+        {
+            tur.Property(t => t.Ad).HasMaxLength(150);
+            tur.Property(t => t.Aciklama).HasMaxLength(500);
+            tur.Property(t => t.Yon).HasConversion<string>().HasMaxLength(30);
+            tur.Property(t => t.GecerliStajTuru).HasConversion<string>().HasMaxLength(20);
+            tur.Property(t => t.KabulEdilenTurler).HasMaxLength(20);
+            tur.HasData(
+                new BelgeTuru
+                {
+                    Id = 1, Ad = "Staj sözleşmesi", Yon = BelgeYonu.FirmadanOgrenciye, Zorunlu = true,
+                    KabulEdilenTurler = "pdf", SonTarihGunu = 7
+                },
+                new BelgeTuru
+                {
+                    Id = 2, Ad = "Staj kabul formu", Yon = BelgeYonu.FirmadanOgrenciye, Zorunlu = true,
+                    KabulEdilenTurler = "pdf", SonTarihGunu = 7
+                },
+                new BelgeTuru
+                {
+                    Id = 3, Ad = "Kimlik fotokopisi", Yon = BelgeYonu.OgrencidenFirmaya, Zorunlu = true,
+                    SonTarihGunu = 7
+                },
+                new BelgeTuru
+                {
+                    Id = 4, Ad = "İkametgâh belgesi", Yon = BelgeYonu.OgrencidenFirmaya, Zorunlu = true,
+                    SonTarihGunu = 7
+                },
+                new BelgeTuru
+                {
+                    Id = 5, Ad = "Sağlık raporu", Yon = BelgeYonu.OgrencidenFirmaya, Zorunlu = true,
+                    SonTarihGunu = 7
+                },
+                new BelgeTuru
+                {
+                    Id = 6, Ad = "Zorunlu staj belgesi", Aciklama = "Okuldan alınan, stajın zorunlu olduğunu gösteren belge",
+                    Yon = BelgeYonu.OgrencidenFirmaya, Zorunlu = true, GecerliStajTuru = StajTuru.Zorunlu,
+                    SonTarihGunu = 7
+                });
+        });
+
+        modelBuilder.Entity<Belge>(belge =>
+        {
+            belge.Property(b => b.Durum).HasConversion<string>().HasMaxLength(20);
+            belge.Property(b => b.Aciklama).HasMaxLength(500);
+            belge.HasOne(b => b.BelgeTuru).WithMany().HasForeignKey(b => b.BelgeTuruId).OnDelete(DeleteBehavior.Restrict);
+        });
+
+        modelBuilder.Entity<BelgeSurumu>(surum =>
+        {
+            surum.ToTable("BelgeSurumleri");
+            surum.Property(s => s.Ad).HasMaxLength(200);
+            surum.Property(s => s.DepoAdi).HasMaxLength(32);
+            surum.Property(s => s.IcerikTuru).HasMaxLength(50);
+            surum.HasOne(s => s.Yukleyen).WithMany().HasForeignKey(s => s.YukleyenId).OnDelete(DeleteBehavior.NoAction);
         });
 
         modelBuilder.Entity<DurumNedeni>(neden =>

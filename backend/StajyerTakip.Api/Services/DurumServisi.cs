@@ -5,7 +5,10 @@ using StajyerTakip.Api.Repositories;
 
 namespace StajyerTakip.Api.Services;
 
-public class DurumServisi(IBasvuruRepository repository, BildirimServisi bildirimServisi)
+public class DurumServisi(
+    IBasvuruRepository repository,
+    IBelgeRepository belgeRepository,
+    BildirimServisi bildirimServisi)
 {
     public async Task DurumDegistirAsync(int basvuruId, DurumIstegi istek, int yapanId)
     {
@@ -15,6 +18,11 @@ public class DurumServisi(IBasvuruRepository repository, BildirimServisi bildiri
         if (istek.YeniDurum == BasvuruDurumu.KabulEdildi)
         {
             throw new IsKuraliException("Kabul için kesin staj tarihleri girilmelidir.");
+        }
+
+        if (istek.YeniDurum == BasvuruDurumu.StajDevamEdiyor && BelgeListesi.EksikVarMi(basvuru.Belgeler))
+        {
+            throw new IsKuraliException("Zorunlu belgeler tamamlanmadan staj başlatılamaz.");
         }
 
         var neden = await NedenBulAsync(istek);
@@ -52,6 +60,8 @@ public class DurumServisi(IBasvuruRepository repository, BildirimServisi bildiri
         basvuru.KesinIsGunu = istek.KesinIsGunu;
         basvuru.EgiticiId = istek.EgiticiId;
         basvuru.TarihSapmaNedeni = aralikDisinda ? sapmaNedeni : null;
+        basvuru.Belgeler.AddRange(
+            BelgeListesi.Olustur(await belgeRepository.TurleriListeleAsync(), basvuru.StajTuru, baslangic));
 
         GecisYap(basvuru, BasvuruDurumu.KabulEdildi, yapanId, neden: null, basvuru.TarihSapmaNedeni);
         await repository.KaydetAsync();

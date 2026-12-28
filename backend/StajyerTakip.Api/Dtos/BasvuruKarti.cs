@@ -1,4 +1,5 @@
 using StajyerTakip.Api.Entities;
+using StajyerTakip.Api.Services;
 
 namespace StajyerTakip.Api.Dtos;
 
@@ -16,6 +17,8 @@ public record BasvuruKarti(
     DateOnly Baslangic,
     DateOnly Bitis,
     string? Sorumlu,
+    int TamamlananBelge,
+    int ToplamBelge,
     DateTime OlusturulmaZamani)
 {
     public static BasvuruKarti Olustur(Basvuru basvuru)
@@ -34,6 +37,8 @@ public record BasvuruKarti(
             basvuru.KesinBaslangic ?? basvuru.EnErkenBaslangic,
             basvuru.KesinBitis ?? basvuru.EnGecBitis,
             basvuru.Sorumlu?.Eposta,
+            basvuru.Belgeler.Count(BelgeListesi.TamamMi),
+            basvuru.Belgeler.Count,
             basvuru.OlusturulmaZamani);
     }
 }
