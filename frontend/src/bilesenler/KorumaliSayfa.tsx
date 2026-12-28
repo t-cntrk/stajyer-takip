@@ -30,6 +30,11 @@ export function KorumaliSayfa() {
         <Link to="/" className="marka">
           Stajyer Takip
         </Link>
+        {kullanici.rol === 'Yonetici' && (
+          <nav>
+            <Link to="/belge-turleri">Belge türleri</Link>
+          </nav>
+        )}
         <div className="ust-cubuk-kullanici">
           <p>
             {kullanici.rol === 'Ogrenci' ? kullanici.eposta : <Link to="/hesabim">{kullanici.eposta}</Link>}

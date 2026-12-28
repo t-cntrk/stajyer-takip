@@ -1,4 +1,5 @@
 import { Alan } from '../bilesenler/Alan'
+import { OnayKutusu } from '../bilesenler/OnayKutusu'
 import { SecimAlani } from '../bilesenler/SecimAlani'
 import { durumAdlari, stajTuruAdlari } from '../etiketler'
 import type { Personel } from '../tipler'
@@ -11,6 +12,7 @@ export const bosFiltre = {
   baslangic: '',
   bitis: '',
   sorumluId: '',
+  eksikBelge: '',
 }
 
 type Filtre = typeof bosFiltre
@@ -70,6 +72,11 @@ export function Filtreler({ filtre, ikYetkilileri, degistir }: FiltrelerProps) {
         secenekler={sorumlular}
         value={filtre.sorumluId}
         onChange={(olay) => degistir({ ...filtre, sorumluId: olay.target.value })}
+      />
+      <OnayKutusu
+        etiket="Eksik belgesi olanlar"
+        secili={filtre.eksikBelge === 'true'}
+        degistir={(secili) => degistir({ ...filtre, eksikBelge: secili ? 'true' : '' })}
       />
     </div>
   )

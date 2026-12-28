@@ -26,6 +26,7 @@ export function Liste({ sonuc, sayfaDegistir }: ListeProps) {
               <th>Staj türü</th>
               <th>Tarihler</th>
               <th>Durum</th>
+              <th>Belgeler</th>
               <th>Sorumlu</th>
             </tr>
           </thead>
@@ -42,6 +43,7 @@ export function Liste({ sonuc, sayfaDegistir }: ListeProps) {
                   {tarihYaz(kart.baslangic)} – {tarihYaz(kart.bitis)}
                 </td>
                 <td>{durumAdlari[kart.durum]}</td>
+                <td>{kart.toplamBelge > 0 ? `${kart.tamamlananBelge}/${kart.toplamBelge}` : 'Yok'}</td>
                 <td>{kart.sorumlu ?? 'Atanmadı'}</td>
               </tr>
             ))}

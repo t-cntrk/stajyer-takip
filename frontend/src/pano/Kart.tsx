@@ -40,6 +40,11 @@ export function Kart({ kart, yenile }: KartProps) {
       <p>
         {tarihYaz(kart.baslangic)} – {tarihYaz(kart.bitis)}, {kart.isGunu} iş günü
       </p>
+      {kart.toplamBelge > 0 && (
+        <p>
+          Belgeler: {kart.tamamlananBelge}/{kart.toplamBelge}
+        </p>
+      )}
       {kart.sorumlu && <p>Sorumlu: {kart.sorumlu}</p>}
       {hata && <Bildirim tur="hata">{hata.message}</Bildirim>}
       {sonraki === 'KabulEdildi' && (

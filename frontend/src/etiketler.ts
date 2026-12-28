@@ -1,4 +1,4 @@
-import type { BasvuruDurumu, Rol, StajTuru } from './tipler'
+import type { BasvuruDurumu, BelgeDurumu, BelgeYonu, Rol, StajTuru } from './tipler'
 
 export const rolAdlari: Record<Rol, string> = {
   Ogrenci: 'Öğrenci',
@@ -31,6 +31,19 @@ export const sonrakiAsamalar: Partial<Record<BasvuruDurumu, BasvuruDurumu>> = {
 export const stajTuruAdlari: Record<StajTuru, string> = {
   Zorunlu: 'Zorunlu staj',
   Gonullu: 'Gönüllü staj',
+}
+
+export const belgeDurumAdlari: Record<BelgeDurumu, string> = {
+  Bekleniyor: 'Bekleniyor',
+  Yuklendi: 'Yüklendi',
+  Onaylandi: 'Onaylandı',
+  DuzeltmeIstendi: 'Düzeltme İstendi',
+  Muaf: 'Muaf',
+}
+
+export const belgeYonuAdlari: Record<BelgeYonu, string> = {
+  FirmadanOgrenciye: 'Firmadan öğrenciye',
+  OgrencidenFirmaya: 'Öğrenciden firmaya',
 }
 
 export function tarihYaz(tarih: string) {

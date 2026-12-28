@@ -450,3 +450,72 @@ td {
   margin-top: 0.75rem;
   padding: 0.25rem 0.75rem;
 }
+
+.durum-Bekleniyor {
+  color: var(--murekkep);
+  background: #e3e8ea;
+}
+
+.durum-DuzeltmeIstendi {
+  color: var(--hata);
+  background: var(--hata-zemin);
+}
+
+.durum-Onaylandi,
+.durum-Muaf {
+  color: #14532d;
+  background: var(--basari-zemin);
+}
+
+.belge {
+  padding: 1rem 0;
+  border-top: 1px solid var(--cizgi);
+}
+
+.belge p {
+  margin-bottom: 0.25rem;
+}
+
+.belge ul {
+  margin: 0.5rem 0;
+  padding-left: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+.belge .alan {
+  max-width: 28rem;
+  margin: 0.75rem 0;
+}
+
+.belge-baslik {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.belge-baslik h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+}
+
+.filtreler .onay {
+  align-self: center;
+}
+
+fieldset {
+  margin: 0 0 1rem;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  margin-bottom: 0.25rem;
+  padding: 0;
+  font-weight: 600;
+}
+
+.form-sayfasi .onay {
+  margin-bottom: 0.5rem;
+}

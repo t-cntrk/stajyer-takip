@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { api, type ApiHatasi } from '../api'
+import { BelgeBolumu } from '../belgeler/BelgeBolumu'
 import { Bildirim } from '../bilesenler/Bildirim'
 import { durumAdlari } from '../etiketler'
 import { useOturum } from '../oturum'
@@ -15,11 +16,15 @@ export function BasvuruDetayi() {
   const [basvuru, setBasvuru] = useState<BasvuruYaniti | null>(null)
   const [hata, setHata] = useState('')
 
-  useEffect(() => {
-    api
+  function yenile() {
+    return api
       .getir<BasvuruYaniti>(`/basvurular/${id}`)
       .then(setBasvuru)
       .catch((yakalanan: ApiHatasi) => setHata(yakalanan.message))
+  }
+
+  useEffect(() => {
+    yenile()
   }, [id])
 
   if (hata) {
@@ -44,6 +49,7 @@ export function BasvuruDetayi() {
         <span className={`durum durum-${basvuru.ozet.durum}`}>{durumAdlari[basvuru.ozet.durum]}</span>
       </div>
       {ikMi && <IkIslemleri basvuru={basvuru} guncelle={setBasvuru} />}
+      <BelgeBolumu basvuru={basvuru} ikMi={ikMi} yenile={yenile} />
       <BasvuruBilgileri basvuru={basvuru} />
       <ZamanCizelgesi gecmis={basvuru.gecmis} />
     </>

@@ -51,6 +51,36 @@ export type DurumGecmisi = {
   zaman: string
 }
 
+export type BelgeDurumu = 'Bekleniyor' | 'Yuklendi' | 'Onaylandi' | 'DuzeltmeIstendi' | 'Muaf'
+
+export type BelgeYonu = 'FirmadanOgrenciye' | 'OgrencidenFirmaya'
+
+export type Belge = {
+  id: number
+  ad: string
+  turAciklamasi: string | null
+  yon: BelgeYonu
+  zorunlu: boolean
+  kabulEdilenTurler: string
+  durum: BelgeDurumu
+  sonTarih: string | null
+  aciklama: string | null
+  gonderimZamani: string | null
+  surumler: { id: number; ad: string; boyut: number; firmaYukledi: boolean; yuklenmeZamani: string }[]
+}
+
+export type BelgeTuru = {
+  id: number
+  ad: string
+  aciklama: string | null
+  yon: BelgeYonu
+  zorunlu: boolean
+  gecerliStajTuru: StajTuru | null
+  kabulEdilenTurler: string
+  sonTarihGunu: number | null
+  aktif: boolean
+}
+
 export type BasvuruYaniti = {
   ozet: BasvuruOzeti
   adSoyad: string
@@ -77,6 +107,7 @@ export type BasvuruYaniti = {
   } | null
   mulakat: { zaman: string; yer: string } | null
   sorumluId: number | null
+  belgeler: Belge[]
   gecmis: DurumGecmisi[]
   sonrakiDurumlar: BasvuruDurumu[]
 }
@@ -93,6 +124,8 @@ export type BasvuruKarti = {
   baslangic: string
   bitis: string
   sorumlu: string | null
+  tamamlananBelge: number
+  toplamBelge: number
   olusturulmaZamani: string
 }
 

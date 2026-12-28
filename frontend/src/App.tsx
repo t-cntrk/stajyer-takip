@@ -9,6 +9,7 @@ import { Hesabim } from './sayfalar/Hesabim'
 import { Kayit } from './sayfalar/Kayit'
 import { SifremiUnuttum } from './sayfalar/SifremiUnuttum'
 import { SifreSifirla } from './sayfalar/SifreSifirla'
+import { BelgeTurleri } from './yonetim/BelgeTurleri'
 
 export function App() {
   return (
@@ -22,6 +23,7 @@ export function App() {
         <Route path="/" element={<AnaSayfa />} />
         <Route path="/basvuru" element={<BasvuruFormu />} />
         <Route path="/basvurular/:id" element={<BasvuruDetayi />} />
+        <Route path="/belge-turleri" element={<BelgeTurleri />} />
         <Route path="/hesabim" element={<Hesabim />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
