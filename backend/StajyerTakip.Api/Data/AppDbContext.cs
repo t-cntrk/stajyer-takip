@@ -163,6 +163,11 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
                     Id = 6, Ad = "Zorunlu staj belgesi", Aciklama = "Okuldan alınan, stajın zorunlu olduğunu gösteren belge",
                     Yon = BelgeYonu.OgrencidenFirmaya, Zorunlu = true, GecerliStajTuru = StajTuru.Zorunlu,
                     SonTarihGunu = 7
+                },
+                new BelgeTuru
+                {
+                    Id = 7, Ad = "Devlet katkısı belgesi", Yon = BelgeYonu.FirmadanOgrenciye,
+                    KabulEdilenTurler = "pdf", Sablon = OrnekSablonlar.DevletKatkisiBelgesi, DevletKatkisi = true
                 });
         });
 
@@ -196,6 +201,22 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             dosya.Property(d => d.Ad).HasMaxLength(200);
             dosya.Property(d => d.DepoAdi).HasMaxLength(32);
             dosya.Property(d => d.IcerikTuru).HasMaxLength(50);
+        });
+
+        modelBuilder.Entity<DevletKatkisi>(katki =>
+        {
+            katki.ToTable("DevletKatkilari");
+            katki.Property(k => k.TeslimEden).HasMaxLength(100);
+        });
+
+        modelBuilder.Entity<Odeme>(odeme =>
+        {
+            odeme.ToTable("Odemeler");
+            odeme.Property(o => o.Donem).HasMaxLength(7);
+            odeme.Property(o => o.Tutar).HasPrecision(12, 2);
+            odeme.Property(o => o.DekontAdi).HasMaxLength(200);
+            odeme.Property(o => o.DekontDepoAdi).HasMaxLength(32);
+            odeme.Property(o => o.DekontIcerikTuru).HasMaxLength(50);
         });
 
         modelBuilder.Entity<DenetimKaydi>(kayit =>

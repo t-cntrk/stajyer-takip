@@ -20,5 +20,7 @@ public class BelgeTuru
 
     public int? SonTarihGunu { get; set; }
 
+    public bool DevletKatkisi { get; set; }
+
     public bool Aktif { get; set; } = true;
 }

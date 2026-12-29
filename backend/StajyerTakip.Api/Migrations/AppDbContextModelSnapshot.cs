@@ -223,6 +223,9 @@ namespace StajyerTakip.Api.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("character varying(50)");
 
+                    b.Property<bool>("TeslimAlindi")
+                        .HasColumnType("boolean");
+
                     b.Property<DateTime>("YuklenmeZamani")
                         .HasColumnType("timestamp with time zone");
 
@@ -258,6 +261,9 @@ namespace StajyerTakip.Api.Migrations
                     b.Property<bool>("Aktif")
                         .HasColumnType("boolean");
 
+                    b.Property<bool>("DevletKatkisi")
+                        .HasColumnType("boolean");
+
                     b.Property<string>("GecerliStajTuru")
                         .HasMaxLength(20)
                         .HasColumnType("character varying(20)");
@@ -291,6 +297,7 @@ namespace StajyerTakip.Api.Migrations
                             Id = 1,
                             Ad = "Staj sözleşmesi",
                             Aktif = true,
+                            DevletKatkisi = false,
                             KabulEdilenTurler = "pdf",
                             Sablon = "Başvuru no: {BasvuruNo}\n\nBu sözleşme, {FirmaAdi} (Firma) ile {Universite}, {Fakulte}, {Bolum} bölümü {Sinif}. sınıf öğrencisi {AdSoyad} (Öğrenci) arasında yapılmıştır.\n\nÖğrencinin T.C. kimlik numarası: {TcKimlikNo}\nÖğrenci numarası: {OgrenciNo}\n\n1. Öğrenci, {StajTuru} stajını {BaslangicTarihi} ile {BitisTarihi} tarihleri arasında, {IsGunu} iş günü olarak yapacaktır.\n\n2. Öğrenci, staj süresince Firma'nın çalışma düzenine, iş sağlığı ve güvenliği kurallarına uyar.\n\n3. Öğrenci, staj sırasında öğrendiği Firma bilgilerini üçüncü kişilerle paylaşmaz.\n\n4. Firma, Öğrenci'ye staj konusuna uygun çalışma ortamı sağlar ve bir eğitici personel görevlendirir.\n\nDüzenlenme tarihi: {Tarih}",
                             SonTarihGunu = 7,
@@ -302,6 +309,7 @@ namespace StajyerTakip.Api.Migrations
                             Id = 2,
                             Ad = "Staj kabul formu",
                             Aktif = true,
+                            DevletKatkisi = false,
                             KabulEdilenTurler = "pdf",
                             Sablon = "Başvuru no: {BasvuruNo}\n\n{Universite} {Fakulte} {Bolum} bölümü öğrencisi {AdSoyad} (öğrenci no: {OgrenciNo}), {StajTuru} stajını yapmak üzere firmamıza kabul edilmiştir.\n\nStaj başlangıç tarihi: {BaslangicTarihi}\nStaj bitiş tarihi: {BitisTarihi}\nStaj süresi: {IsGunu} iş günü\n\n{FirmaAdi}\n\nDüzenlenme tarihi: {Tarih}",
                             SonTarihGunu = 7,
@@ -313,6 +321,7 @@ namespace StajyerTakip.Api.Migrations
                             Id = 3,
                             Ad = "Kimlik fotokopisi",
                             Aktif = true,
+                            DevletKatkisi = false,
                             KabulEdilenTurler = "pdf,jpg,png",
                             SonTarihGunu = 7,
                             Yon = "OgrencidenFirmaya",
@@ -323,6 +332,7 @@ namespace StajyerTakip.Api.Migrations
                             Id = 4,
                             Ad = "İkametgâh belgesi",
                             Aktif = true,
+                            DevletKatkisi = false,
                             KabulEdilenTurler = "pdf,jpg,png",
                             SonTarihGunu = 7,
                             Yon = "OgrencidenFirmaya",
@@ -333,6 +343,7 @@ namespace StajyerTakip.Api.Migrations
                             Id = 5,
                             Ad = "Sağlık raporu",
                             Aktif = true,
+                            DevletKatkisi = false,
                             KabulEdilenTurler = "pdf,jpg,png",
                             SonTarihGunu = 7,
                             Yon = "OgrencidenFirmaya",
@@ -344,11 +355,23 @@ namespace StajyerTakip.Api.Migrations
                             Aciklama = "Okuldan alınan, stajın zorunlu olduğunu gösteren belge",
                             Ad = "Zorunlu staj belgesi",
                             Aktif = true,
+                            DevletKatkisi = false,
                             GecerliStajTuru = "Zorunlu",
                             KabulEdilenTurler = "pdf,jpg,png",
                             SonTarihGunu = 7,
                             Yon = "OgrencidenFirmaya",
                             Zorunlu = true
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Ad = "Devlet katkısı belgesi",
+                            Aktif = true,
+                            DevletKatkisi = true,
+                            KabulEdilenTurler = "pdf",
+                            Sablon = "Başvuru no: {BasvuruNo}\n\n{Universite} {Fakulte} {Bolum} bölümü öğrencisi {AdSoyad} (T.C. kimlik no: {TcKimlikNo}, öğrenci no: {OgrenciNo}), firmamızda {StajTuru} staj yapmaktadır.\n\nStaj başlangıç tarihi: {BaslangicTarihi}\nStaj bitiş tarihi: {BitisTarihi}\nStaj süresi: {IsGunu} iş günü\n\nBu belge, staj ücretine ilişkin devlet katkısı işlemlerinde kullanılmak üzere düzenlenmiştir.\n\n{FirmaAdi}\n\nDüzenlenme tarihi: {Tarih}",
+                            Yon = "FirmadanOgrenciye",
+                            Zorunlu = false
                         });
                 });
 
@@ -388,6 +411,38 @@ namespace StajyerTakip.Api.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("DenetimKayitlari");
+                });
+
+            modelBuilder.Entity("StajyerTakip.Api.Entities.DevletKatkisi", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("BasvuruId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateOnly?>("FirmaImzaTarihi")
+                        .HasColumnType("date");
+
+                    b.Property<DateOnly?>("OgrenciyeVerilmeTarihi")
+                        .HasColumnType("date");
+
+                    b.Property<DateOnly?>("OkulaTeslimTarihi")
+                        .HasColumnType("date");
+
+                    b.Property<string>("TeslimEden")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BasvuruId")
+                        .IsUnique();
+
+                    b.ToTable("DevletKatkilari", (string)null);
                 });
 
             modelBuilder.Entity("StajyerTakip.Api.Entities.DurumGecmisi", b =>
@@ -645,6 +700,48 @@ namespace StajyerTakip.Api.Migrations
                     b.ToTable("Mulakatlar", (string)null);
                 });
 
+            modelBuilder.Entity("StajyerTakip.Api.Entities.Odeme", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("BasvuruId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("DekontAdi")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<string>("DekontDepoAdi")
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)");
+
+                    b.Property<string>("DekontIcerikTuru")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<string>("Donem")
+                        .IsRequired()
+                        .HasMaxLength(7)
+                        .HasColumnType("character varying(7)");
+
+                    b.Property<DateOnly>("OdemeTarihi")
+                        .HasColumnType("date");
+
+                    b.Property<decimal>("Tutar")
+                        .HasPrecision(12, 2)
+                        .HasColumnType("numeric(12,2)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BasvuruId");
+
+                    b.ToTable("Odemeler", (string)null);
+                });
+
             modelBuilder.Entity("StajyerTakip.Api.Entities.OgrenciProfili", b =>
                 {
                     b.Property<int>("KullaniciId")
@@ -856,6 +953,15 @@ namespace StajyerTakip.Api.Migrations
                     b.Navigation("Yukleyen");
                 });
 
+            modelBuilder.Entity("StajyerTakip.Api.Entities.DevletKatkisi", b =>
+                {
+                    b.HasOne("StajyerTakip.Api.Entities.Basvuru", null)
+                        .WithOne("DevletKatkisi")
+                        .HasForeignKey("StajyerTakip.Api.Entities.DevletKatkisi", "BasvuruId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("StajyerTakip.Api.Entities.DurumGecmisi", b =>
                 {
                     b.HasOne("StajyerTakip.Api.Entities.Basvuru", null)
@@ -895,6 +1001,15 @@ namespace StajyerTakip.Api.Migrations
                 {
                     b.HasOne("StajyerTakip.Api.Entities.Basvuru", null)
                         .WithMany("Mulakatlar")
+                        .HasForeignKey("BasvuruId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("StajyerTakip.Api.Entities.Odeme", b =>
+                {
+                    b.HasOne("StajyerTakip.Api.Entities.Basvuru", null)
+                        .WithMany("Odemeler")
                         .HasForeignKey("BasvuruId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -940,11 +1055,15 @@ namespace StajyerTakip.Api.Migrations
                 {
                     b.Navigation("Belgeler");
 
+                    b.Navigation("DevletKatkisi");
+
                     b.Navigation("Dosyalar");
 
                     b.Navigation("Gecmis");
 
                     b.Navigation("Mulakatlar");
+
+                    b.Navigation("Odemeler");
 
                     b.Navigation("Rapor");
                 });

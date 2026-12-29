@@ -14,6 +14,8 @@ public class BelgeSurumu
 
     public long Boyut { get; set; }
 
+    public bool TeslimAlindi { get; set; }
+
     public int YukleyenId { get; set; }
 
     public Kullanici Yukleyen { get; set; } = null!;

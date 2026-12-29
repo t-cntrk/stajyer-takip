@@ -425,6 +425,18 @@ td {
   max-width: 28rem;
 }
 
+.panel > .onay {
+  margin-bottom: 1rem;
+}
+
+.odemeler .tablo-kutusu {
+  margin-bottom: 1rem;
+}
+
+.odemeler td .alan {
+  margin: 0.5rem 0 0;
+}
+
 .islem-dugmeleri {
   display: flex;
   flex-wrap: wrap;

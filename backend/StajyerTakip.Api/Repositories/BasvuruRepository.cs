@@ -143,6 +143,8 @@ public class BasvuruRepository(AppDbContext db) : IBasvuruRepository
             .ThenInclude(r => r.Dosyalar)
             .Include(b => b.Rapor!)
             .ThenInclude(r => r.Onaylayan)
+            .Include(b => b.DevletKatkisi)
+            .Include(b => b.Odemeler)
             .Include(b => b.Egitici)
             .Include(b => b.Sorumlu)
             .Include(b => b.Kullanici)

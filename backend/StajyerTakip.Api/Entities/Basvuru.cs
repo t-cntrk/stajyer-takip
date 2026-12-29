@@ -55,4 +55,8 @@ public class Basvuru
     public List<Belge> Belgeler { get; set; } = [];
 
     public Rapor? Rapor { get; set; }
+
+    public DevletKatkisi? DevletKatkisi { get; set; }
+
+    public List<Odeme> Odemeler { get; set; } = [];
 }

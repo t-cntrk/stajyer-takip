@@ -68,4 +68,5 @@ export const api = {
   getir: <T>(yol: string) => istek<T>('GET', yol),
   gonder: <T>(yol: string, govde?: unknown) => istek<T>('POST', yol, govde),
   guncelle: <T>(yol: string, govde: unknown) => istek<T>('PUT', yol, govde),
+  sil: <T>(yol: string) => istek<T>('DELETE', yol),
 }

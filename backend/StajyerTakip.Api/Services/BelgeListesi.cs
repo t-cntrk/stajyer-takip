@@ -7,7 +7,7 @@ public static class BelgeListesi
     public static List<Belge> Olustur(IEnumerable<BelgeTuru> turler, StajTuru stajTuru, DateOnly baslangic)
     {
         return turler
-            .Where(tur => tur.Aktif && (tur.GecerliStajTuru is null || tur.GecerliStajTuru == stajTuru))
+            .Where(tur => tur.Aktif && !tur.DevletKatkisi && (tur.GecerliStajTuru is null || tur.GecerliStajTuru == stajTuru))
             .Select(tur => new Belge
             {
                 BelgeTuru = tur,

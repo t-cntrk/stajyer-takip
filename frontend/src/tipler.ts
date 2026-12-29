@@ -63,11 +63,19 @@ export type Belge = {
   zorunlu: boolean
   kabulEdilenTurler: string
   sablonVar: boolean
+  devletKatkisi: boolean
   durum: BelgeDurumu
   sonTarih: string | null
   aciklama: string | null
   gonderimZamani: string | null
-  surumler: { id: number; ad: string; boyut: number; firmaYukledi: boolean; yuklenmeZamani: string }[]
+  surumler: {
+    id: number
+    ad: string
+    boyut: number
+    firmaYukledi: boolean
+    teslimAlindi: boolean
+    yuklenmeZamani: string
+  }[]
 }
 
 export type BelgeTuru = {
@@ -93,6 +101,21 @@ export type Rapor = {
   onayZamani: string | null
   okulaTeslimTarihi: string | null
   dosyalar: { id: number; ad: string; imzali: boolean; yuklenmeZamani: string }[]
+}
+
+export type DevletKatkisi = {
+  firmaImzaTarihi: string | null
+  ogrenciyeVerilmeTarihi: string | null
+  okulaTeslimTarihi: string | null
+  teslimEden: string | null
+}
+
+export type Odeme = {
+  id: number
+  donem: string
+  tutar: number
+  odemeTarihi: string
+  dekontAdi: string | null
 }
 
 export type Stajyer = {
@@ -135,6 +158,8 @@ export type BasvuruYaniti = {
   sorumluId: number | null
   belgeler: Belge[]
   rapor: Rapor | null
+  devletKatkisi: DevletKatkisi | null
+  odemeler: Odeme[]
   gecmis: DurumGecmisi[]
   sonrakiDurumlar: BasvuruDurumu[]
 }
@@ -188,6 +213,7 @@ export type DenetimIslemi =
   | 'BelgeMuafiyeti'
   | 'BelgeIndirme'
   | 'YetkiDegisikligi'
+  | 'OdemeDegisikligi'
 
 export type DenetimKaydi = {
   id: number

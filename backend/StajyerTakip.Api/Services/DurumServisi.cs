@@ -37,6 +37,11 @@ public class DurumServisi(
             basvuru.Rapor ??= new Rapor();
         }
 
+        if (istek.YeniDurum == BasvuruDurumu.Kapandi && KapanisKurallari.Eksikler(basvuru) is { Count: > 0 } eksikler)
+        {
+            throw new IsKuraliException($"Staj kapatılamaz. Eksikler: {string.Join(", ", eksikler)}.");
+        }
+
         var neden = await NedenBulAsync(istek);
 
         GecisYap(basvuru, istek.YeniDurum, yapanId, neden, istek.Aciklama);

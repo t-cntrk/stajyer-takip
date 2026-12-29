@@ -62,10 +62,19 @@ export const denetimIslemAdlari: Record<DenetimIslemi, string> = {
   BelgeMuafiyeti: 'Belge muafiyeti',
   BelgeIndirme: 'Belge görüntüleme veya indirme',
   YetkiDegisikligi: 'Yetki değişikliği',
+  OdemeDegisikligi: 'Ödeme değişikliği',
 }
 
 export function tarihYaz(tarih: string) {
   return new Date(tarih).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' })
+}
+
+export function donemYaz(donem: string) {
+  return new Date(`${donem}-01`).toLocaleDateString('tr-TR', { month: 'long', year: 'numeric' })
+}
+
+export function tutarYaz(tutar: number) {
+  return tutar.toLocaleString('tr-TR', { style: 'currency', currency: 'TRY' })
 }
 
 export function zamanYaz(zaman: string) {

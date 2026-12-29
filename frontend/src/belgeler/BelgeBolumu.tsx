@@ -22,7 +22,7 @@ export function BelgeBolumu({ basvuru, ikMi, yenile }: BelgeBolumuProps) {
         Belgeler, {tamamlanan}/{belgeler.length} tamam
       </h2>
       {belgeler.map((belge) => (
-        <BelgeSatiri key={belge.id} belge={belge} ikMi={ikMi} yenile={yenile} />
+        <BelgeSatiri key={belge.id} belge={belge} basvuru={basvuru} ikMi={ikMi} yenile={yenile} />
       ))}
     </section>
   )

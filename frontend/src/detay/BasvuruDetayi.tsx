@@ -9,6 +9,7 @@ import { RaporBolumu } from '../rapor/RaporBolumu'
 import type { BasvuruYaniti, Rol } from '../tipler'
 import { BasvuruBilgileri } from './BasvuruBilgileri'
 import { IkIslemleri } from './IkIslemleri'
+import { OdemeBolumu } from '../stajsonu/OdemeBolumu'
 import { ZamanCizelgesi } from './ZamanCizelgesi'
 
 const geriYazilari: Record<Rol, string> = {
@@ -59,6 +60,7 @@ export function BasvuruDetayi() {
       {ikMi && <IkIslemleri basvuru={basvuru} guncelle={setBasvuru} />}
       {basvuru.rapor && <RaporBolumu rapor={basvuru.rapor} rol={kullanici.rol} yenile={yenile} />}
       <BelgeBolumu basvuru={basvuru} ikMi={ikMi} yenile={yenile} />
+      {ikMi && <OdemeBolumu basvuru={basvuru} yenile={yenile} />}
       <BasvuruBilgileri basvuru={basvuru} />
       <ZamanCizelgesi gecmis={basvuru.gecmis} />
     </>

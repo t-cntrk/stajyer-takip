@@ -8,5 +8,6 @@ public enum DenetimIslemi
     BelgeDuzeltme,
     BelgeMuafiyeti,
     BelgeIndirme,
-    YetkiDegisikligi
+    YetkiDegisikligi,
+    OdemeDegisikligi
 }

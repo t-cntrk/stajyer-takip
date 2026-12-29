@@ -2,7 +2,7 @@ using StajyerTakip.Api.Entities;
 
 namespace StajyerTakip.Api.Dtos;
 
-public record BelgeSurumuYaniti(int Id, string Ad, long Boyut, bool FirmaYukledi, DateTime YuklenmeZamani);
+public record BelgeSurumuYaniti(int Id, string Ad, long Boyut, bool FirmaYukledi, bool TeslimAlindi, DateTime YuklenmeZamani);
 
 public record BelgeYaniti(
     int Id,
@@ -12,6 +12,7 @@ public record BelgeYaniti(
     bool Zorunlu,
     string KabulEdilenTurler,
     bool SablonVar,
+    bool DevletKatkisi,
     BelgeDurumu Durum,
     DateOnly? SonTarih,
     string? Aciklama,
@@ -30,6 +31,7 @@ public record BelgeYaniti(
             belge.BelgeTuru.Zorunlu,
             belge.BelgeTuru.KabulEdilenTurler,
             belge.BelgeTuru.Sablon is not null,
+            belge.BelgeTuru.DevletKatkisi,
             belge.Durum,
             belge.SonTarih,
             belge.Aciklama,
@@ -37,7 +39,7 @@ public record BelgeYaniti(
             !dosyalarGorunur ? [] : belge.Surumler
                 .OrderByDescending(s => s.YuklenmeZamani)
                 .Select(s => new BelgeSurumuYaniti(
-                    s.Id, s.Ad, s.Boyut, s.Yukleyen.Rol != Rol.Ogrenci, s.YuklenmeZamani))
+                    s.Id, s.Ad, s.Boyut, s.Yukleyen.Rol != Rol.Ogrenci, s.TeslimAlindi, s.YuklenmeZamani))
                 .ToList());
     }
 }

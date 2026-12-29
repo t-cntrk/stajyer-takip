@@ -246,6 +246,8 @@ public class BasvuruServisi(
                 .Select(b => BelgeYaniti.Olustur(b, ikMi))
                 .ToList(),
             basvuru.Rapor is null ? null : RaporYaniti.Olustur(basvuru.Rapor),
+            egiticiMi || basvuru.DevletKatkisi is null ? null : DevletKatkisiYaniti.Olustur(basvuru.DevletKatkisi),
+            ikMi ? basvuru.Odemeler.OrderBy(o => o.Donem).ThenBy(o => o.Id).Select(OdemeYaniti.Olustur).ToList() : [],
             basvuru.Gecmis
                 .OrderBy(g => g.Zaman)
                 .Select(g => new DurumGecmisiYaniti(

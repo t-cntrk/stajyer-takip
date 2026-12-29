@@ -36,4 +36,21 @@ public static class OrnekSablonlar
 
         Düzenlenme tarihi: {Tarih}
         """.ReplaceLineEndings("\n");
+
+    public static readonly string DevletKatkisiBelgesi =
+        """
+        Başvuru no: {BasvuruNo}
+
+        {Universite} {Fakulte} {Bolum} bölümü öğrencisi {AdSoyad} (T.C. kimlik no: {TcKimlikNo}, öğrenci no: {OgrenciNo}), firmamızda {StajTuru} staj yapmaktadır.
+
+        Staj başlangıç tarihi: {BaslangicTarihi}
+        Staj bitiş tarihi: {BitisTarihi}
+        Staj süresi: {IsGunu} iş günü
+
+        Bu belge, staj ücretine ilişkin devlet katkısı işlemlerinde kullanılmak üzere düzenlenmiştir.
+
+        {FirmaAdi}
+
+        Düzenlenme tarihi: {Tarih}
+        """.ReplaceLineEndings("\n");
 }

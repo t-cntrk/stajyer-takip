@@ -25,6 +25,11 @@ public class BelgeServisi(
             throw new IsKuraliException("Tamamlanmış belgeye dosya yüklenemez.", StatusCodes.Status409Conflict);
         }
 
+        if (rol == Rol.Ogrenci && belge.BelgeTuru.DevletKatkisi)
+        {
+            throw new IsKuraliException("Bu belgeyi firma hazırlar.");
+        }
+
         var firmaBelgesi = belge.BelgeTuru.Yon == BelgeYonu.FirmadanOgrenciye;
 
         if (rol == Rol.IkYetkilisi && !firmaBelgesi)
@@ -71,7 +76,9 @@ public class BelgeServisi(
     {
         var belge = await BelgeBulAsync(belgeId, kullaniciId, rol);
 
-        if (belge.BelgeTuru.Yon != BelgeYonu.FirmadanOgrenciye || BelgeListesi.TamamMi(belge))
+        if (belge.BelgeTuru.Yon != BelgeYonu.FirmadanOgrenciye
+            || belge.BelgeTuru.DevletKatkisi
+            || BelgeListesi.TamamMi(belge))
         {
             throw new IsKuraliException("Bu belge öğrenciye gönderilemez.", StatusCodes.Status409Conflict);
         }
@@ -94,7 +101,7 @@ public class BelgeServisi(
         var belge = await BelgeBulAsync(belgeId, kullaniciId, rol);
         var aciklama = istek.Aciklama?.Trim();
 
-        var gecerli = istek.Durum switch
+        var gecerli = !belge.BelgeTuru.DevletKatkisi && istek.Durum switch
         {
             BelgeDurumu.Onaylandi or BelgeDurumu.DuzeltmeIstendi => belge.Durum == BelgeDurumu.Yuklendi,
             BelgeDurumu.Muaf => !BelgeListesi.TamamMi(belge),

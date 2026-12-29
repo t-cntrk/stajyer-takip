@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { api, type ApiHatasi } from '../api'
 import { Bildirim } from '../bilesenler/Bildirim'
+import { OnayKutusu } from '../bilesenler/OnayKutusu'
 import { SecimAlani } from '../bilesenler/SecimAlani'
 import { durumAdlari } from '../etiketler'
 import type { BasvuruDurumu, BasvuruYaniti, Personel } from '../tipler'
@@ -41,11 +42,18 @@ export function IkIslemleri({ basvuru, guncelle }: IkIslemleriProps) {
     })
   }
 
+  function devletKatkisiDegistir(isaretli: boolean) {
+    calistir(async () => {
+      guncelle(await api.guncelle<BasvuruYaniti>(`/basvurular/${basvuru.ozet.id}/devlet-katkisi`, { isaretli }))
+    })
+  }
+
   function tamamla(yeniBasvuru: BasvuruYaniti) {
     guncelle(yeniBasvuru)
     setAcikForm(null)
   }
 
+  const katkiIsaretlenebilir = ['KabulEdildi', 'StajDevamEdiyor', 'StajTamamlandi'].includes(basvuru.ozet.durum)
   const formProps = { basvuru, tamamla, vazgec: () => setAcikForm(null) }
 
   return (
@@ -61,6 +69,13 @@ export function IkIslemleri({ basvuru, guncelle }: IkIslemleriProps) {
         disabled={bekliyor}
         onChange={(olay) => sorumluDegistir(olay.target.value)}
       />
+      {katkiIsaretlenebilir && (
+        <OnayKutusu
+          etiket="Devlet katkısı talep ediliyor"
+          secili={basvuru.devletKatkisi !== null}
+          degistir={devletKatkisiDegistir}
+        />
+      )}
       {!acikForm && (
         <div className="islem-dugmeleri">
           {basvuru.ozet.durum === 'IncelemeyeAlindi' && (

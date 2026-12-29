@@ -45,6 +45,8 @@ builder.Services.AddScoped<BildirimServisi>();
 builder.Services.AddScoped<BelgeTuruServisi>();
 builder.Services.AddScoped<BelgeServisi>();
 builder.Services.AddScoped<RaporServisi>();
+builder.Services.AddScoped<DevletKatkisiServisi>();
+builder.Services.AddScoped<OdemeServisi>();
 builder.Services.AddScoped<DenetimServisi>();
 builder.Services.AddSingleton<IPdfUretici, PdfUretici>();
 builder.Services.AddHttpContextAccessor();
