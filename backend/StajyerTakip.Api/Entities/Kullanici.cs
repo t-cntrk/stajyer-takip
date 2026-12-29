@@ -22,5 +22,7 @@ public class Kullanici
 
     public DateTime OlusturulmaZamani { get; set; } = DateTime.UtcNow;
 
+    public DateTime? SilinmeZamani { get; set; }
+
     public OgrenciProfili? Profil { get; set; }
 }

@@ -8,7 +8,10 @@ namespace StajyerTakip.Api.Controllers;
 
 [ApiController]
 [Route("api/basvurular")]
-public class BasvurularController(BasvuruServisi basvuruServisi, DurumServisi durumServisi) : ControllerBase
+public class BasvurularController(
+    BasvuruServisi basvuruServisi,
+    DurumServisi durumServisi,
+    VeriSilmeServisi veriSilmeServisi) : ControllerBase
 {
     private const int EnFazlaIstekBoyutu = 32 * 1024 * 1024;
 
@@ -102,6 +105,15 @@ public class BasvurularController(BasvuruServisi basvuruServisi, DurumServisi du
     public async Task<IActionResult> SorumluAta(int id, SorumluIstegi istek)
     {
         await durumServisi.SorumluAtaAsync(id, istek.SorumluId);
+
+        return await Getir(id);
+    }
+
+    [Authorize(Roles = nameof(Rol.IkYetkilisi))]
+    [HttpDelete("{id:int}/ogrenci-verileri")]
+    public async Task<IActionResult> OgrenciVerileriniSil(int id)
+    {
+        await veriSilmeServisi.TaleptenSilAsync(id);
 
         return await Getir(id);
     }

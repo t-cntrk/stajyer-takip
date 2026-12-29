@@ -49,6 +49,11 @@ public class KullaniciRepository(AppDbContext db) : IKullaniciRepository
             .FirstOrDefaultAsync(j => j.JetonKarmasi == jetonKarmasi && j.Tur == tur);
     }
 
+    public Task JetonlariSilAsync(int kullaniciId)
+    {
+        return db.KullaniciJetonlari.Where(j => j.KullaniciId == kullaniciId).ExecuteDeleteAsync();
+    }
+
     public Task KullanilmamisJetonlariSilAsync(int kullaniciId, JetonTuru tur)
     {
         return db.KullaniciJetonlari

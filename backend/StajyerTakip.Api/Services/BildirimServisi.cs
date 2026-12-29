@@ -124,7 +124,30 @@ public class BildirimServisi(
             $"Staj raporunuzu düzeltip yeniden yükleyin.\n\nNeden: {rapor.Aciklama}");
     }
 
-    private async Task GonderAsync(Basvuru basvuru, string konu, string metin)
+    public Task<bool> BelgeHatirlatmasiAsync(Basvuru basvuru, List<Belge> belgeler)
+    {
+        var liste = belgeler.Select(b => $"- {b.BelgeTuru.Ad}, son tarih {TarihYaz(b.SonTarih!.Value)}");
+
+        return GonderAsync(
+            basvuru,
+            "Belgeleriniz bekleniyor",
+            $"""
+             Son teslim tarihi yaklaşan veya geçen belgeleriniz var:
+             {string.Join('\n', liste)}
+
+             Belgelerinizi başvuru sayfanızdan yükleyebilirsiniz.
+             """);
+    }
+
+    public Task<bool> RaporHatirlatmasiAsync(Basvuru basvuru)
+    {
+        return GonderAsync(
+            basvuru,
+            "Staj raporunuz bekleniyor",
+            "Stajınız tamamlandı ama staj raporunuz henüz yüklenmedi. Raporunuzu başvuru sayfanızdan yükleyin.");
+    }
+
+    private async Task<bool> GonderAsync(Basvuru basvuru, string konu, string metin)
     {
         try
         {
@@ -139,10 +162,14 @@ public class BildirimServisi(
                  Başvuru numaranız: {basvuru.BasvuruNo}
                  Başvurunuzu görüntülemek için: {ayarlar.Value.WebAdres}
                  """);
+
+            return true;
         }
         catch (Exception hata)
         {
             logger.LogError(hata, "Bildirim e-postası gönderilemedi. Başvuru: {BasvuruNo}", basvuru.BasvuruNo);
+
+            return false;
         }
     }
 

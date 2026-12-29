@@ -157,6 +157,41 @@ public class BasvuruRepository(AppDbContext db) : IBasvuruRepository
             .FirstOrDefaultAsync(b => b.Id == id);
     }
 
+    public Task<List<Basvuru>> HatirlatmaAdaylariniListeleAsync(DateOnly belgeSiniri, DateOnly raporSiniri)
+    {
+        return db.Basvurular
+            .Include(b => b.Belgeler)
+            .ThenInclude(b => b.BelgeTuru)
+            .Include(b => b.Rapor)
+            .Include(b => b.Kullanici)
+            .ThenInclude(k => k.Profil)
+            .Where(b =>
+                ((b.Durum == BasvuruDurumu.KabulEdildi || b.Durum == BasvuruDurumu.StajDevamEdiyor)
+                    && b.Belgeler.Any(belge =>
+                        belge.HatirlatmaZamani == null
+                        && belge.SonTarih <= belgeSiniri
+                        && (belge.Durum == BelgeDurumu.Bekleniyor || belge.Durum == BelgeDurumu.DuzeltmeIstendi)))
+                || (b.Durum == BasvuruDurumu.StajTamamlandi
+                    && b.KesinBitis <= raporSiniri
+                    && b.Rapor!.HatirlatmaZamani == null
+                    && b.Rapor.Durum == RaporDurumu.Bekleniyor))
+            .ToListAsync();
+    }
+
+    public Task<List<int>> SuresiDolanOgrencileriBulAsync(DateTime sinir)
+    {
+        return db.Kullanicilar
+            .Where(k => k.Rol == Rol.Ogrenci && k.SilinmeZamani == null && k.OlusturulmaZamani < sinir)
+            .Where(k => !db.Basvurular.Any(b =>
+                b.KullaniciId == k.Id
+                && (b.Gecmis.Any(g => g.Zaman >= sinir)
+                    || (b.Durum != BasvuruDurumu.Reddedildi
+                        && b.Durum != BasvuruDurumu.OgrenciVazgecti
+                        && b.Durum != BasvuruDurumu.Kapandi))))
+            .Select(k => k.Id)
+            .ToListAsync();
+    }
+
     public Task<List<DurumNedeni>> NedenleriListeleAsync()
     {
         return db.DurumNedenleri

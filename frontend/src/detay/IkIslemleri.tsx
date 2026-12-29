@@ -48,6 +48,18 @@ export function IkIslemleri({ basvuru, guncelle }: IkIslemleriProps) {
     })
   }
 
+  function verileriSil() {
+    const onaylandi = window.confirm(
+      'Öğrencinin kişisel verileri ve yüklediği bütün dosyalar kalıcı olarak silinecek. Bu işlem geri alınamaz. Devam edilsin mi?',
+    )
+
+    if (onaylandi) {
+      calistir(async () => {
+        guncelle(await api.sil<BasvuruYaniti>(`/basvurular/${basvuru.ozet.id}/ogrenci-verileri`))
+      })
+    }
+  }
+
   function tamamla(yeniBasvuru: BasvuruYaniti) {
     guncelle(yeniBasvuru)
     setAcikForm(null)
@@ -89,6 +101,11 @@ export function IkIslemleri({ basvuru, guncelle }: IkIslemleriProps) {
             </button>
           ))}
         </div>
+      )}
+      {basvuru.sonrakiDurumlar.length === 0 && !basvuru.veriSilinmeZamani && (
+        <button type="button" className="ikincil" onClick={verileriSil} disabled={bekliyor}>
+          Öğrencinin kişisel verilerini sil
+        </button>
       )}
       {acikForm === 'Mulakat' && <MulakatFormu {...formProps} />}
       {acikForm === 'KabulEdildi' && <KabulFormu {...formProps} egiticiler={kisiler('EgiticiPersonel')} />}

@@ -21,6 +21,10 @@ public interface IBasvuruRepository
 
     Task<Basvuru?> BulAsync(int id);
 
+    Task<List<Basvuru>> HatirlatmaAdaylariniListeleAsync(DateOnly belgeSiniri, DateOnly raporSiniri);
+
+    Task<List<int>> SuresiDolanOgrencileriBulAsync(DateTime sinir);
+
     Task<List<DurumNedeni>> NedenleriListeleAsync();
 
     Task<DurumNedeni?> NedenBulAsync(int id);

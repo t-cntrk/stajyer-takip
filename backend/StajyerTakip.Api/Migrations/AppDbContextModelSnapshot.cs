@@ -182,6 +182,9 @@ namespace StajyerTakip.Api.Migrations
                     b.Property<DateTime?>("GonderimZamani")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<DateTime?>("HatirlatmaZamani")
+                        .HasColumnType("timestamp with time zone");
+
                     b.Property<DateOnly?>("SonTarih")
                         .HasColumnType("date");
 
@@ -622,6 +625,9 @@ namespace StajyerTakip.Api.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<DateTime?>("SilinmeZamani")
+                        .HasColumnType("timestamp with time zone");
+
                     b.HasKey("Id");
 
                     b.HasIndex("Eposta")
@@ -821,6 +827,9 @@ namespace StajyerTakip.Api.Migrations
                         .IsRequired()
                         .HasMaxLength(30)
                         .HasColumnType("character varying(30)");
+
+                    b.Property<DateTime?>("HatirlatmaZamani")
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<DateOnly?>("OkulaTeslimTarihi")
                         .HasColumnType("date");

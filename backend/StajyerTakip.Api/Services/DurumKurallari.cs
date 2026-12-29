@@ -29,6 +29,11 @@ public static class DurumKurallari
         return Gecisler[mevcut].Contains(yeni);
     }
 
+    public static bool BittiMi(BasvuruDurumu durum)
+    {
+        return Gecisler[durum].Length == 0;
+    }
+
     public static bool NedenGerekliMi(BasvuruDurumu yeni)
     {
         return yeni is BasvuruDurumu.Reddedildi or BasvuruDurumu.OgrenciVazgecti;

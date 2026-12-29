@@ -63,6 +63,7 @@ export const denetimIslemAdlari: Record<DenetimIslemi, string> = {
   BelgeIndirme: 'Belge görüntüleme veya indirme',
   YetkiDegisikligi: 'Yetki değişikliği',
   OdemeDegisikligi: 'Ödeme değişikliği',
+  VeriSilme: 'Veri silme',
 }
 
 export function tarihYaz(tarih: string) {

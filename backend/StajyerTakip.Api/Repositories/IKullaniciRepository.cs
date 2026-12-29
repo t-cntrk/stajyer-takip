@@ -14,6 +14,8 @@ public interface IKullaniciRepository
 
     Task<KullaniciJetonu?> JetonBulAsync(string jetonKarmasi, JetonTuru tur);
 
+    Task JetonlariSilAsync(int kullaniciId);
+
     Task KullanilmamisJetonlariSilAsync(int kullaniciId, JetonTuru tur);
 
     void Ekle(Kullanici kullanici);

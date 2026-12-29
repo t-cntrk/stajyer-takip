@@ -11,6 +11,27 @@ function Bilgi({ ad, children }: { ad: string; children: ReactNode }) {
   )
 }
 
+function OgrenciBilgileri({ basvuru }: { basvuru: BasvuruYaniti }) {
+  return (
+    <dl>
+      <Bilgi ad="Ad soyad">{basvuru.adSoyad}</Bilgi>
+      {basvuru.tcKimlikNo && <Bilgi ad="T.C. kimlik no">{basvuru.tcKimlikNo}</Bilgi>}
+      <Bilgi ad="Doğum tarihi">{tarihYaz(basvuru.dogumTarihi)}</Bilgi>
+      <Bilgi ad="Telefon">{basvuru.telefon}</Bilgi>
+      <Bilgi ad="E-posta">{basvuru.eposta}</Bilgi>
+      <Bilgi ad="Adres">{basvuru.adres}</Bilgi>
+      <Bilgi ad="Üniversite">
+        {basvuru.universite}, {basvuru.fakulte}
+      </Bilgi>
+      <Bilgi ad="Bölüm ve sınıf">
+        {basvuru.bolum}, {basvuru.sinif}. sınıf
+      </Bilgi>
+      <Bilgi ad="Öğrenci numarası">{basvuru.ogrenciNo}</Bilgi>
+      <Bilgi ad="Genel not ortalaması">{basvuru.genelNotOrtalamasi.toLocaleString('tr-TR')}</Bilgi>
+    </dl>
+  )
+}
+
 export function BasvuruBilgileri({ basvuru }: { basvuru: BasvuruYaniti }) {
   const { ozet, kabul, mulakat } = basvuru
 
@@ -44,22 +65,11 @@ export function BasvuruBilgileri({ basvuru }: { basvuru: BasvuruYaniti }) {
       </section>
       <section className="panel">
         <h2>Öğrenci</h2>
-        <dl>
-          <Bilgi ad="Ad soyad">{basvuru.adSoyad}</Bilgi>
-          {basvuru.tcKimlikNo && <Bilgi ad="T.C. kimlik no">{basvuru.tcKimlikNo}</Bilgi>}
-          <Bilgi ad="Doğum tarihi">{tarihYaz(basvuru.dogumTarihi)}</Bilgi>
-          <Bilgi ad="Telefon">{basvuru.telefon}</Bilgi>
-          <Bilgi ad="E-posta">{basvuru.eposta}</Bilgi>
-          <Bilgi ad="Adres">{basvuru.adres}</Bilgi>
-          <Bilgi ad="Üniversite">
-            {basvuru.universite}, {basvuru.fakulte}
-          </Bilgi>
-          <Bilgi ad="Bölüm ve sınıf">
-            {basvuru.bolum}, {basvuru.sinif}. sınıf
-          </Bilgi>
-          <Bilgi ad="Öğrenci numarası">{basvuru.ogrenciNo}</Bilgi>
-          <Bilgi ad="Genel not ortalaması">{basvuru.genelNotOrtalamasi.toLocaleString('tr-TR')}</Bilgi>
-        </dl>
+        {basvuru.veriSilinmeZamani ? (
+          <p>Öğrencinin kişisel verileri ve dosyaları {tarihYaz(basvuru.veriSilinmeZamani)} tarihinde silindi.</p>
+        ) : (
+          <OgrenciBilgileri basvuru={basvuru} />
+        )}
       </section>
       {basvuru.dosyalar.length > 0 && (
         <section className="panel">

@@ -26,7 +26,9 @@ public class OdemeServisi(IBasvuruRepository repository, DosyaDeposu dosyaDeposu
 
         Doldur(odeme, istek);
         denetimServisi.Ekle(
-            DenetimIslemi.OdemeDegisikligi, $"{basvuru.BasvuruNo}, Ödeme", $"Düzenlendi: {eskiHali} → {Ozet(odeme)}");
+            DenetimIslemi.OdemeDegisikligi,
+            $"{basvuru.BasvuruNo}, Ödeme",
+            $"Düzenlendi: {eskiHali} → {Ozet(odeme)}{(istek.Dekont is null ? "" : ", yeni dekont yüklendi")}");
         await DekontlaKaydetAsync(odeme, istek.Dekont);
 
         if (eskiDekont is not null && eskiDekont != odeme.DekontDepoAdi)

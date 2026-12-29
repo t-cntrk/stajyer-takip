@@ -258,6 +258,7 @@ public class BasvuruServisi(
                     ikMi ? g.Yapan.Eposta : null,
                     g.Zaman))
                 .ToList(),
-            ikMi ? DurumKurallari.SonrakiDurumlar(basvuru.Durum) : []);
+            ikMi ? DurumKurallari.SonrakiDurumlar(basvuru.Durum) : [],
+            basvuru.Kullanici.SilinmeZamani);
     }
 }

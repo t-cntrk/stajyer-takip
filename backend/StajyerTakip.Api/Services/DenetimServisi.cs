@@ -11,15 +11,15 @@ public class DenetimServisi(IDenetimRepository repository, IHttpContextAccessor 
 
     public void Ekle(DenetimIslemi islem, string nesne, string? ayrinti = null)
     {
-        var kullanici = httpContextAccessor.HttpContext!.User;
+        var kullanici = httpContextAccessor.HttpContext?.User;
 
         repository.Ekle(new DenetimKaydi
         {
             Islem = islem,
             Nesne = nesne,
             Ayrinti = ayrinti,
-            YapanId = kullanici.KullaniciId(),
-            YapanEposta = kullanici.FindFirstValue(ClaimTypes.Email) ?? ""
+            YapanId = kullanici?.KullaniciId() ?? 0,
+            YapanEposta = kullanici is null ? "Sistem" : kullanici.FindFirstValue(ClaimTypes.Email) ?? ""
         });
     }
 

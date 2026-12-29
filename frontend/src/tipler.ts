@@ -162,6 +162,7 @@ export type BasvuruYaniti = {
   odemeler: Odeme[]
   gecmis: DurumGecmisi[]
   sonrakiDurumlar: BasvuruDurumu[]
+  veriSilinmeZamani: string | null
 }
 
 export type BasvuruKarti = {
@@ -214,6 +215,7 @@ export type DenetimIslemi =
   | 'BelgeIndirme'
   | 'YetkiDegisikligi'
   | 'OdemeDegisikligi'
+  | 'VeriSilme'
 
 export type DenetimKaydi = {
   id: number

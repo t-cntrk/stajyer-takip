@@ -20,5 +20,7 @@ public class Rapor
 
     public DateOnly? OkulaTeslimTarihi { get; set; }
 
+    public DateTime? HatirlatmaZamani { get; set; }
+
     public List<RaporDosyasi> Dosyalar { get; set; } = [];
 }

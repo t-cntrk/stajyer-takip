@@ -20,5 +20,7 @@ public class Belge
 
     public DateTime? GonderimZamani { get; set; }
 
+    public DateTime? HatirlatmaZamani { get; set; }
+
     public List<BelgeSurumu> Surumler { get; set; } = [];
 }

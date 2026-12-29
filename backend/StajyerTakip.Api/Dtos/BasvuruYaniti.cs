@@ -62,4 +62,5 @@ public record BasvuruYaniti(
     DevletKatkisiYaniti? DevletKatkisi,
     List<OdemeYaniti> Odemeler,
     List<DurumGecmisiYaniti> Gecmis,
-    List<BasvuruDurumu> SonrakiDurumlar);
+    List<BasvuruDurumu> SonrakiDurumlar,
+    DateTime? VeriSilinmeZamani);
