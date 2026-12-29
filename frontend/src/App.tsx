@@ -11,6 +11,7 @@ import { SifremiUnuttum } from './sayfalar/SifremiUnuttum'
 import { SifreSifirla } from './sayfalar/SifreSifirla'
 import { BelgeTurleri } from './yonetim/BelgeTurleri'
 import { DenetimKayitlari } from './yonetim/DenetimKayitlari'
+import { Kullanicilar } from './yonetim/Kullanicilar'
 
 export function App() {
   return (
@@ -24,6 +25,7 @@ export function App() {
         <Route path="/" element={<AnaSayfa />} />
         <Route path="/basvuru" element={<BasvuruFormu />} />
         <Route path="/basvurular/:id" element={<BasvuruDetayi />} />
+        <Route path="/kullanicilar" element={<Kullanicilar />} />
         <Route path="/belge-turleri" element={<BelgeTurleri />} />
         <Route path="/denetim" element={<DenetimKayitlari />} />
         <Route path="/hesabim" element={<Hesabim />} />

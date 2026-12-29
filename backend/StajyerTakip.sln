@@ -5,6 +5,8 @@ VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StajyerTakip.Api", "StajyerTakip.Api\StajyerTakip.Api.csproj", "{57E546AE-EB4F-4C7B-8677-DBBF536C12BD}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StajyerTakip.Testler", "StajyerTakip.Testler\StajyerTakip.Testler.csproj", "{8C1F6A52-3D0B-4E7A-9F64-2B7D5E1A9C30}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -27,6 +29,18 @@ Global
 		{57E546AE-EB4F-4C7B-8677-DBBF536C12BD}.Release|x64.Build.0 = Release|Any CPU
 		{57E546AE-EB4F-4C7B-8677-DBBF536C12BD}.Release|x86.ActiveCfg = Release|Any CPU
 		{57E546AE-EB4F-4C7B-8677-DBBF536C12BD}.Release|x86.Build.0 = Release|Any CPU
+		{8C1F6A52-3D0B-4E7A-9F64-2B7D5E1A9C30}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8C1F6A52-3D0B-4E7A-9F64-2B7D5E1A9C30}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8C1F6A52-3D0B-4E7A-9F64-2B7D5E1A9C30}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{8C1F6A52-3D0B-4E7A-9F64-2B7D5E1A9C30}.Debug|x64.Build.0 = Debug|Any CPU
+		{8C1F6A52-3D0B-4E7A-9F64-2B7D5E1A9C30}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{8C1F6A52-3D0B-4E7A-9F64-2B7D5E1A9C30}.Debug|x86.Build.0 = Debug|Any CPU
+		{8C1F6A52-3D0B-4E7A-9F64-2B7D5E1A9C30}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8C1F6A52-3D0B-4E7A-9F64-2B7D5E1A9C30}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8C1F6A52-3D0B-4E7A-9F64-2B7D5E1A9C30}.Release|x64.ActiveCfg = Release|Any CPU
+		{8C1F6A52-3D0B-4E7A-9F64-2B7D5E1A9C30}.Release|x64.Build.0 = Release|Any CPU
+		{8C1F6A52-3D0B-4E7A-9F64-2B7D5E1A9C30}.Release|x86.ActiveCfg = Release|Any CPU
+		{8C1F6A52-3D0B-4E7A-9F64-2B7D5E1A9C30}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

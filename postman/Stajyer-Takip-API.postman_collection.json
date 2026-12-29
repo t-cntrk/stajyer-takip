@@ -1,0 +1,1195 @@
+{
+  "info": {
+    "name": "Stajyer Takip API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "adres",
+      "value": "http://localhost:5080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Hesap",
+      "item": [
+        {
+          "name": "Kayıt ol",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{adres}}/api/hesap/kayit",
+              "host": [
+                "{{adres}}"
+              ],
+              "path": [
+                "api",
+                "hesap",
+                "kayit"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eposta\": \"ogrenci@ornek.com\",\n  \"sifre\": \"SIFRENIZ\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "E-posta doğrula",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{adres}}/api/hesap/eposta-dogrula",
+              "host": [
+                "{{adres}}"
+              ],
+              "path": [
+                "api",
+                "hesap",
+                "eposta-dogrula"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jeton\": \"EPOSTADAKI_JETON\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Doğrulama bağlantısını yenile",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{adres}}/api/hesap/dogrulama-yenile",
+              "host": [
+                "{{adres}}"
+              ],
+              "path": [
+                "api",
+                "hesap",
+                "dogrulama-yenile"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eposta\": \"ogrenci@ornek.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Giriş yap (öğrenci)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{adres}}/api/hesap/giris",
+              "host": [
+                "{{adres}}"
+              ],
+              "path": [
+                "api",
+                "hesap",
+                "giris"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eposta\": \"ogrenci@ornek.com\",\n  \"sifre\": \"SIFRENIZ\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Giriş yap (İK)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{adres}}/api/hesap/giris",
+              "host": [
+                "{{adres}}"
+              ],
+              "path": [
+                "api",
+                "hesap",
+                "giris"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eposta\": \"deneme@ornek.com\",\n  \"sifre\": \"SIFRENIZ\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Giriş kodu",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{adres}}/api/hesap/giris/kod",
+              "host": [
+                "{{adres}}"
+              ],
+              "path": [
+                "api",
+                "hesap",
+                "giris",
+                "kod"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jeton\": \"GIRIS_YANITINDAKI_JETON\",\n  \"kod\": \"EPOSTADAKI_KOD\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ben kimim",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{adres}}/api/hesap/ben",
+              "host": [
+                "{{adres}}"
+              ],
+              "path": [
+                "api",
+                "hesap",
+                "ben"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Çıkış yap",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{adres}}/api/hesap/cikis",
+              "host": [
+                "{{adres}}"
+              ],
+              "path": [
+                "api",
+                "hesap",
+                "cikis"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Şifre sıfırlama iste",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{adres}}/api/hesap/sifre-sifirlama-iste",
+              "host": [
+                "{{adres}}"
+              ],
+              "path": [
+                "api",
+                "hesap",
+                "sifre-sifirlama-iste"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eposta\": \"ogrenci@ornek.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Şifre sıfırla",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{adres}}/api/hesap/sifre-sifirla",
+              "host": [
+                "{{adres}}"
+              ],
+              "path": [
+                "api",
+                "hesap",
+                "sifre-sifirla"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jeton\": \"EPOSTADAKI_JETON\",\n  \"yeniSifre\": \"SIFRENIZ\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "İki adımlı doğrulama",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{adres}}/api/hesap/iki-adimli-dogrulama",
+              "host": [
+                "{{adres}}"
+              ],
+              "path": [
+                "api",
+                "hesap",
+                "iki-adimli-dogrulama"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"acik\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Kullanıcılar (yönetici)",
+      "item": [
+        {
+          "name": "Kullanıcılar",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{adres}}/api/kullanicilar",
+              "host": [
+                "{{adres}}"
+              ],
+              "path": [
+                "api",
+                "kullanicilar"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Personel ekle",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{adres}}/api/kullanicilar",
+              "host": [
+                "{{adres}}"
+              ],
+              "path": [
+                "api",
+                "kullanicilar"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eposta\": \"egitici@ornek.com\",\n  \"rol\": \"EgiticiPersonel\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Rol değiştir",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{adres}}/api/kullanicilar/3/rol",
+              "host": [
+                "{{adres}}"
+              ],
+              "path": [
+                "api",
+                "kullanicilar",
+                "3",
+                "rol"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rol\": \"EgiticiPersonel\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Belge türleri (yönetici)",
+      "item": [
+        {
+          "name": "Belge türleri",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{adres}}/api/belge-turleri"
+          },
+          "response": []
+        },
+        {
+          "name": "Belge türü ekle",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{adres}}/api/belge-turleri",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ad\": \"Gizlilik sözleşmesi\",\n  \"aciklama\": null,\n  \"yon\": \"FirmadanOgrenciye\",\n  \"zorunlu\": true,\n  \"gecerliStajTuru\": null,\n  \"kabulEdilenTurler\": \"pdf\",\n  \"sablon\": \"{AdSoyad} ile {FirmaAdi} arasında yapılmıştır.\",\n  \"sonTarihGunu\": 7,\n  \"aktif\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Belge türü güncelle",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": "{{adres}}/api/belge-turleri/8",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ad\": \"Gizlilik sözleşmesi\",\n  \"aciklama\": null,\n  \"yon\": \"FirmadanOgrenciye\",\n  \"zorunlu\": true,\n  \"gecerliStajTuru\": null,\n  \"kabulEdilenTurler\": \"pdf\",\n  \"sablon\": \"{AdSoyad} ile {FirmaAdi} arasında yapılmıştır.\",\n  \"sonTarihGunu\": 7,\n  \"aktif\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Başvurular",
+      "item": [
+        {
+          "name": "KVKK metni",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{adres}}/api/basvurular/kvkk-metni",
+              "host": [
+                "{{adres}}"
+              ],
+              "path": [
+                "api",
+                "basvurular",
+                "kvkk-metni"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Başvuru yap",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{adres}}/api/basvurular",
+              "host": [
+                "{{adres}}"
+              ],
+              "path": [
+                "api",
+                "basvurular"
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "AdSoyad",
+                  "value": "Ayşe Yılmaz",
+                  "type": "text"
+                },
+                {
+                  "key": "TcKimlikNo",
+                  "value": "10000000146",
+                  "type": "text"
+                },
+                {
+                  "key": "DogumTarihi",
+                  "value": "2005-01-01",
+                  "type": "text"
+                },
+                {
+                  "key": "Telefon",
+                  "value": "0532 000 00 00",
+                  "type": "text"
+                },
+                {
+                  "key": "Adres",
+                  "value": "İstanbul",
+                  "type": "text"
+                },
+                {
+                  "key": "Universite",
+                  "value": "Örnek Üniversitesi",
+                  "type": "text"
+                },
+                {
+                  "key": "Fakulte",
+                  "value": "Mühendislik",
+                  "type": "text"
+                },
+                {
+                  "key": "Bolum",
+                  "value": "Bilgisayar Mühendisliği",
+                  "type": "text"
+                },
+                {
+                  "key": "Sinif",
+                  "value": "3",
+                  "type": "text"
+                },
+                {
+                  "key": "OgrenciNo",
+                  "value": "2022001",
+                  "type": "text"
+                },
+                {
+                  "key": "GenelNotOrtalamasi",
+                  "value": "3.25",
+                  "type": "text"
+                },
+                {
+                  "key": "StajTuru",
+                  "value": "Zorunlu",
+                  "type": "text"
+                },
+                {
+                  "key": "IstenenIsGunu",
+                  "value": "20",
+                  "type": "text"
+                },
+                {
+                  "key": "EnErkenBaslangic",
+                  "value": "2027-06-01",
+                  "type": "text"
+                },
+                {
+                  "key": "EnGecBitis",
+                  "value": "2027-09-15",
+                  "type": "text"
+                },
+                {
+                  "key": "TercihEdilenBirim",
+                  "value": "Yazılım",
+                  "type": "text"
+                },
+                {
+                  "key": "KvkkOnay",
+                  "value": "true",
+                  "type": "text"
+                },
+                {
+                  "key": "KvkkMetinSurumu",
+                  "value": "1.0",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Başvurularım",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{adres}}/api/basvurular/benim",
+              "host": [
+                "{{adres}}"
+              ],
+              "path": [
+                "api",
+                "basvurular",
+                "benim"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Başvuru getir",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{adres}}/api/basvurular/2",
+              "host": [
+                "{{adres}}"
+              ],
+              "path": [
+                "api",
+                "basvurular",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Durum nedenleri (İK)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{adres}}/api/basvurular/durum-nedenleri",
+              "host": [
+                "{{adres}}"
+              ],
+              "path": [
+                "api",
+                "basvurular",
+                "durum-nedenleri"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Durum değiştir (İK)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{adres}}/api/basvurular/2/durum",
+              "host": [
+                "{{adres}}"
+              ],
+              "path": [
+                "api",
+                "basvurular",
+                "2",
+                "durum"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"yeniDurum\": \"IncelemeyeAlindi\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Başvuruları listele (İK)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{adres}}/api/basvurular?durum=IncelemeyeAlindi&sayfa=1&sayfaBoyutu=20"
+          },
+          "response": []
+        },
+        {
+          "name": "Personel listesi (İK)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{adres}}/api/basvurular/personel"
+          },
+          "response": []
+        },
+        {
+          "name": "Mülakata davet et (İK)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{adres}}/api/basvurular/1/mulakat",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"zaman\": \"2027-03-01T10:00:00+03:00\",\n  \"yer\": \"Toplantı odası\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Kabul et (İK)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{adres}}/api/basvurular/1/kabul",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"kesinBaslangic\": \"2027-06-07\",\n  \"kesinBitis\": \"2027-07-02\",\n  \"kesinIsGunu\": 20,\n  \"egiticiId\": 3,\n  \"tarihSapmaNedeni\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Sorumlu ata (İK)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": "{{adres}}/api/basvurular/1/sorumlu",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sorumluId\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Stajyerlerim (eğitici)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{adres}}/api/basvurular/stajyerlerim"
+          },
+          "response": []
+        },
+        {
+          "name": "Dosya indir",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{adres}}/api/basvurular/1/dosyalar/1"
+          },
+          "response": []
+        },
+        {
+          "name": "Öğrenci verilerini sil (İK)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{adres}}/api/basvurular/1/ogrenci-verileri"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Belgeler",
+      "item": [
+        {
+          "name": "Dosya yükle",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{adres}}/api/belgeler/3/dosya",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "dosya",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PDF oluştur (İK)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{adres}}/api/belgeler/1/pdf"
+          },
+          "response": []
+        },
+        {
+          "name": "Öğrenciye gönder (İK)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{adres}}/api/belgeler/1/gonder"
+          },
+          "response": []
+        },
+        {
+          "name": "Onayla (İK)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{adres}}/api/belgeler/3/degerlendir",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"durum\": \"Onaylandi\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Düzeltme iste (İK)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{adres}}/api/belgeler/3/degerlendir",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"durum\": \"DuzeltmeIstendi\",\n  \"aciklama\": \"Belge okunmuyor\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Muaf tut (İK)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{adres}}/api/belgeler/3/degerlendir",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"durum\": \"Muaf\",\n  \"aciklama\": \"Okul istemiyor\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Dosya getir",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{adres}}/api/belgeler/3/surumler/1?onizleme=true"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Staj raporu",
+      "item": [
+        {
+          "name": "Rapor yükle (öğrenci veya eğitici)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{adres}}/api/raporlar/1/dosya",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "dosya",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Eğitici onayına gönder (İK)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{adres}}/api/raporlar/1/egiticiye-gonder"
+          },
+          "response": []
+        },
+        {
+          "name": "Onayla (eğitici)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{adres}}/api/raporlar/1/degerlendir",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"onaylandi\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Düzeltme iste (eğitici)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{adres}}/api/raporlar/1/degerlendir",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"onaylandi\": false,\n  \"aciklama\": \"Kaynakça eksik\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Okula teslim et (İK)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{adres}}/api/raporlar/1/okula-teslim",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tarih\": \"2026-12-29\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Rapor dosyası getir",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{adres}}/api/raporlar/1/dosyalar/1"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Devlet katkısı ve ödemeler (İK)",
+      "item": [
+        {
+          "name": "Devlet katkısı işaretle",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": "{{adres}}/api/basvurular/1/devlet-katkisi",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isaretli\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Firma yetkilisi imzaladı",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{adres}}/api/basvurular/1/devlet-katkisi/adim",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "Adim",
+                  "value": "FirmaImzaladi",
+                  "type": "text"
+                },
+                {
+                  "key": "Tarih",
+                  "value": "2026-12-29",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Öğrenciye verildi",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{adres}}/api/basvurular/1/devlet-katkisi/adim",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "Adim",
+                  "value": "OgrenciyeVerildi",
+                  "type": "text"
+                },
+                {
+                  "key": "Tarih",
+                  "value": "2026-12-29",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Okula teslim edildi",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{adres}}/api/basvurular/1/devlet-katkisi/adim",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "Adim",
+                  "value": "OkulaTeslimEdildi",
+                  "type": "text"
+                },
+                {
+                  "key": "Tarih",
+                  "value": "2026-12-29",
+                  "type": "text"
+                },
+                {
+                  "key": "TeslimEden",
+                  "value": "Ayşe Yılmaz",
+                  "type": "text"
+                },
+                {
+                  "key": "AlindiBelgesi",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ödeme ekle",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{adres}}/api/basvurular/1/odemeler",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "Donem",
+                  "value": "2026-12",
+                  "type": "text"
+                },
+                {
+                  "key": "Tutar",
+                  "value": "5000",
+                  "type": "text"
+                },
+                {
+                  "key": "OdemeTarihi",
+                  "value": "2026-12-29",
+                  "type": "text"
+                },
+                {
+                  "key": "Dekont",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ödeme düzenle",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": "{{adres}}/api/basvurular/1/odemeler/1",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "Donem",
+                  "value": "2026-12",
+                  "type": "text"
+                },
+                {
+                  "key": "Tutar",
+                  "value": "5500",
+                  "type": "text"
+                },
+                {
+                  "key": "OdemeTarihi",
+                  "value": "2026-12-29",
+                  "type": "text"
+                },
+                {
+                  "key": "Dekont",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ödeme sil",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{adres}}/api/basvurular/1/odemeler/1"
+          },
+          "response": []
+        },
+        {
+          "name": "Dekont yükle",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{adres}}/api/basvurular/1/odemeler/1/dekont",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "dosya",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Dekont getir",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{adres}}/api/basvurular/1/odemeler/1/dekont"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Yönetim",
+      "item": [
+        {
+          "name": "Denetim kaydı (yönetici)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{adres}}/api/denetim?islem=BelgeIndirme&sayfa=1"
+          },
+          "response": []
+        },
+        {
+          "name": "Sağlık",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{adres}}/api/saglik"
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

@@ -25,5 +25,65 @@ services:
       - "127.0.0.1:1026:1025"
       - "127.0.0.1:8026:8025"
 
+  api:
+    build: ./backend
+    container_name: stajyer-takip-api
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
+    environment:
+      TZ: Europe/Istanbul
+      ConnectionStrings__Varsayilan: Host=db;Database=${POSTGRES_DB};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD}
+      Veritabani__OtomatikGuncelle: "true"
+      Sifreleme__Anahtar: ${SIFRELEME_ANAHTARI}
+      IlkYonetici__Eposta: ${YONETICI_EPOSTA}
+      IlkYonetici__Sifre: ${YONETICI_SIFRE}
+      Eposta__Sunucu: mailpit
+      Eposta__Port: "1025"
+      Depolama__Klasor: /veri/uploads
+      Uygulama__WebAdres: http://localhost:8090
+    volumes:
+      - dosya-verisi:/veri/uploads
+
+  web:
+    build: ./frontend
+    container_name: stajyer-takip-web
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - "127.0.0.1:8090:80"
+
+  yedek:
+    image: postgres:17
+    container_name: stajyer-takip-yedek
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      TZ: Europe/Istanbul
+      PGHOST: db
+      PGUSER: ${POSTGRES_USER}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      PGDATABASE: ${POSTGRES_DB}
+    volumes:
+      - dosya-verisi:/dosyalar:ro
+      - ./yedekler:/yedekler
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        while true; do
+          zaman=$$(date +%Y-%m-%d-%H%M)
+          pg_dump -Fc -f /yedekler/$$zaman-veritabani.dump
+          tar -czf /yedekler/$$zaman-dosyalar.tar.gz -C /dosyalar .
+          find /yedekler -type f -mtime +14 -delete
+          sleep 86400
+        done
+
 volumes:
   db-verisi:
+  dosya-verisi:

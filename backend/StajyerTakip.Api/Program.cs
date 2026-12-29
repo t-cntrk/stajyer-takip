@@ -86,6 +86,11 @@ app.Services.GetRequiredService<SifrelemeServisi>();
 
 using (var kapsam = app.Services.CreateScope())
 {
+    if (app.Configuration.GetValue<bool>("Veritabani:OtomatikGuncelle"))
+    {
+        await kapsam.ServiceProvider.GetRequiredService<AppDbContext>().Database.MigrateAsync();
+    }
+
     await kapsam.ServiceProvider.GetRequiredService<KullaniciServisi>().IlkYoneticiyiOlusturAsync();
 }
 

@@ -408,6 +408,16 @@ td {
   text-align: left;
 }
 
+td select {
+  min-height: 2.25rem;
+  padding: 0.25rem 0.5rem;
+  color: inherit;
+  background: var(--yuzey);
+  border: 1px solid #7d9098;
+  border-radius: 6px;
+  font: inherit;
+}
+
 .sayfalama {
   display: flex;
   flex-wrap: wrap;

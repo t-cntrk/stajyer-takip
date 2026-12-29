@@ -11,6 +11,7 @@ dist/
 
 .env
 uploads/
+yedekler/
 
 .DS_Store
 Thumbs.db

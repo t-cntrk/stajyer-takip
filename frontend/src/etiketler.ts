@@ -7,6 +7,12 @@ export const rolAdlari: Record<Rol, string> = {
   Yonetici: 'Yönetici',
 }
 
+export const personelRolleri = {
+  IkYetkilisi: rolAdlari.IkYetkilisi,
+  EgiticiPersonel: rolAdlari.EgiticiPersonel,
+  Yonetici: rolAdlari.Yonetici,
+}
+
 export const durumAdlari: Record<BasvuruDurumu, string> = {
   BasvuruAlindi: 'Başvuru Alındı',
   IncelemeyeAlindi: 'İncelemeye Alındı',
