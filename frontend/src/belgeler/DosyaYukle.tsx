@@ -1,17 +1,18 @@
 import type { ChangeEvent } from 'react'
 import { api } from '../api'
 import { Alan } from '../bilesenler/Alan'
-import type { Belge } from '../tipler'
 import { useIslem } from '../useIslem'
 
 type DosyaYukleProps = {
-  belge: Belge
+  etiket?: string
+  yol: string
+  kabulEdilenTurler: string
   yenile: () => Promise<void>
 }
 
-export function DosyaYukle({ belge, yenile }: DosyaYukleProps) {
+export function DosyaYukle({ etiket = 'Dosya yükle', yol, kabulEdilenTurler, yenile }: DosyaYukleProps) {
   const { bekliyor, hata, calistir } = useIslem()
-  const turler = belge.kabulEdilenTurler.split(',')
+  const turler = kabulEdilenTurler.split(',')
 
   function yukle(olay: ChangeEvent<HTMLInputElement>) {
     const dosya = olay.target.files?.[0]
@@ -25,14 +26,14 @@ export function DosyaYukle({ belge, yenile }: DosyaYukleProps) {
     veri.append('dosya', dosya)
 
     calistir(async () => {
-      await api.gonder(`/belgeler/${belge.id}/dosya`, veri)
+      await api.gonder(yol, veri)
       await yenile()
     })
   }
 
   return (
     <Alan
-      etiket={bekliyor ? 'Yükleniyor…' : 'Dosya yükle'}
+      etiket={bekliyor ? 'Yükleniyor…' : etiket}
       type="file"
       accept={turler.map((tur) => (tur === 'jpg' ? '.jpg,.jpeg' : `.${tur}`)).join(',')}
       onChange={yukle}

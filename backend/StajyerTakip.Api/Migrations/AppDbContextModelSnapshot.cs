@@ -705,6 +705,87 @@ namespace StajyerTakip.Api.Migrations
                     b.ToTable("OgrenciProfilleri", (string)null);
                 });
 
+            modelBuilder.Entity("StajyerTakip.Api.Entities.Rapor", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Aciklama")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<int>("BasvuruId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Durum")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)");
+
+                    b.Property<DateOnly?>("OkulaTeslimTarihi")
+                        .HasColumnType("date");
+
+                    b.Property<DateTime?>("OnayZamani")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int?>("OnaylayanId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BasvuruId")
+                        .IsUnique();
+
+                    b.HasIndex("OnaylayanId");
+
+                    b.ToTable("Raporlar");
+                });
+
+            modelBuilder.Entity("StajyerTakip.Api.Entities.RaporDosyasi", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Ad")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<long>("Boyut")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("DepoAdi")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)");
+
+                    b.Property<string>("IcerikTuru")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<bool>("Imzali")
+                        .HasColumnType("boolean");
+
+                    b.Property<int>("RaporId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("YuklenmeZamani")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RaporId");
+
+                    b.ToTable("RaporDosyalari", (string)null);
+                });
+
             modelBuilder.Entity("StajyerTakip.Api.Entities.Basvuru", b =>
                 {
                     b.HasOne("StajyerTakip.Api.Entities.Kullanici", "Egitici")
@@ -828,6 +909,33 @@ namespace StajyerTakip.Api.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("StajyerTakip.Api.Entities.Rapor", b =>
+                {
+                    b.HasOne("StajyerTakip.Api.Entities.Basvuru", "Basvuru")
+                        .WithOne("Rapor")
+                        .HasForeignKey("StajyerTakip.Api.Entities.Rapor", "BasvuruId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("StajyerTakip.Api.Entities.Kullanici", "Onaylayan")
+                        .WithMany()
+                        .HasForeignKey("OnaylayanId")
+                        .OnDelete(DeleteBehavior.NoAction);
+
+                    b.Navigation("Basvuru");
+
+                    b.Navigation("Onaylayan");
+                });
+
+            modelBuilder.Entity("StajyerTakip.Api.Entities.RaporDosyasi", b =>
+                {
+                    b.HasOne("StajyerTakip.Api.Entities.Rapor", null)
+                        .WithMany("Dosyalar")
+                        .HasForeignKey("RaporId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("StajyerTakip.Api.Entities.Basvuru", b =>
                 {
                     b.Navigation("Belgeler");
@@ -837,6 +945,8 @@ namespace StajyerTakip.Api.Migrations
                     b.Navigation("Gecmis");
 
                     b.Navigation("Mulakatlar");
+
+                    b.Navigation("Rapor");
                 });
 
             modelBuilder.Entity("StajyerTakip.Api.Entities.Belge", b =>
@@ -847,6 +957,11 @@ namespace StajyerTakip.Api.Migrations
             modelBuilder.Entity("StajyerTakip.Api.Entities.Kullanici", b =>
                 {
                     b.Navigation("Profil");
+                });
+
+            modelBuilder.Entity("StajyerTakip.Api.Entities.Rapor", b =>
+                {
+                    b.Navigation("Dosyalar");
                 });
 #pragma warning restore 612, 618
         }

@@ -36,6 +36,13 @@ public class BasvurularController(BasvuruServisi basvuruServisi, DurumServisi du
         return Ok(await basvuruServisi.BenimBasvurularimAsync(User.KullaniciId()));
     }
 
+    [Authorize(Roles = nameof(Rol.EgiticiPersonel))]
+    [HttpGet("stajyerlerim")]
+    public async Task<IActionResult> Stajyerlerim()
+    {
+        return Ok(await basvuruServisi.StajyerleriListeleAsync(User.KullaniciId()));
+    }
+
     [HttpGet("{id:int}")]
     public async Task<IActionResult> Getir(int id)
     {

@@ -63,7 +63,9 @@ export function IkBelgeIslemleri({ belge, yenile }: IkBelgeIslemleriProps) {
 
   return (
     <>
-      {firmaBelgesi && <DosyaYukle belge={belge} yenile={yenile} />}
+      {firmaBelgesi && (
+        <DosyaYukle yol={`/belgeler/${belge.id}/dosya`} kabulEdilenTurler={belge.kabulEdilenTurler} yenile={yenile} />
+      )}
       {hata && <Bildirim tur="hata">{hata.message}</Bildirim>}
       <div className="islem-dugmeleri">
         {belge.sablonVar && belge.durum !== 'Yuklendi' && (

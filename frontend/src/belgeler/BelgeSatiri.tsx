@@ -43,7 +43,9 @@ export function BelgeSatiri({ belge, ikMi, yenile }: BelgeSatiriProps) {
         </ul>
       )}
       {!tamam && ikMi && <IkBelgeIslemleri belge={belge} yenile={yenile} />}
-      {!tamam && !ikMi && !firmaHazirliyor && <DosyaYukle belge={belge} yenile={yenile} />}
+      {!tamam && !ikMi && !firmaHazirliyor && (
+        <DosyaYukle yol={`/belgeler/${belge.id}/dosya`} kabulEdilenTurler={belge.kabulEdilenTurler} yenile={yenile} />
+      )}
     </article>
   )
 }

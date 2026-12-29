@@ -19,6 +19,8 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
 
     public DbSet<Belge> Belgeler => Set<Belge>();
 
+    public DbSet<Rapor> Raporlar => Set<Rapor>();
+
     public DbSet<DenetimKaydi> DenetimKayitlari => Set<DenetimKaydi>();
 
     public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
@@ -178,6 +180,22 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             surum.Property(s => s.DepoAdi).HasMaxLength(32);
             surum.Property(s => s.IcerikTuru).HasMaxLength(50);
             surum.HasOne(s => s.Yukleyen).WithMany().HasForeignKey(s => s.YukleyenId).OnDelete(DeleteBehavior.NoAction);
+        });
+
+        modelBuilder.Entity<Rapor>(rapor =>
+        {
+            rapor.Property(r => r.Durum).HasConversion<string>().HasMaxLength(30);
+            rapor.Property(r => r.Aciklama).HasMaxLength(500);
+            rapor.HasOne(r => r.Basvuru).WithOne(b => b.Rapor).HasForeignKey<Rapor>(r => r.BasvuruId);
+            rapor.HasOne(r => r.Onaylayan).WithMany().HasForeignKey(r => r.OnaylayanId).OnDelete(DeleteBehavior.NoAction);
+        });
+
+        modelBuilder.Entity<RaporDosyasi>(dosya =>
+        {
+            dosya.ToTable("RaporDosyalari");
+            dosya.Property(d => d.Ad).HasMaxLength(200);
+            dosya.Property(d => d.DepoAdi).HasMaxLength(32);
+            dosya.Property(d => d.IcerikTuru).HasMaxLength(50);
         });
 
         modelBuilder.Entity<DenetimKaydi>(kayit =>

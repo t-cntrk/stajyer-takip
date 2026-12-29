@@ -26,6 +26,17 @@ public class DurumServisi(
             throw new IsKuraliException("Zorunlu belgeler tamamlanmadan staj başlatılamaz.");
         }
 
+        if (istek.YeniDurum == BasvuruDurumu.StajTamamlandi)
+        {
+            if (basvuru.KesinBitis > DateOnly.FromDateTime(DateTime.Now))
+            {
+                throw new IsKuraliException(
+                    $"Staj, bitiş tarihi olan {basvuru.KesinBitis:dd.MM.yyyy} gelmeden tamamlanamaz.");
+            }
+
+            basvuru.Rapor ??= new Rapor();
+        }
+
         var neden = await NedenBulAsync(istek);
 
         GecisYap(basvuru, istek.YeniDurum, yapanId, neden, istek.Aciklama);

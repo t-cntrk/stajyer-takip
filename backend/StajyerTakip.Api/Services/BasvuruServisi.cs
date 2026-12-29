@@ -96,6 +96,13 @@ public class BasvuruServisi(
             toplam, filtre.Sayfa, filtre.SayfaBoyutu, basvurular.Select(BasvuruKarti.Olustur).ToList());
     }
 
+    public async Task<List<StajyerYaniti>> StajyerleriListeleAsync(int egiticiId)
+    {
+        var stajyerler = await repository.StajyerleriListeleAsync(egiticiId);
+
+        return stajyerler.Select(StajyerYaniti.Olustur).ToList();
+    }
+
     public async Task<List<PersonelYaniti>> PersonelListeleAsync()
     {
         var personel = await repository.PersonelListeleAsync();
@@ -238,6 +245,7 @@ public class BasvuruServisi(
                 .OrderBy(b => b.BelgeTuruId)
                 .Select(b => BelgeYaniti.Olustur(b, ikMi))
                 .ToList(),
+            basvuru.Rapor is null ? null : RaporYaniti.Olustur(basvuru.Rapor),
             basvuru.Gecmis
                 .OrderBy(g => g.Zaman)
                 .Select(g => new DurumGecmisiYaniti(

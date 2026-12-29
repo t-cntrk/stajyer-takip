@@ -32,6 +32,7 @@ builder.Services.Configure<DepolamaAyarlari>(builder.Configuration.GetSection("D
 builder.Services.AddScoped<IKullaniciRepository, KullaniciRepository>();
 builder.Services.AddScoped<IBasvuruRepository, BasvuruRepository>();
 builder.Services.AddScoped<IBelgeRepository, BelgeRepository>();
+builder.Services.AddScoped<IRaporRepository, RaporRepository>();
 builder.Services.AddScoped<IDenetimRepository, DenetimRepository>();
 builder.Services.AddScoped<IEpostaGonderici, SmtpEpostaGonderici>();
 builder.Services.AddScoped<JetonServisi>();
@@ -43,6 +44,7 @@ builder.Services.AddScoped<DurumServisi>();
 builder.Services.AddScoped<BildirimServisi>();
 builder.Services.AddScoped<BelgeTuruServisi>();
 builder.Services.AddScoped<BelgeServisi>();
+builder.Services.AddScoped<RaporServisi>();
 builder.Services.AddScoped<DenetimServisi>();
 builder.Services.AddSingleton<IPdfUretici, PdfUretici>();
 builder.Services.AddHttpContextAccessor();

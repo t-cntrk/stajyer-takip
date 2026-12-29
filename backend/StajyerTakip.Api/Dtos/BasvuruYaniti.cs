@@ -58,5 +58,6 @@ public record BasvuruYaniti(
     MulakatYaniti? Mulakat,
     int? SorumluId,
     List<BelgeYaniti> Belgeler,
+    RaporYaniti? Rapor,
     List<DurumGecmisiYaniti> Gecmis,
     List<BasvuruDurumu> SonrakiDurumlar);

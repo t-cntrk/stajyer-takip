@@ -1,4 +1,4 @@
-import type { BasvuruDurumu, BelgeDurumu, BelgeYonu, DenetimIslemi, Rol, StajTuru } from './tipler'
+import type { BasvuruDurumu, BelgeDurumu, BelgeYonu, DenetimIslemi, RaporDurumu, Rol, StajTuru } from './tipler'
 
 export const rolAdlari: Record<Rol, string> = {
   Ogrenci: 'Öğrenci',
@@ -44,6 +44,14 @@ export const belgeDurumAdlari: Record<BelgeDurumu, string> = {
 export const belgeYonuAdlari: Record<BelgeYonu, string> = {
   FirmadanOgrenciye: 'Firmadan öğrenciye',
   OgrencidenFirmaya: 'Öğrenciden firmaya',
+}
+
+export const raporDurumAdlari: Record<RaporDurumu, string> = {
+  Bekleniyor: 'Bekleniyor',
+  Yuklendi: 'Yüklendi',
+  EgiticiOnayinda: 'Eğitici Onayında',
+  Imzalandi: 'İmzalandı',
+  OkulaTeslimEdildi: 'Okula Teslim Edildi',
 }
 
 export const denetimIslemAdlari: Record<DenetimIslemi, string> = {

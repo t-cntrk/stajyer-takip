@@ -80,6 +80,14 @@ public class BildirimServisi(
                 """);
         }
 
+        if (basvuru.Durum == BasvuruDurumu.StajTamamlandi)
+        {
+            return GonderAsync(
+                basvuru,
+                "Stajınız tamamlandı",
+                "Stajınız tamamlandı. Staj raporunuzu başvuru sayfanızdan PDF olarak yükleyin.");
+        }
+
         return GonderAsync(
             basvuru,
             $"Başvurunuzun durumu: {basvuru.Durum.Ad()}",
@@ -106,6 +114,14 @@ public class BildirimServisi(
         };
 
         return GonderAsync(belge.Basvuru, konu, metin);
+    }
+
+    public Task RaporDuzeltmesiIstendiAsync(Rapor rapor)
+    {
+        return GonderAsync(
+            rapor.Basvuru,
+            "Staj raporunuz için düzeltme istendi",
+            $"Staj raporunuzu düzeltip yeniden yükleyin.\n\nNeden: {rapor.Aciklama}");
     }
 
     private async Task GonderAsync(Basvuru basvuru, string konu, string metin)

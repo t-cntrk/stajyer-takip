@@ -5,10 +5,18 @@ import { BelgeBolumu } from '../belgeler/BelgeBolumu'
 import { Bildirim } from '../bilesenler/Bildirim'
 import { durumAdlari } from '../etiketler'
 import { useOturum } from '../oturum'
-import type { BasvuruYaniti } from '../tipler'
+import { RaporBolumu } from '../rapor/RaporBolumu'
+import type { BasvuruYaniti, Rol } from '../tipler'
 import { BasvuruBilgileri } from './BasvuruBilgileri'
 import { IkIslemleri } from './IkIslemleri'
 import { ZamanCizelgesi } from './ZamanCizelgesi'
+
+const geriYazilari: Record<Rol, string> = {
+  Ogrenci: 'Başvurularıma dön',
+  IkYetkilisi: 'Başvurulara dön',
+  EgiticiPersonel: 'Stajyerlerime dön',
+  Yonetici: 'Ana sayfaya dön',
+}
 
 export function BasvuruDetayi() {
   const { id } = useParams()
@@ -31,24 +39,25 @@ export function BasvuruDetayi() {
     return <Bildirim tur="hata">{hata}</Bildirim>
   }
 
-  if (!basvuru) {
+  if (!basvuru || !kullanici) {
     return <p>Yükleniyor…</p>
   }
 
-  const ikMi = kullanici?.rol === 'IkYetkilisi'
+  const ikMi = kullanici.rol === 'IkYetkilisi'
 
   return (
     <>
       <p>
-        <Link to="/">{ikMi ? 'Başvurulara dön' : 'Başvurularıma dön'}</Link>
+        <Link to="/">{geriYazilari[kullanici.rol]}</Link>
       </p>
       <div className="sayfa-basligi">
         <h1>
-          {ikMi ? basvuru.adSoyad : 'Başvurum'}, {basvuru.ozet.basvuruNo}
+          {kullanici.rol === 'Ogrenci' ? 'Başvurum' : basvuru.adSoyad}, {basvuru.ozet.basvuruNo}
         </h1>
         <span className={`durum durum-${basvuru.ozet.durum}`}>{durumAdlari[basvuru.ozet.durum]}</span>
       </div>
       {ikMi && <IkIslemleri basvuru={basvuru} guncelle={setBasvuru} />}
+      {basvuru.rapor && <RaporBolumu rapor={basvuru.rapor} rol={kullanici.rol} yenile={yenile} />}
       <BelgeBolumu basvuru={basvuru} ikMi={ikMi} yenile={yenile} />
       <BasvuruBilgileri basvuru={basvuru} />
       <ZamanCizelgesi gecmis={basvuru.gecmis} />

@@ -53,4 +53,6 @@ public class Basvuru
     public List<Mulakat> Mulakatlar { get; set; } = [];
 
     public List<Belge> Belgeler { get; set; } = [];
+
+    public Rapor? Rapor { get; set; }
 }

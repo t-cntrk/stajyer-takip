@@ -103,6 +103,18 @@ public class BasvuruRepository(AppDbContext db) : IBasvuruRepository
         return (kayitlar, toplam);
     }
 
+    public Task<List<Basvuru>> StajyerleriListeleAsync(int egiticiId)
+    {
+        return db.Basvurular
+            .AsNoTracking()
+            .Include(b => b.Kullanici)
+            .ThenInclude(k => k.Profil)
+            .Include(b => b.Rapor)
+            .Where(b => b.EgiticiId == egiticiId)
+            .OrderByDescending(b => b.Id)
+            .ToListAsync();
+    }
+
     public Task<List<Kullanici>> PersonelListeleAsync()
     {
         return db.Kullanicilar
@@ -127,6 +139,10 @@ public class BasvuruRepository(AppDbContext db) : IBasvuruRepository
             .Include(b => b.Belgeler)
             .ThenInclude(b => b.Surumler)
             .ThenInclude(s => s.Yukleyen)
+            .Include(b => b.Rapor!)
+            .ThenInclude(r => r.Dosyalar)
+            .Include(b => b.Rapor!)
+            .ThenInclude(r => r.Onaylayan)
             .Include(b => b.Egitici)
             .Include(b => b.Sorumlu)
             .Include(b => b.Kullanici)

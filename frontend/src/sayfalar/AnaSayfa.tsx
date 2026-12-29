@@ -2,6 +2,7 @@ import { useOturum } from '../oturum'
 import { Basvurular } from '../pano/Basvurular'
 import { Basvurularim } from './Basvurularim'
 import { Hesabim } from './Hesabim'
+import { Stajyerlerim } from './Stajyerlerim'
 
 export function AnaSayfa() {
   const { kullanici } = useOturum()
@@ -12,6 +13,10 @@ export function AnaSayfa() {
 
   if (kullanici?.rol === 'IkYetkilisi') {
     return <Basvurular />
+  }
+
+  if (kullanici?.rol === 'EgiticiPersonel') {
+    return <Stajyerlerim />
   }
 
   return <Hesabim />

@@ -83,6 +83,30 @@ export type BelgeTuru = {
   aktif: boolean
 }
 
+export type RaporDurumu = 'Bekleniyor' | 'Yuklendi' | 'EgiticiOnayinda' | 'Imzalandi' | 'OkulaTeslimEdildi'
+
+export type Rapor = {
+  id: number
+  durum: RaporDurumu
+  aciklama: string | null
+  onaylayan: string | null
+  onayZamani: string | null
+  okulaTeslimTarihi: string | null
+  dosyalar: { id: number; ad: string; imzali: boolean; yuklenmeZamani: string }[]
+}
+
+export type Stajyer = {
+  id: number
+  basvuruNo: string
+  adSoyad: string
+  universite: string
+  bolum: string
+  durum: BasvuruDurumu
+  baslangic: string
+  bitis: string
+  raporDurumu: RaporDurumu | null
+}
+
 export type BasvuruYaniti = {
   ozet: BasvuruOzeti
   adSoyad: string
@@ -110,6 +134,7 @@ export type BasvuruYaniti = {
   mulakat: { zaman: string; yer: string } | null
   sorumluId: number | null
   belgeler: Belge[]
+  rapor: Rapor | null
   gecmis: DurumGecmisi[]
   sonrakiDurumlar: BasvuruDurumu[]
 }

@@ -13,6 +13,8 @@ public interface IBasvuruRepository
 
     Task<(List<Basvuru> Kayitlar, int Toplam)> ListeleAsync(BasvuruFiltresi filtre);
 
+    Task<List<Basvuru>> StajyerleriListeleAsync(int egiticiId);
+
     Task<List<Kullanici>> PersonelListeleAsync();
 
     Task<bool> PersonelVarMiAsync(int kullaniciId, Rol rol);

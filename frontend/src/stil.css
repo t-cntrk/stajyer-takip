@@ -462,7 +462,8 @@ td {
 }
 
 .durum-Onaylandi,
-.durum-Muaf {
+.durum-Muaf,
+.durum-OkulaTeslimEdildi {
   color: #14532d;
   background: var(--basari-zemin);
 }
@@ -472,17 +473,20 @@ td {
   border-top: 1px solid var(--cizgi);
 }
 
-.belge p {
+.belge p,
+.rapor p {
   margin-bottom: 0.25rem;
 }
 
-.belge ul {
+.belge ul,
+.rapor ul {
   margin: 0.5rem 0;
   padding-left: 1.25rem;
   overflow-wrap: anywhere;
 }
 
-.belge .alan {
+.belge .alan,
+.rapor .alan {
   max-width: 28rem;
   margin: 0.75rem 0;
 }
